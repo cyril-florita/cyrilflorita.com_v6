@@ -2032,6 +2032,9 @@ iconbox
         align-items: center;
         font-size: 32px;
 
+        // the Simple Icons marks (About Me tools), at the Font Awesome glyphs' size
+        & .cyril-tool-mark { width: 0.9em; height: 0.9em; }
+
         &::before {
             content: '';
             position: absolute;
