@@ -14,7 +14,7 @@ import { useEffect, useRef } from "react";
 // glides in over the still when it's ready. Waiting for the 2.4 MB model held a throttled phone under the
 // cover for ~7s, and Lighthouse read 56-59 (as Kord, whose preloader does the same).
 const MIN = 1400, GRACE = 2200, MAX = 8000;
-const STILL = "/builds/mustang/car-fallback.webp";
+const STILL = "/build/mustang/car-fallback.webp";
 
 export default function Preloader() {
   const ref = useRef(null);

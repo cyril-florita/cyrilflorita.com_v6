@@ -19,7 +19,7 @@ import {
 } from "@/components/case/CaseStudy";
 import { CASE_SUMMARIES } from "@/components/data/caseSummaries";
 
-// Viteo: a design & dev pitch (the live product is /builds/viteo/, outside the
+// Viteo: a design & dev pitch (the live product is /build/viteo/, outside the
 // portfolio layout). Screenshots were captured from the built prototype in
 // headless Chrome: desktop at 1440×900, tablet at 820×1180, phone at 390×844.
 
@@ -32,8 +32,8 @@ const SECTIONS = [
 ];
 
 const P = "/img/portfolio/viteo_";
-const URL = "cyrilflorita.com/builds/viteo";
-const LIVE = "/builds/viteo/";
+const URL = "cyrilflorita.com/build/viteo";
+const LIVE = "/build/viteo/";
 
 // Desktop screens in the browser frame; phone screens in the phone frame.
 const Desktop = ({ name, caption, ratio, path = "" }) => (
@@ -81,7 +81,7 @@ const Page = () => {
               { label: "Target Clients", value: "Founders launching a subscription or wellness brand" },
               { label: "Role", value: "Product Designer & Front-End Developer" },
               { label: "Platform & Tools", value: "Web — Desktop, Tablet, Mobile · Next.js, React, three.js, CSS" },
-              { label: "Try It Live", value: <a className="cyril-dark" href={LIVE} target="_blank" rel="noopener">cyrilflorita.com/builds/viteo</a> },
+              { label: "Try It Live", value: <a className="cyril-dark" href={LIVE} target="_blank" rel="noopener">cyrilflorita.com/build/viteo</a> },
             ]}
             tile="/viteo"
           />

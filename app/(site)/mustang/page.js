@@ -20,7 +20,7 @@ import {
 import { CASE_SUMMARIES } from "@/components/data/caseSummaries";
 
 // Mustang: a design & dev pitch to a car dealership (the live ad is
-// /builds/mustang/, outside the portfolio layout; see its README). Stills were
+// /build/mustang/, outside the portfolio layout; see its README). Stills were
 // captured from the built ad in headless Chrome with the GPU on: desktop at
 // 1440×900 @2x, tablet at 820×1180 @1.5x, phone at 390×844 @2x; the clips
 // with CDP screencast (1280×800, the phone at 390×844 → 600 wide).
@@ -34,9 +34,9 @@ const SECTIONS = [
 ];
 
 const P = "/img/portfolio/mustang_";
-const URL = "cyrilflorita.com/builds/mustang";
-const LIVE = "/builds/mustang/";
-const KIT = "/builds/mustang/kit/";
+const URL = "cyrilflorita.com/build/mustang";
+const LIVE = "/build/mustang/";
+const KIT = "/build/mustang/kit/";
 
 const Desktop = ({ name, caption }) => (
   <CaseFigure src={`${P}desktop-${name}.jpg`} alt={`Mustang ad — ${caption}`} caption={caption} frame="browser" url={`${URL}/`} />
@@ -95,7 +95,7 @@ const Page = () => {
               { label: "Target Clients", value: "Car dealerships" },
               { label: "Role", value: "Designer & Front‑End Developer" },   // a non-breaking hyphen: on narrower screens it wraps after "&", not inside "Front-End"
               { label: "Platform & Tools", value: "Web — Desktop, Tablet, Mobile · Next.js, three.js, Blender" },
-              { label: "Try It Live", value: <>The ad: <a className="cyril-dark" href={LIVE} target="_blank" rel="noopener noreferrer">cyrilflorita.com/builds/mustang</a><br />The campaign kit: <a className="cyril-dark" href={KIT} target="_blank" rel="noopener noreferrer">cyrilflorita.com/builds/mustang/kit</a></> },
+              { label: "Try It Live", value: <>The ad: <a className="cyril-dark" href={LIVE} target="_blank" rel="noopener noreferrer">cyrilflorita.com/build/mustang</a><br />The campaign kit: <a className="cyril-dark" href={KIT} target="_blank" rel="noopener noreferrer">cyrilflorita.com/build/mustang/kit</a></> },
             ]}
             factCols="max-content minmax(0, 0.9fr) minmax(0, 1.1fr) max-content"   // the short fact and the links at their own width; Role and Platform share the rest
             tile="/mustang"

@@ -1,0 +1,20 @@
+{
+  "name": "Viteo — Personalized daily vitamins",
+  "short_name": "Viteo",
+  "description": "Answer eight questions, get a daily pack that explains itself, and manage your deliveries.",
+  "id": "/build/viteo/",
+  "start_url": "/build/viteo/",
+  "scope": "/build/viteo/",
+  "display": "standalone",
+  "background_color": "#13151F",
+  "theme_color": "#13151F",
+  "icons": [
+    { "src": "/build/viteo/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/build/viteo/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/build/viteo/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Personalize your pack", "url": "/build/viteo/personalize/" },
+    { "name": "Your account", "url": "/build/viteo/account/" }
+  ]
+}

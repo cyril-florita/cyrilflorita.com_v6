@@ -19,7 +19,7 @@ import {
 } from "@/components/case/CaseStudy";
 import { CASE_SUMMARIES } from "@/components/data/caseSummaries";
 
-// Kord: a design & dev pitch, an online-only road-bike brand (the live site is /builds/kord/,
+// Kord: a design & dev pitch, an online-only road-bike brand (the live site is /build/kord/,
 // outside the portfolio layout; see its README). Stills were captured from a production build in
 // headless Chrome with the GPU on: desktop at 1440×900 @2x, phone at 390×844 @2x; the clips with
 // CDP screencast at 1280×800 (the tile at 1600×900), encoded with ffmpeg.
@@ -33,8 +33,8 @@ const SECTIONS = [
 ];
 
 const P = "/img/portfolio/kord_";
-const URL = "cyrilflorita.com/builds/kord";
-const LIVE = "/builds/kord/";
+const URL = "cyrilflorita.com/build/kord";
+const LIVE = "/build/kord/";
 
 const Desktop = ({ name, caption, path = "/" }) => (
   <CaseFigure src={`${P}desktop-${name}.jpg`} alt={`Kord — ${caption}`} caption={caption} frame="browser" url={`${URL}${path}`} />
@@ -93,7 +93,7 @@ const Page = () => {
               { label: "Target Clients", value: "Direct-to-consumer brands" },
               { label: "Role", value: "Brand, Product Designer & Front-End Developer" },
               { label: "Platform & Tools", value: "Web — Desktop, Tablet, Mobile · Next.js, three.js, Blender" },
-              { label: "Try It Live", value: <a className="cyril-dark" href={LIVE} target="_blank" rel="noopener noreferrer">cyrilflorita.com/builds/kord</a> },
+              { label: "Try It Live", value: <a className="cyril-dark" href={LIVE} target="_blank" rel="noopener noreferrer">cyrilflorita.com/build/kord</a> },
             ]}
             tile="/kord"
           />

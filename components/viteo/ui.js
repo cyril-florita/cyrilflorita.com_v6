@@ -8,7 +8,7 @@ export { focusAfterMenuLink, onRadioKeyDown, radioTabIndex, useBackdropClose, us
 import { focusAfterMenuLink, onRadioKeyDown, radioTabIndex } from "./a11y";
 
 // Shared Viteo UI: logo, pill illustrations, buttons, and the page shell
-// (header, footer with the concept notice). Styles: app/builds/viteo/viteo.css.
+// (header, footer with the concept notice). Styles: app/build/viteo/viteo.css.
 
 // The Viteo mark: a "V" of two capsules meeting at the base, one glossy in
 // the theme's accent, one in ink. Gradient ids are per instance (useId).
@@ -180,7 +180,7 @@ export const Arrow = () => (
 );
 
 // Theme + mode live as attributes on the .dl root (set before paint by the
-// script in app/builds/viteo/layout.js). This reads them live and writes
+// script in app/build/viteo/layout.js). This reads them live and writes
 // them back, saving the choice for the next visit.
 export const THEMES = [
   {

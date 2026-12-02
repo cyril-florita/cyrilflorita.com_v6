@@ -31,10 +31,10 @@ const PROJECTS = [
   'he-took-my-place',
 ];
 
-const PITCH = ['/builds/viteo/', '/builds/viteo/personalize/', '/builds/viteo/partners/', '/builds/viteo/lot/', '/builds/viteo/emails/', '/builds/viteo/design-system/'];
+const PITCH = ['/build/viteo/', '/build/viteo/personalize/', '/build/viteo/partners/', '/build/viteo/lot/', '/build/viteo/emails/', '/build/viteo/design-system/'];
 
 // Hearthside's public pages (the intake app and status page are noindex).
-const HEARTHSIDE = ['/builds/hearthside/', '/builds/hearthside/services/', '/builds/hearthside/getting-started/', '/builds/hearthside/service-area/', '/builds/hearthside/referrals/', '/builds/hearthside/careers/', '/builds/hearthside/design-system/'];
+const HEARTHSIDE = ['/build/hearthside/', '/build/hearthside/services/', '/build/hearthside/getting-started/', '/build/hearthside/service-area/', '/build/hearthside/referrals/', '/build/hearthside/careers/', '/build/hearthside/design-system/'];
 
 export default function sitemap() {
   return [

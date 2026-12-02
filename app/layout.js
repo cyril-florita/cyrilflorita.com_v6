@@ -1,10 +1,10 @@
 import { Atkinson_Hyperlegible, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 
-// Root layout shared by the portfolio and the /builds prototypes: only the
+// Root layout shared by the portfolio and the /build prototypes: only the
 // <html>/<body> shell, fonts, theme script, analytics and metadata. The
 // portfolio's styles and preloader live in app/(site)/layout.js (and
-// app/not-found.js), so pitch prototypes such as /builds/viteo/ load none of
+// app/not-found.js), so pitch prototypes such as /build/viteo/ load none of
 // them.
 
 const atkinson = Atkinson_Hyperlegible({
@@ -13,7 +13,7 @@ const atkinson = Atkinson_Hyperlegible({
   subsets: ['latin'],
   variable: '--font-atkinson',
   display: 'swap',
-  preload: false, // preloaded for portfolio routes only (app/(site)/siteFonts.js), not on /builds prototypes
+  preload: false, // preloaded for portfolio routes only (app/(site)/siteFonts.js), not on /build prototypes
 })
 
 const space_grotest = Space_Grotesk({

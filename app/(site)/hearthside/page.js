@@ -19,7 +19,7 @@ import {
 } from "@/components/case/CaseStudy";
 import { CASE_SUMMARIES } from "@/components/data/caseSummaries";
 
-// Hearthside: a design & dev pitch (the live site is /builds/hearthside/,
+// Hearthside: a design & dev pitch (the live site is /build/hearthside/,
 // outside the portfolio layout). Screenshots were captured from the prototype
 // in headless Chrome: desktop at 1440×900, tablet at 820×1180, phone at
 // 390×844; the clips with CDP screencast (see CLAUDE.md).
@@ -33,8 +33,8 @@ const SECTIONS = [
 ];
 
 const P = "/img/portfolio/hearthside_";
-const URL = "cyrilflorita.com/builds/hearthside";
-const LIVE = "/builds/hearthside/";
+const URL = "cyrilflorita.com/build/hearthside";
+const LIVE = "/build/hearthside/";
 
 // Desktop screens in the browser frame; phone screens in the phone frame.
 const Desktop = ({ name, caption, ratio, path = "" }) => (
@@ -82,7 +82,7 @@ const Page = () => {
               { label: "Target Clients", value: "Owners of home health agencies" },
               { label: "Role", value: "Product Designer & Front-End Developer" },
               { label: "Platform & Tools", value: "Web — Desktop, Tablet, Mobile · Next.js, React, CSS" },
-              { label: "Try It Live", value: <a className="cyril-dark" href={LIVE} target="_blank" rel="noopener">cyrilflorita.com/builds/hearthside</a> },
+              { label: "Try It Live", value: <a className="cyril-dark" href={LIVE} target="_blank" rel="noopener">cyrilflorita.com/build/hearthside</a> },
             ]}
             tile="/hearthside"
           />

@@ -10,6 +10,15 @@ import CountUp from "@/components/CountUp";
 import ContactBand from "@/components/ContactBand";
 import TileMedia, { TILE_MEDIA } from "@/components/TileMedia";
 
+// A tile hero's shape: its own `ratio` if it has one, else a video's real
+// size, else the CSS default (5:3, 4:3 on phones; square tiles 1:1).
+const tileRatio = (slug) => {
+  const t = TILE_MEDIA[slug];
+  if (t?.ratio) return t.ratio;
+  const size = t?.kind === "video" && VIDEO_SIZES[t.src];
+  return size ? `${size[0]} / ${size[1]}` : undefined;
+};
+
 // Building blocks for the editorial case-study layout (piloted on
 // app/gty_v9/page.js). Styles live under "case study" in _components.scss;
 // scroll reveals for these pieces are registered in REVEAL_SELECTORS
@@ -114,7 +123,10 @@ export const CaseHero = ({ category, detail, title, summary, result, facts, fact
       {tile ? (
         // A project's My Work thumbnail as the hero (e.g. the 3D phone),
         // from TILE_MEDIA — same media, larger.
-        <div className="cyril-case-bleed cyril-case-bleed-tile" style={TILE_MEDIA[tile]?.ratio ? { aspectRatio: TILE_MEDIA[tile].ratio } : undefined}>
+        // The card takes a video tile's own shape (most are 16:9): in the 5:3
+        // (4:3 on phones) box, the settled video stopped short of the card's
+        // foot and the offset frame sat lower than on the right.
+        <div className="cyril-case-bleed cyril-case-bleed-tile" style={tileRatio(tile) ? { aspectRatio: tileRatio(tile) } : undefined}>
           <TileMedia slug={tile} sizes="100vw" />
         </div>
       ) : video ? (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import softwareGL from "./softwareGL";
+import softwareGL from "@/components/softwareGL";
 
 // Background smoke, after the poster's billowing fog, behind the giant word and
 // kept off the floor.
@@ -10,7 +10,7 @@ import softwareGL from "./softwareGL";
 //   While the pointer is over the car (CarStage's "ms:car-hover") it stirs:
 //   time runs ~3x faster, the fog swirls round the pointer and brightens, then
 //   eases back. It pauses while the tab is hidden or the stage is off screen.
-// - Phones, tablets, no WebGL or no GPU (softwareGL.js): three CSS layers of a generated noise texture
+// - Phones, tablets, no WebGL or no GPU (components/softwareGL.js): three CSS layers of a generated noise texture
 //   drift past each other (screen blend); the hover speeds their playback up.
 // - Reduced motion, or no GPU: one still frame (or still layers).
 
@@ -157,7 +157,7 @@ export default function Smoke() {
     if (!el || !stage) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    // No GPU (softwareGL.js): the CSS layers hold still too — three drifting, blurred,
+    // No GPU (components/softwareGL.js): the CSS layers hold still too — three drifting, blurred,
     // screen-blended layers cost ~50ms a frame to composite in software, and everything
     // that waits on the compositor (canvas reads, the 3D check) queued behind them.
     const soft = softwareGL();
