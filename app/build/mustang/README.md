@@ -6,7 +6,7 @@ An interactive Ford Mustang (S650) ad: a spec ad that uses the real name. Unoffi
 
 | Path | What |
 | --- | --- |
-| `app/build/mustang/layout.js` | Fonts (Big Shoulders word at 800 — picked 2026-11-17 from ten narrow faces, after Six Caps and briefly Antonio; Google now ships it as one family with an `opsz` axis, `Big_Shoulders` in next/font, so the Display cut shows at this size —, Michroma heads, Exo 2 body — chosen from nine side-by-side options; it was Inter), metadata (noindex), mounts `SmoothScroll` |
+| `app/build/mustang/layout.js` | Fonts (Big Shoulders word at 800 — picked 2026-11-17 from ten narrow faces, after Six Caps and briefly Antonio; Google now ships it as one family with an `opsz` axis, `Big_Shoulders` in next/font, so the Display cut shows at this size — loaded with `adjustFontFallback: false` and `fallback: ["Impact", "sans-serif"]`, since next/font has no metric overrides for it and warned "Failed to find font override values" on every build (2026-12-07) —, Michroma heads, Exo 2 body — chosen from nine side-by-side options; it was Inter), metadata (noindex), mounts `SmoothScroll` |
 | `app/build/mustang/page.js` | Stage children (bg, smoke, floor, word, label, copy, offer), spec strip, footer |
 | `app/build/mustang/mustang.css` | Everything, scoped under `.ms`; phone rules in the two `max-width: 999px` blocks (the second, "round 2", wins) |
 | `components/mustang/CarStage.js` | three.js stage, windows (`Tile`), phone paint dropdown (`PaintMenu`), swatches, hint |

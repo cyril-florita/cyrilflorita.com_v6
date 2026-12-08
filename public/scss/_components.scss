@@ -924,6 +924,13 @@ pagination
         }
     }
 
+    // a diamond without its satellite (About Me's corner diamonds, where it would land on the text)
+    &.cyril-bg-item-solo {
+        &::before, & > .cyril-bg-sat {
+            display: none;
+        }
+    }
+
     @media screen and (max-width: 1200px) {
         display: none;
     }

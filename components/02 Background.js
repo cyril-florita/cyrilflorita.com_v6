@@ -1,14 +1,20 @@
 const Background = ( { bgImage = "/img/cyril-profile-w-a-smile.jpg" } ) => {
   return (
     <div className="cyril-section cyril-op-space-90" id="background">
+      {/* Kept clear of the text (2026-12-07; they sat behind the heading and paragraphs): the large one in the
+          top-right corner, partly off screen, the small one low between the photo and the text, and two more (no
+          satellites, which would land on the text) peeking in at the top left, under the logo, and at the bottom
+          right. Positions in vh like their sizes, checked 1280×800 to 2560×1440: none comes within ~35px of the text. */}
       <div
         className="cyril-bg-item cyril-bg-item-large"
-        style={{ top: "8%", right: "4%" }}
+        style={{ top: "-28vh", right: "-10vh" }}
       />
       <div
         className="cyril-bg-item"
-        style={{ bottom: "8%", right: "34%", transform: "rotate(0deg)" }}
+        style={{ bottom: "-15vh", left: "calc(50% - 30vh)", transform: "rotate(0deg)" }}
       />
+      <div className="cyril-bg-item cyril-bg-item-solo" style={{ top: "8vh", left: "-28vh" }} />
+      <div className="cyril-bg-item cyril-bg-item-solo" style={{ bottom: "-6vh", right: "-6vh" }} />
       <div className="cyril-section-glow" aria-hidden="true" />
       <div className="container">
         <div className="row justify-content-between align-items-center">

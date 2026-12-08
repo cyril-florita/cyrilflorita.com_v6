@@ -11,7 +11,9 @@ import SmoothScroll from "@/components/mustang/SmoothScroll";
 
 // The giant word: Big Shoulders at 800, a Chicago-signage grotesk (picked 2026-11-17, after Six Caps and Antonio).
 // Google now ships Display and Text as one family with an optical-size axis; at this size the browser picks the Display cut.
-const word = Big_Shoulders({ subsets: ["latin"], weight: "variable", axes: ["opsz"], variable: "--ms-font-word", display: "swap" });
+// next/font has no metric overrides for it, so it can't build a size-matched fallback (and warned on every build): the
+// fallback is named here instead, Impact, as in the CSS stacks.
+const word = Big_Shoulders({ subsets: ["latin"], weight: "variable", axes: ["opsz"], variable: "--ms-font-word", display: "swap", adjustFontFallback: false, fallback: ["Impact", "sans-serif"] });
 const michroma = Michroma({ subsets: ["latin"], weight: "400", variable: "--ms-font-head", display: "swap" });
 // Body text: Exo 2 (picked from nine options on 2026-11-17; it was Inter).
 const body = Exo_2({ subsets: ["latin"], variable: "--ms-font-body", display: "swap" });
