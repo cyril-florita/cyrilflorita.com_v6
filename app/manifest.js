@@ -4,7 +4,7 @@ export const dynamic = 'force-static';
 
 export default function manifest() {
   return {
-    name: 'Cyril Florita — Designer and Developer',
+    name: 'Cyril Florita — Creative Developer',
     short_name: 'Cyril',
     start_url: '/',
     display: 'standalone',

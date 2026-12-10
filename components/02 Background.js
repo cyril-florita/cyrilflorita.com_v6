@@ -42,7 +42,7 @@ const Background = ( { bgImage = "/img/cyril-profile-w-a-smile.jpg" } ) => {
                 <h2 className="cyril-up cyril-mb-30 glitch" data-text="About Me">About Me</h2>
                 <p className="cyril-mb-20">
                   
-                  I've built a reputation as a versatile Designer and Developer who crafts thoughtful, beautiful, and functional digital experiences.
+                  I've built a reputation as a versatile Creative Developer who crafts thoughtful, beautiful, and functional digital experiences.
                 </p>
                 <p className="cyril-mb-20">
                   I've consistently <strong className="cyril-accent">enhanced product value</strong>, <strong className="cyril-accent">driven marketing success</strong>, and <strong className="cyril-accent">delivered measurable business growth</strong> through cross-functional collaboration and creative problem-solving. 
