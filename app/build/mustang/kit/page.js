@@ -81,7 +81,7 @@ export default function Kit() {
           <p className="kit-top"><span>S650</span><span>Mustang <Slashes /></span></p>
           <h1>Campaign kit</h1>
           <p className="kit-tagline">One concept, everywhere the buyer is.</p>
-          <p className="kit-intro">The interactive ad is the center of the campaign. From the same car, stage, and type come a launch email with an animated hero, seven-second spots for social, a hero for the dealer&apos;s website, and display ads in the standard sizes, so the Mustang looks the same in the inbox, in the feed, and on every page. Everything here is ready to download; the prices and terms are sample content.</p>
+          <p className="kit-intro">This is a concept ad campaign, with the interactive ad at its center. From the same car, stage, and type come a launch email with an animated hero, seven-second spots for social, a hero for the dealer&apos;s website, and display ads in the standard sizes, so the Mustang looks the same in the inbox, in the feed, and on every page. Everything here is ready to download; the prices and terms are sample content.</p>
         </header>
 
         <div className="kit-body">
@@ -201,7 +201,7 @@ export default function Kit() {
       </main>
       <footer className="ms-footer">
         <p>3D model: <a href="https://sketchfab.com/3d-models/free-2024-ford-mustang-dark-horse-a29c8bb07f6e41b594fe2248366cffbf" target="_blank" rel="noopener noreferrer">“[FREE] 2024 Ford Mustang Dark Horse”</a> by <a href="https://sketchfab.com/livanovbog" target="_blank" rel="noopener noreferrer">livanovbog</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> (closed up, recolored and compressed for this page).</p>
-        <p>Unofficial concept. Not affiliated with or endorsed by Ford Motor Company. Ford and Mustang are trademarks of Ford Motor Company.</p>
+        <p>This is a concept ad: unofficial, and not affiliated with or endorsed by Ford Motor Company. Ford and Mustang are trademarks of Ford Motor Company.</p>
         <p>Designed and built by Cyril Florita · © {year}. All rights reserved. · <a href="/build/mustang/">The ad</a> · <a href="/">Back to portfolio</a></p>
       </footer>
     </>

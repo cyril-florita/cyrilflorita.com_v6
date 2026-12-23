@@ -35,6 +35,10 @@ const SECTIONS = [
 const P = "/img/portfolio/hearthside_";
 const URL = "cyrilflorita.com/build/hearthside";
 const LIVE = "/build/hearthside/";
+// The pitch to other agencies lives here only, not on the Hearthside site
+// itself (its footer row moved here on 2026-12-23).
+const PROPOSAL = `${LIVE}proposal/`;
+const MAILTO = `mailto:cyril.florita@pm.me?subject=${encodeURIComponent("Hearthside: a website and intake system for our agency")}`;
 
 // Desktop screens in the browser frame; phone screens in the phone frame.
 const Desktop = ({ name, caption, ratio, path = "" }) => (
@@ -74,13 +78,13 @@ const Page = () => {
         <div className="cyril-page cyril-project-page cyril-case-page">
 
           <CaseHero
-            category="Product Design & Development"
+            category="Branding, Product Design & Development"
             detail="Designed & Built"
             title="Hearthside"
             summary={CASE_SUMMARIES["/hearthside"]}
             facts={[
-              { label: "Target Clients", value: "Owners of home health agencies" },
-              { label: "Role", value: "Product Designer & Front-End Developer" },
+              { label: "Client", value: "Home Health Agency" },
+              { label: "Role", value: "Brand, Product Designer & Front-End Developer" },
               { label: "Platform & Tools", value: "Web — Desktop, Tablet, Mobile · Next.js, React, CSS" },
               { label: "Try It Live", value: <a className="cyril-dark" href={LIVE} target="_blank" rel="noopener">cyrilflorita.com/build/hearthside</a> },
             ]}
@@ -97,7 +101,7 @@ const Page = () => {
                 <li><strong>Referrals arrive by fax and voicemail:</strong> discharge planners send them and hear nothing back.</li>
                 <li><strong>Intake runs on inboxes:</strong> nobody can see who owns a referral, what&apos;s missing, or what&apos;s overdue.</li>
               </ul>
-              <p>Hearthside Home Health is my concept for an agency serving the San Fernando and Santa Clarita Valleys: a public website and the intake system behind it, working together. As product designer and front-end developer, I took it from brand to working product, solo, with three goals:</p>
+              <p>Hearthside Home Health is a public website for an agency serving the San Fernando and Santa Clarita Valleys, and the intake system behind it, working together. As product designer and front-end developer, I took it from brand to working product, solo, with three goals:</p>
               <ul className="cyril-case-list">
                 <li>make a stressful decision calm, with plain answers and one obvious next step</li>
                 <li>give referral partners a fast, trustworthy way to send a patient and follow it</li>
@@ -131,7 +135,7 @@ const Page = () => {
 
             {/* 02 — Results & Impact */}
             <CaseSection id="results" number={2} title="Results & Impact">
-              <p>Hearthside is a concept, not a live agency, so there are no patient or referral numbers, and I won&apos;t invent any. What it delivers is a complete, working product, fast and accessible on the live site:</p>
+              <p>Hearthside hasn&apos;t launched, so there are no patient or referral numbers, and I won&apos;t invent any. What it delivers is a complete, working product, fast and accessible on the live site:</p>
               <CaseStats items={[
                 { value: "91", label: "Performance (mobile)" },
                 { value: "100", label: "Accessibility" },
@@ -246,10 +250,13 @@ const Page = () => {
 
             <div className="cyril-case-cta">
               <div>
-                <h3 className="cyril-case-subheading">See it for yourself</h3>
-                <p>Send a sample referral, then watch it arrive on the intake board and get routed to a coordinator. Nothing is sent and nothing leaves your browser.</p>
+                <h3 className="cyril-case-subheading">Run a home health agency?</h3>
+                <p>I can design and build a website and intake system like this one for yours. The proposal covers the steps, typical timelines, and price ranges.</p>
               </div>
-              <a className="cyril-button" href={LIVE} target="_blank" rel="noopener">Try Hearthside live <Arrow /></a>
+              <div className="cyril-case-cta-actions">
+                <a className="cyril-button" href={MAILTO}>Email me</a>
+                <a className="cyril-button cyril-type-2" href={PROPOSAL} target="_blank" rel="noopener">Read the proposal <Arrow /></a>
+              </div>
             </div>
 
           </CaseLayout>
@@ -257,7 +264,7 @@ const Page = () => {
           <CaseNext
             href="/mustang"
             title="Mustang"
-            category="Interactive Ad Design & Development"
+            category="Concept Ad Design & Development"
             onBack={handleBackToPortfolio}
           />
 

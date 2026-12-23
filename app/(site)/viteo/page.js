@@ -73,13 +73,13 @@ const Page = () => {
         <div className="cyril-page cyril-project-page cyril-case-page">
 
           <CaseHero
-            category="Product Design & Development"
+            category="Branding, Product Design & Development"
             detail="Designed & Built"
             title="Viteo"
             summary={CASE_SUMMARIES["/viteo"]}
             facts={[
-              { label: "Target Clients", value: "Founders launching a subscription or wellness brand" },
-              { label: "Role", value: "Product Designer & Front-End Developer" },
+              { label: "Client", value: "Wellness Brand Founder" },
+              { label: "Role", value: "Brand, Product Designer & Front-End Developer" },
               { label: "Platform & Tools", value: "Web — Desktop, Tablet, Mobile · Next.js, React, three.js, CSS" },
               { label: "Try It Live", value: <a className="cyril-dark" href={LIVE} target="_blank" rel="noopener">cyrilflorita.com/build/viteo</a> },
             ]}
@@ -96,7 +96,7 @@ const Page = () => {
                 <li><strong>No &ldquo;why&rdquo;:</strong> people don&apos;t know why something is in their pack, so they stop taking it.</li>
                 <li><strong>Hard to control:</strong> skipping or pausing is buried, and cancelling feels like a trap.</li>
               </ul>
-              <p>Viteo is my concept for a direct-to-consumer subscription that fixes all three. As product designer and front-end developer, I took it from brand to working product, solo, with three goals:</p>
+              <p>Viteo is a direct-to-consumer subscription that fixes all three. As product designer and front-end developer, I took it from brand to working product, solo, with three goals:</p>
               <ul className="cyril-case-list">
                 <li>personalize every pack, and explain every pill in it</li>
                 <li>put customers in control, so retention is earned rather than trapped</li>

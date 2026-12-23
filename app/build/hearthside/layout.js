@@ -29,12 +29,12 @@ export const metadata = {
     template: "%s · Hearthside Home Health",
   },
   description:
-    "Hearthside Home Health, a home health website and intake system concept, designed and built by Cyril Florita.",
+    "Hearthside Home Health, a home health website and intake system, designed and built by Cyril Florita.",
   openGraph: {
     type: "website",
     siteName: "Cyril Florita",
     locale: "en_US",
-    images: [{ url: "/og/hearthside.jpg", width: 1200, height: 630, alt: "Hearthside Home Health, a home health website and intake system concept" }],
+    images: [{ url: "/og/hearthside.jpg", width: 1200, height: 630, alt: "Hearthside Home Health, a home health website and intake system" }],
   },
   twitter: { card: "summary_large_image", images: ["/og/hearthside.jpg"] },
 };

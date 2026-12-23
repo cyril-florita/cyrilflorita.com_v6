@@ -13,7 +13,7 @@ export const REFERRAL_FAX = "(818) 555-0187";
 // modal and the referrals page all read it, so they never disagree).
 export const HOURS = "7 days a week, 8 am to 6 pm";
 
-// The footer's pitch to agency owners: Cyril's email (same as the portfolio's
+// The proposal's pitch to agency owners: Cyril's email (same as the portfolio's
 // ContactBand), with a prefilled subject.
 export const PITCH_EMAIL = "cyril.florita@pm.me";
 export const PITCH_MAILTO = `mailto:${PITCH_EMAIL}?subject=${encodeURIComponent("Hearthside: a website and intake system for our agency")}`;

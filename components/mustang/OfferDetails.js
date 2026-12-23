@@ -55,7 +55,7 @@ export default function OfferDetails({ children }) {
             <button type="button" className="ms-btn ms-btn-ghost" onClick={() => setNote("Preview: in a live ad, this would call the dealership's sales team.")}>Call us</button>
           </div>
           <p className="ms-offer-note" role="status" aria-live="polite">{note}</p>
-          <p className="ms-offer-fine">All figures are sample content for this concept, not a real offer from Ford or a dealer.</p>
+          <p className="ms-offer-fine">All figures are sample content for this concept ad, not a real offer from Ford or a dealer.</p>
         </div>
       </dialog>
     </>

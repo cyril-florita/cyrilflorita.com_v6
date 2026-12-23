@@ -7,7 +7,7 @@ import "@/app/build/hearthside/css/proposal.css";
 // agency, how the work runs, and what it costs. Outside (public), so it has
 // no site nav or contact dock (it's a document, not part of the agency's
 // site); prints cleanly to a PDF. Not indexed and not in the sitemap: it's
-// shared by link, from the footer's "For agency owners" row.
+// shared by link, from the /hearthside case study only.
 
 export const metadata = {
   title: "A website and intake system for your agency",

@@ -87,13 +87,13 @@ const Page = () => {
         <div className="cyril-page cyril-project-page cyril-case-page">
 
           <CaseHero
-            category="Interactive Ad Design & Development"
+            category="Concept Ad Design & Development"
             detail="Designed & Built"
             title="Mustang"
             summary={CASE_SUMMARIES["/mustang"]}
             facts={[
-              { label: "Target Clients", value: "Car dealerships" },
-              { label: "Role", value: "Designer & Front‑End Developer" },   // a non-breaking hyphen: on narrower screens it wraps after "&", not inside "Front-End"
+              { label: "Client", value: "Car Dealership" },
+              { label: "Role", value: "Visual Designer & Front‑End Developer" },   // a non-breaking hyphen: on narrower screens it wraps after "&", not inside "Front-End"
               { label: "Platform & Tools", value: "Web — Desktop, Tablet, Mobile · Next.js, three.js, Blender" },
               { label: "Try It Live", value: <>The ad: <a className="cyril-dark" href={LIVE} target="_blank" rel="noopener noreferrer">cyrilflorita.com/build/mustang</a><br />The campaign kit: <a className="cyril-dark" href={KIT} target="_blank" rel="noopener noreferrer">cyrilflorita.com/build/mustang/kit</a></> },
             ]}
@@ -111,12 +111,12 @@ const Page = () => {
                 <li><strong>The offer is buried:</strong> the monthly price is easy to find, but the terms behind it are a click and a page load away.</li>
                 <li><strong>Nothing invites a second look:</strong> a static banner gives nobody a reason to stay on it.</li>
               </ul>
-              <p>This is my concept for a car dealership: a prototype that shows how I approach design across channels. At its center is a one-page interactive ad for the Mustang, built around a 3D Dark Horse you can turn, repaint, and look inside, with the lease offer under the car. It&apos;s designed mobile-first and progressively enhanced for desktops, and the same concept carries beyond the ad: a launch email, seven-second spots for social, a hero for the dealer&apos;s website, and display ads, gathered in a campaign kit the dealer&apos;s team can download. I designed and built it on my own, from the layout and type to the 3D scene, with four goals:</p>
+              <p>This is a concept ad for a car dealership, designed to work across channels. At its center is a one-page interactive ad for the Mustang, built around a 3D Dark Horse you can turn, repaint, and look inside, with the lease offer under the car. It&apos;s designed mobile-first and progressively enhanced for desktops, and the same idea carries beyond the ad: a launch email, seven-second spots for social, a hero for the dealer&apos;s website, and display ads, gathered in a campaign kit the dealer&apos;s team can download. I designed and built it on my own, from the layout and type to the 3D scene, with four goals:</p>
               <ul className="cyril-case-list">
                 <li>let people explore the car the way they would on the lot: walk around it, look inside, and pick a color</li>
                 <li>keep the offer in view the whole time, with its terms one tap away</li>
                 <li>design for the phone first, then enhance the experience for larger screens</li>
-                <li>make one creative concept that works across channels: web, email, and social</li>
+                <li>make one creative idea that works across channels: web, email, and social</li>
               </ul>
               <h3 className="cyril-case-subheading">What&apos;s Built</h3>
               <ul className="cyril-case-list">
@@ -130,7 +130,7 @@ const Page = () => {
                 <li><strong>A spec strip:</strong> 5.0 L V8, 500 hp, rear-wheel drive, 6 or 10 speeds, 2+2 seating</li>
                 <li><strong>A campaign kit:</strong> a launch email with the car turning in a GIF, seven-second spots in 9:16, 4:5, and 16:9, a 1920 × 600 website hero, display ads in six standard sizes (HTML5 with GSAP, GIF, and backup JPG), and stills of the three close-ups, all made from the same 3D car</li>
               </ul>
-              <p>It&apos;s a spec ad: unofficial, not affiliated with Ford, and every price and term in it is sample content. Nothing can be booked from it.</p>
+              <p>It&apos;s a concept ad: unofficial, not affiliated with Ford, and every price and term in it is sample content. Nothing can be booked from it.</p>
               <Cta inline />
               <Clip name="intro" caption="The preloader lights the lockup, then the car glides in under the word" />
               <CaseVideo src={`${P}glance.mp4`} caption="Every screen at a glance" frame={false} />
@@ -189,8 +189,8 @@ const Page = () => {
               <p>On a desktop, the same page is progressively enhanced. The windows move into a column beside the car, the paints become a rail down the left edge, the smoke becomes a live shader that stirs when you point at the car, the car leans slightly toward the pointer, and each window glows on hover. Nothing on the phone depends on any of it.</p>
               <h3 className="cyril-case-subheading">A Car Launch, on a Page</h3>
               <p>The layout follows a poster: the car in the middle of a dark studio, the model name huge behind it, the windows like a contact sheet down the side, and the price under the tires. The stage is wet, scuffed concrete with smoke drifting over it, so the car&apos;s paint and chrome have something to reflect, and the floor shows a short, faded reflection under the tires and a soft shadow, as a showroom floor would. The type is narrow and loud for the name (Big Shoulders, chosen from ten condensed faces), wide and mechanical for headings (Michroma), and plain for reading (Exo 2, chosen from nine side by side). One accent blue marks everything you can act on.</p>
-              <h3 className="cyril-case-subheading">One Concept, Many Channels</h3>
-              <p>The web page is one application of the idea, not the whole of it. The same stage, type, and car carry into a launch email, short spots for social, a website hero, and display ads: one creative concept with multiple applications, so the campaign looks and feels the same in the inbox, in the feed, on the dealer&apos;s site, and across the web. Every piece is in the <a className="cyril-dark" href={KIT} target="_blank" rel="noopener noreferrer">campaign kit</a>, with what it&apos;s for, its specs, and a download. The kit opens with the same 3D car, which you can drag all the way around.</p>
+              <h3 className="cyril-case-subheading">One Idea, Many Channels</h3>
+              <p>The web page is one application of the idea, not the whole of it. The same stage, type, and car carry into a launch email, short spots for social, a website hero, and display ads: one creative idea with multiple applications, so the campaign looks and feels the same in the inbox, in the feed, on the dealer&apos;s site, and across the web. Every piece is in the <a className="cyril-dark" href={KIT} target="_blank" rel="noopener noreferrer">campaign kit</a>, with what it&apos;s for, its specs, and a download. The kit opens with the same 3D car, which you can drag all the way around.</p>
               <CaseFigure src={`${P}desktop-kit.jpg`} alt="The Mustang campaign kit page: one concept, everywhere the buyer is" caption="The campaign kit" frame="browser" url={`${URL}/kit/`} />
               <p><strong>The email.</strong> A launch email for the dealer&apos;s list, built the way email has to be: tables and inline styles, a 600px column that stacks on phones, a button that holds up in Outlook, and web fonts only where the inbox allows them. The car turns at the top as a GIF: one full turn, looping, opening on the front three-quarter view, the only frame Outlook on Windows shows. Under it, the three close-ups from the ad&apos;s windows, the specs, and the offer, with every image and button leading back to the 3D ad.</p>
               <CaseGrid layout="two">
@@ -266,7 +266,7 @@ const Page = () => {
           <CaseNext
             href="/viteo"
             title="Viteo"
-            category="Product Design & Development"
+            category="Branding, Product Design & Development"
             onBack={handleBackToPortfolio}
           />
 

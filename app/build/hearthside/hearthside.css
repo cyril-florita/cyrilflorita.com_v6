@@ -650,12 +650,12 @@ body:has(.hs[data-hs-theme="shore"][data-hs-mode="dark"]) { background: #1E2A36;
 .hs-footer ul { display: grid; gap: 8px; list-style: none; }
 .hs-footer nav a { color: var(--hs-ink); }
 .hs-footer-grid > div:last-child p { margin-bottom: 12px; }
-.hs-footer-legal { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 40px; padding-block: 24px 40px; border-top: 1px solid var(--hs-rule); font-size: 15px; }
+.hs-footer-legal { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 40px; padding-block: 24px 104px; border-top: 1px solid var(--hs-rule); font-size: 15px; } /* the page ends here: room under it for the back-to-top button */
 .hs-footer-legal > p { grid-column: 1; }
 /* Colour scheme and light/dark, bottom right, centred on the legal lines. */
 .hs-footer-controls { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; align-items: center; gap: 12px; }
 @media (max-width: 760px) {
-  .hs-footer-legal { grid-template-columns: 1fr; }
+  .hs-footer-legal { grid-template-columns: 1fr; padding-bottom: 40px; }
   .hs-footer-controls { grid-column: 1; grid-row: auto; justify-content: space-between; margin-block: 8px; }
 }
 .hs-footer-legal p { color: var(--hs-ink-2); }
@@ -818,12 +818,6 @@ body:has(.hs[data-hs-theme="shore"][data-hs-mode="dark"]) { background: #1E2A36;
 .hs-done { display: grid; gap: 14px; padding: 28px; border: 1px solid var(--hs-rule); border-radius: var(--hs-radius); }
 .hs-done .hs-icon { width: 36px; height: 36px; color: var(--hs-ink); }
 .hs-muted { margin-top: 8px; color: var(--hs-ink-2); }
-
-/* Footer: the pitch to agency owners. */
-.hs-owner { display: grid; gap: 28px; }
-.hs-owner h2 { font-size: clamp(30px, 3vw, 40px); }
-.hs-owner p { margin-top: 14px; max-width: 64ch; color: var(--hs-ink-2); font-size: 19px; }
-.hs-owner-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 
 /* ================= Phones first =================
    The site is designed for a phone in a worried hand: message before
@@ -1060,7 +1054,7 @@ body:has(.hs[data-hs-theme="shore"][data-hs-mode="dark"]) { background: #1E2A36;
    line-height to match. Headings keep their own phone sizes. */
 @media (max-width: 760px) {
   .hs { font-size: 16px; line-height: 1.55; }
-  .hs-lede, .hs-hero .hs-lede, .hs-band p, .hs-owner p { font-size: 17px; line-height: 1.5; }
+  .hs-lede, .hs-hero .hs-lede, .hs-band p { font-size: 17px; line-height: 1.5; }
   .hs-footer { font-size: 15px; }
   .hs-footer-contact a { font-size: 17px; }
   .hs-clinician h3 { font-size: 19px; }
@@ -1563,21 +1557,15 @@ html[data-hs-vt="look"]::view-transition-new(*) { animation: hs-look-in 0.3s eas
 /* ---------- The footer, animated like the page ----------
    Its headings rise word by word and its paragraphs line by line (SplitHeads
    and LineReveal include .hs-footer); keyed to their headings, the link list
-   under "Hearthside" fades up one link after another and the agency-owner
-   buttons in a stagger, replaying with the heading. Nothing hides unless the
+   under "Hearthside" fades up one link after another, replaying with the
+   heading. Nothing hides unless the
    heading was split. */
 @media (prefers-reduced-motion: no-preference) {
   .hs-footer nav li { transition: opacity 0.7s var(--hs-ease-soft), translate 0.8s var(--hs-ease-soft); }
-  .hs-owner-ctas > * { transition: background-color var(--hs-dur-fast) var(--hs-ease), color var(--hs-dur-fast) var(--hs-ease), border-color var(--hs-dur-fast) var(--hs-ease), opacity 0.7s var(--hs-ease-soft) var(--d, 0s), translate 0.8s var(--hs-ease-soft) var(--d, 0s); }
   .hs-footer nav:has(h2.hs-split:not(.is-in)) li { opacity: 0; translate: 0 10px; transition: none; }
   .hs-footer nav li { transition-delay: calc(0.15s + var(--fi, 0) * 50ms); }
   .hs-footer nav li:nth-child(2) { --fi: 1; } .hs-footer nav li:nth-child(3) { --fi: 2; } .hs-footer nav li:nth-child(4) { --fi: 3; }
   .hs-footer nav li:nth-child(5) { --fi: 4; } .hs-footer nav li:nth-child(6) { --fi: 5; } .hs-footer nav li:nth-child(n+7) { --fi: 6; }
-  .hs-owner:has(h2.hs-split:not(.is-in)) .hs-owner-ctas > * { opacity: 0; translate: 0 14px; transition: none; }
-  .hs-owner:has(h2.is-in) .hs-owner-ctas > :nth-child(1) { --d: 0.45s; }
-  .hs-owner:has(h2.is-in) .hs-owner-ctas > :nth-child(2) { --d: 0.53s; }
-  .hs-owner:has(h2.is-in) .hs-owner-ctas > :nth-child(3) { --d: 0.61s; }
-  .hs-owner:has(h2.is-in) .hs-owner-ctas > :nth-child(4) { --d: 0.69s; }
 }
 
 /* ---------- Buttons and lists in rows, with their heading ----------

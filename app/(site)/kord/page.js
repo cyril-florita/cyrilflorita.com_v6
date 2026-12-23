@@ -85,12 +85,12 @@ const Page = () => {
         <div className="cyril-page cyril-project-page cyril-case-page">
 
           <CaseHero
-            category="E-commerce Design & Development"
+            category="Branding, E-commerce Design & Development"
             detail="Designed & Built"
             title="Kord"
             summary={CASE_SUMMARIES["/kord"]}
             facts={[
-              { label: "Target Clients", value: "Direct-to-consumer brands" },
+              { label: "Client", value: "Direct-to-Consumer Brand" },
               { label: "Role", value: "Brand, Product Designer & Front-End Developer" },
               { label: "Platform & Tools", value: "Web — Desktop, Tablet, Mobile · Next.js, three.js, Blender" },
               { label: "Try It Live", value: <a className="cyril-dark" href={LIVE} target="_blank" rel="noopener noreferrer">cyrilflorita.com/build/kord</a> },
@@ -108,7 +108,7 @@ const Page = () => {
                 <li><strong>You can&apos;t tell which one is yours:</strong> aero, climbing, endurance, and all-road bikes look alike in a grid, and the differences are in geometry tables most riders can&apos;t read.</li>
                 <li><strong>You can&apos;t be fitted:</strong> in a shop, someone checks your size and sets the bike up; online, you guess a frame size and hope.</li>
               </ul>
-              <p>Kord is my answer, a concept of my own: an online-only road-bike brand with four bikes, designed and built end to end, from the name and the logo to the 3D bike and the checkout. I did all of it on my own, with four goals:</p>
+              <p>Kord is my answer: an online-only road-bike brand with four bikes, designed and built end to end, from the name and the logo to the 3D bike and the checkout. I did all of it on my own, with four goals:</p>
               <ul className="cyril-case-list">
                 <li>let people look at the bike the way they would in a shop: turn it, pick a color, and see what it&apos;s made of</li>
                 <li>help them choose the right bike and size in under a minute, in their own words</li>
@@ -130,7 +130,7 @@ const Page = () => {
                 <li><strong>A preloader and text motion:</strong> the mark&apos;s arc turns like a pedal stroke while each page gets ready, and fades back in when you move to another page, so leaving and arriving read as one move; then the page comes in, and headings and copy rise into view as you scroll</li>
                 <li><strong>A design system page</strong> with every token, component, and the 3D studio, all live</li>
               </ul>
-              <p>Kord is a concept brand: every bike, price, and order in it is sample content, and nothing can be bought.</p>
+              <p>Every bike, price, and order in it is sample content, and nothing can be bought.</p>
               <Cta inline />
               <Clip name="intro" caption="The preloader hands over to the hero" />
               <Clip name="turn" caption="Turning the bike, a hotspot, and the five paints" />
@@ -248,7 +248,7 @@ const Page = () => {
           <CaseNext
             href="/hearthside"
             title="Hearthside"
-            category="Product Design & Development"
+            category="Branding, Product Design & Development"
             onBack={handleBackToPortfolio}
           />
 

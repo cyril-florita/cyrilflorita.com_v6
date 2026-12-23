@@ -536,7 +536,7 @@ const PortfolioIsotope = () => {
                   <h3>Case Study</h3>
                 </div>
                 <div className="cyril-project-descr">
-                  <p className="cyril-upper cyril-accent cyril-mb-10">E-commerce Design &amp; Development</p>
+                  <p className="cyril-upper cyril-accent cyril-mb-10">Branding, E-commerce Design &amp; Development</p>
                   <h4 className="cyril-up">Kord</h4>
                 </div>
               </div>
@@ -552,7 +552,7 @@ const PortfolioIsotope = () => {
                   <h3>Case Study</h3>
                 </div>
                 <div className="cyril-project-descr">
-                  <p className="cyril-upper cyril-accent cyril-mb-10">Product Design &amp; Development</p>
+                  <p className="cyril-upper cyril-accent cyril-mb-10">Branding, Product Design &amp; Development</p>
                   <h4 className="cyril-up">Hearthside</h4>
                 </div>
               </div>
@@ -568,7 +568,7 @@ const PortfolioIsotope = () => {
                   <h3>Case Study</h3>
                 </div>
                 <div className="cyril-project-descr">
-                  <p className="cyril-upper cyril-accent cyril-mb-10">Interactive Ad Design &amp; Development</p>
+                  <p className="cyril-upper cyril-accent cyril-mb-10">Concept Ad Design &amp; Development</p>
                   <h4 className="cyril-up">Mustang</h4>
                 </div>
               </div>
@@ -584,7 +584,7 @@ const PortfolioIsotope = () => {
                   <h3>Case Study</h3>
                 </div>
                 <div className="cyril-project-descr">
-                  <p className="cyril-upper cyril-accent cyril-mb-10">Product Design &amp; Development</p>
+                  <p className="cyril-upper cyril-accent cyril-mb-10">Branding, Product Design &amp; Development</p>
                   <h4 className="cyril-up">Viteo</h4>
                 </div>
               </div>

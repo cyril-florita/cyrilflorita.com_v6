@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { BASE, NAV, PHONE, PITCH_MAILTO, REFERRAL_FAX } from "./data";
-import { Button, Icon, LogoMark, Row } from "./ui";
+import { BASE, NAV, PHONE, REFERRAL_FAX } from "./data";
+import { Icon, LogoMark } from "./ui";
 import { ThemeSwitch } from "./client";
 
 export function Footer() {
@@ -47,24 +47,6 @@ export function Footer() {
         <p className="hs-footer-pitch">
           Designed and built by <a href="/">Cyril Florita</a> · © {year}. All rights reserved.
         </p>
-      </div>
-      {/* Last, after the legal lines: for home health owners who find the
-          concept, what it is and how to get one like it. */}
-      <div className="hs-wrap">
-        <Row label="For agency owners" labelledBy="hs-owner" tight>
-          <div className="hs-owner">
-            <div>
-              <h2 id="hs-owner">Run a home health agency?</h2>
-              <p>Hearthside is a concept: this website and the intake system behind it. If you&rsquo;d like the same for your agency, let&rsquo;s talk.</p>
-            </div>
-            <div className="hs-owner-ctas">
-              <Button href={PITCH_MAILTO} lead="mail">Email Cyril</Button>
-              <Button href={`${BASE}/intake/`} variant="secondary" icon="arrow">Try the intake demo</Button>
-              <Button href={`${BASE}/proposal/`} variant="secondary" icon="arrow">Read the proposal</Button>
-              <a className="hs-btn hs-btn-quiet" href="/">See more of Cyril&rsquo;s work</a>
-            </div>
-          </div>
-        </Row>
       </div>
     </footer>
   );

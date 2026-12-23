@@ -8,7 +8,7 @@ export { focusAfterMenuLink, onRadioKeyDown, radioTabIndex, useBackdropClose, us
 import { focusAfterMenuLink, onRadioKeyDown, radioTabIndex } from "./a11y";
 
 // Shared Viteo UI: logo, pill illustrations, buttons, and the page shell
-// (header, footer with the concept notice). Styles: app/build/viteo/viteo.css.
+// (header, footer with the credit line). Styles: app/build/viteo/viteo.css.
 
 // The Viteo mark: a "V" of two capsules meeting at the base, one glossy in
 // the theme's accent, one in ink. Gradient ids are per instance (useId).
@@ -528,7 +528,7 @@ export const Footer = () => (
         <InstallApp />
       </nav>
     </div>
-    {/* Always visible: this is a concept, designed and built, not a store. */}
+    {/* Always visible: the credit line. */}
     <div className="dl-wrap dl-footer-legal">
       <p>
         <strong>Designed and built by Cyril Florita</strong> &middot; &copy; {new Date().getFullYear()}. All

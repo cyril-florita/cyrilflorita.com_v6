@@ -92,7 +92,7 @@ const Page = () => {
           <CaseNext
             href="/kord"
             title="Kord"
-            category="E-commerce Design & Development"
+            category="Branding, E-commerce Design & Development"
             onBack={handleBackToPortfolio}
           />
 

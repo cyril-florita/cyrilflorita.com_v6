@@ -3279,12 +3279,18 @@ portfolio
 
     // My Work grid labels (category line) are smaller than the site-wide
     // .cyril-upper.
+    // The label scales down a little on narrow tiles (3 columns under ~1330px, 2 under
+    // ~790px) so "Branding, E-commerce Design & Development" stays on one line: a wrapped
+    // label makes its tile taller, and the masonry then deals the next row out of order.
     & .cyril-project-descr .cyril-upper {
         font-size: 14px;
+        font-size: clamp(12px, 3.95cqw, 14px);
+        line-height: 21px;
         font-weight: 600;
     }
 
     & .cyril-project-descr {
+        container-type: inline-size;
         padding-top: 30px;
         text-align: center;
 
@@ -4755,7 +4761,9 @@ scoped to .cyril-case-* so the other project pages keep their old layout.
 
 // Only on tablet/mobile: above 1200px the sticky rail's copy is always in
 // view (see .cyril-case-rail), so this one would be redundant.
-.cyril-case-back {
+// (Three classes, to outrank `.cyril-case-page .cyril-button:has(> svg)`, whose
+// display: inline-flex used to keep it on screen.)
+.cyril-case-page .cyril-case-back.cyril-button {
     margin-bottom: 60px;
 
     @media screen and (min-width: 1201px) {
