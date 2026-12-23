@@ -1,0 +1,75 @@
+/* The brand page (/build/tessel/brand/); only that page loads this file */
+.tb-header-end { margin-left: auto; }
+.tb-open { padding: 88px 0 136px; }
+.tb-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 72px; align-items: end; margin-bottom: 56px; }
+.tb-head .tl-lede { margin: 0 0 8px; }
+
+/* media: one frame for all of it */
+.tb-film, .tb-turn, .tb-still { border-radius: 28px; overflow: hidden; background: var(--tl-sunk); box-shadow: 0 0 0 1px var(--tl-line); }
+.tb-film { position: relative; margin: 0; width: min(1440px, 100vw - 64px); margin-inline: 50%; translate: -50% 0; }
+.tb-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.tb-still { display: block; width: 100%; height: auto; }
+
+/* on the film: a dark pill, readable over the day and the night half alike */
+.tb-play { position: absolute; left: 24px; bottom: 24px; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px 0 16px; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 999px; background: #010028; color: #FFFFFF; font-size: 14.5px; font-weight: 600; cursor: pointer; transition: scale 0.15s ease, background 0.2s ease; }
+.tb-play:hover { background: #14164A; }
+.tb-play:active { scale: 0.97; }
+.tb-play:focus-visible, .tb-turn-btn:focus-visible { outline-color: #FFFFFF; box-shadow: 0 0 0 7px #010028; border-radius: 999px; }
+.tb-play-icon { width: 12px; height: 12px; background: currentColor; clip-path: polygon(8% 0, 100% 50%, 8% 100%); }
+.tb-play-icon.is-playing { clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); }
+
+/* the tiles turning over */
+.tb-turn { position: relative; aspect-ratio: 16 / 9; }
+.tb-turn video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
+.tb-turn video.is-on { visibility: visible; }
+.tb-turn-btn { position: absolute; left: 50%; bottom: 32px; translate: -50% 0; min-width: 172px; }
+.tb-turn-btn:hover { translate: -50% -1px; }
+.tb-turn-btn:active { translate: -50% 0; }
+/* light/dark crossfades the page in one slow view transition, while the clip, on a layer of its own,
+   keeps playing (the header has one too, so the clip never slides over it) */
+.tb-turn { view-transition-name: tb-turn; }
+.tl:has(.tb) .tl-header { view-transition-name: tb-header; }
+:root:has(.tb)::view-transition-old(root), :root:has(.tb)::view-transition-new(root),
+:root:has(.tb)::view-transition-old(tb-header), :root:has(.tb)::view-transition-new(tb-header) { animation-duration: 1.4s; }
+::view-transition-group(tb-turn), ::view-transition-new(tb-turn) { animation: none; }
+::view-transition-old(tb-turn) { display: none; }
+
+.tb-mark-split { align-items: center; }
+.tb-grid { display: block; width: 100%; height: auto; }
+.tb-grid-lines { fill: none; stroke: var(--tl-line-strong); stroke-width: 0.03; }
+.tb-grid text { font: 500 0.95px var(--tl-font-text), sans-serif; fill: var(--tl-paper); font-variant-numeric: tabular-nums; }
+.tb-grid text.is-on-blue { fill: #FFFFFF; }
+.tb-rules { display: grid; gap: 0; margin-top: 40px; }
+.tb-rules li { padding: 18px 0; border-top: 1px solid var(--tl-line-strong); color: var(--tl-ink-2); }
+.tb-rules strong { color: var(--tl-ink); font-weight: 600; }
+
+.tb-glazes { display: grid; grid-template-columns: repeat(15, 1fr); gap: 40px 24px; margin-top: 40px; font-size: 15px; }
+.tb-glazes li { grid-column: span 3; display: grid; justify-items: start; align-content: start; }
+.tb-glazes li.is-main { grid-column: span 5; }
+.tb-chip { width: 100%; height: 56px; margin-bottom: 14px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--tl-line-strong); }
+.tb-glazes strong { font-weight: 600; }
+.tb-hex { color: var(--tl-ink-2); font-variant-numeric: tabular-nums; }
+.tb-use { color: var(--tl-ink-2); margin-top: 4px; }
+
+.tb-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.tb-end { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 64px; }
+
+@media (max-width: 960px) {
+  .tb-head { grid-template-columns: 1fr; gap: 20px; margin-bottom: 36px; }
+  .tb-open { padding: 56px 0 88px; }
+}
+@media (max-width: 760px) {
+  .tb-film { width: 100vw; border-radius: 0; box-shadow: none; }
+  .tb-play { left: 16px; bottom: 16px; }
+  .tb-turn, .tb-still { border-radius: 20px; }
+  .tb-turn { aspect-ratio: auto; overflow: visible; background: none; box-shadow: none; padding-bottom: 72px; }
+  .tb-turn video { position: static; display: block; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; }
+  .tb-turn video:not(.is-on) { position: absolute; inset: 0 0 auto; }
+  .tb-turn-btn { bottom: 0; width: 100%; }
+  .tb-pair { gap: 12px; }
+  .tb-pair .tb-still:nth-child(-n + 2) { grid-column: 1 / -1; }
+  .tb-glazes { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .tb-glazes li, .tb-glazes li.is-main { grid-column: auto; }
+  .tb-glazes li.is-main:first-child { grid-column: 1 / -1; }
+  .tb-end .tl-btn { width: 100%; }
+}

@@ -72,6 +72,11 @@ RedirectMatch 301 ^/(?:pitch|builds)/hearthside/contact/?$ /build/hearthside/?ca
 # prototype has no "quiz" wording left; old links and bookmarks land there.
 RedirectMatch 301 ^/(?:pitch|builds)/viteo/quiz/?$ /build/viteo/personalize/
 
+# Tessel became a budgeting app (2026-12-18): joining became connecting your bank, and the card
+# and Send screens were dropped.
+RedirectMatch 301 ^/build/tessel/open/?$ /build/tessel/start/
+RedirectMatch 301 ^/build/tessel/app/(?:card|send)/?$ /build/tessel/app/
+
 # The projects moved from /pitch/ to /builds/ (2026-11-25), then to /build/ (2026-12-01): every old
 # address, query kept. ("builds" needs the slash or the end after it, so /build/ itself never matches.)
 RedirectMatch 301 ^/(?:pitch|builds)(/.*)?$ /build$1

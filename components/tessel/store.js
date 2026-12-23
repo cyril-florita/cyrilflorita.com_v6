@@ -1,44 +1,64 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { BILLS, BUDGETS, CATEGORY } from "./data";
 
-// Payments "sent" in the preview, kept in this browser only (localStorage `tl-sent`) so the
-// Send flow feels real: each one appears in Activity and comes off the balance. Nothing leaves
-// the browser. Every stored value is checked on read, so a hand-edited or stale entry can't
-// break a page.
+// What you change in the preview, kept in this browser only (localStorage `tl-prefs`): budgets
+// you set, payments you moved to another category (by reference), and subscriptions you marked
+// to cancel. Every stored value is checked on read, so a hand-edited or stale entry can't break
+// a page; anything unknown is dropped.
 
-const KEY = "tl-sent";
+const KEY = "tl-prefs";
+const EMPTY = { budgets: {}, recat: {}, cancel: [] };
 const subs = new Set();
 let cache = null;
 
-const valid = (p) =>
-  p && typeof p === "object" && typeof p.to === "string" && p.to.length > 0 && p.to.length <= 60 &&
-  Number.isFinite(p.amount) && p.amount > 0 && p.amount <= 10000 && Number.isFinite(p.at) &&
-  (p.note === undefined || (typeof p.note === "string" && p.note.length <= 80)) &&
-  (p.ref === undefined || typeof p.ref === "string");
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const SUBS = new Set(BILLS.filter((b) => b.category === "subscriptions").map((b) => b.merchant));
+
+export function normalizePrefs(raw) {
+  const out = { budgets: {}, recat: {}, cancel: [] };
+  if (!raw || typeof raw !== "object") return out;
+  if (raw.budgets && typeof raw.budgets === "object") {
+    for (const [k, v] of Object.entries(raw.budgets)) if (own(BUDGETS, k) && Number.isFinite(v) && v >= 0 && v <= 100000) out.budgets[k] = Math.round(v);
+  }
+  if (raw.recat && typeof raw.recat === "object") {
+    for (const [k, v] of Object.entries(raw.recat)) if (/^TL-[0-9A-Z]{7}$/.test(k) && typeof v === "string" && own(CATEGORY, v)) out.recat[k] = v;
+  }
+  if (Array.isArray(raw.cancel)) out.cancel = [...new Set(raw.cancel.filter((m) => typeof m === "string" && SUBS.has(m)))];
+  return out;
+}
 
 function read() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(KEY) || "[]");
-    return Array.isArray(raw) ? raw.filter(valid).slice(0, 50) : [];
-  } catch { return []; }
+  if (cache) return cache;
+  try { cache = normalizePrefs(JSON.parse(localStorage.getItem(KEY) || "null")); } catch { cache = { ...EMPTY }; }
+  return cache;
 }
-const get = () => (cache ??= read());
-const emit = () => subs.forEach((f) => f());
-const write = (list) => { cache = list; try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {} emit(); };
-
-const EMPTY = [];
-export const useSent = () => useSyncExternalStore(
-  (f) => { subs.add(f); return () => subs.delete(f); },
-  get,
-  () => EMPTY,
-);
-
-export function addSent({ to, amount, note }) {
-  const ref = `TSL-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
-  const p = { to, amount: Math.round(amount * 100) / 100, at: Date.now(), ref, ...(note ? { note } : {}) };
-  write([p, ...get()].slice(0, 50));
-  return p;
+function write(next) {
+  cache = normalizePrefs(next);
+  try { localStorage.setItem(KEY, JSON.stringify(cache)); } catch {}
+  subs.forEach((f) => f());
 }
+const subscribe = (f) => {
+  subs.add(f);
+  const onStorage = (e) => { if (e.key === KEY) { cache = null; f(); } };
+  window.addEventListener("storage", onStorage);
+  return () => { subs.delete(f); window.removeEventListener("storage", onStorage); };
+};
 
-export const resetSent = () => write([]);
+export const usePrefs = () => useSyncExternalStore(subscribe, read, () => EMPTY);
+// the budgets in use: the defaults with your changes over them
+export const budgetsOf = (prefs) => ({ ...BUDGETS, ...prefs.budgets });
+
+export const setBudget = (id, amount) => write({ ...read(), budgets: { ...read().budgets, [id]: amount } });
+export const setCategory = (ref, category, original) => {
+  const recat = { ...read().recat };
+  if (category === original) delete recat[ref]; else recat[ref] = category;
+  write({ ...read(), recat });
+};
+export const toggleCancel = (merchant) => {
+  const c = read().cancel;
+  write({ ...read(), cancel: c.includes(merchant) ? c.filter((m) => m !== merchant) : [...c, merchant] });
+};
+export const resetPrefs = () => write(EMPTY);
+export const hasPrefs = (p) => Object.keys(p.budgets).length + Object.keys(p.recat).length + p.cancel.length > 0;

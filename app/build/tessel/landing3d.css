@@ -1,0 +1,66 @@
+/* The landing's 3D pieces. First the story (components/tessel/Opening3D.js); its layout comes from story.css */
+/* where the story is in 3D (WANT in Opening3D.js); .is-flat is a browser without WebGL */
+.ts-if-3d { display: none; }
+@media (min-width: 961px) and (min-height: 521px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ts-track:not(.is-flat) { --open: 330; --over: 115; --subs: 100; --phone: 105; }
+  .ts-track:not(.is-flat) .ts-if-3d { display: inline; }
+  .ts-track:not(.is-flat) .ts-if-flat { display: none; }
+}
+.o3-canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s ease; }
+.is-live .o3-canvas { opacity: 1; }
+.o3-labels { position: absolute; inset: 0; transform-origin: 0 0; }
+.o3-label.tl-tile { transition: none; opacity: 0; }
+.o3-label .tl-tile-face { inset: 0; background: none; box-shadow: none !important; animation: none; padding: 16px; color: #010028; }
+.o3-label .tl-tile-icon { top: 16px; left: 16px; opacity: 1; }
+.o3-label .tl-tile-share { color: inherit; }
+.o3-label.is-light .tl-tile-face { color: #FFFFFF; }
+.o3-label[data-fit="full"] .tl-tile-amount { font-size: 26px; }
+.o3-canvas ~ .ts-art .ts-cap { justify-content: flex-start; gap: 20px; }   /* the stamp stays clear of the receipts in the air */
+
+/* chapters 2–4 (storyChapters.js): layers of words, each laid flat at its height in the scene */
+.o3-layer { position: absolute; inset: 0; transform-origin: 0 0; visibility: hidden; }
+.o3-part, .o3-line { position: absolute; }
+.o3-part { color: #010028; opacity: 0; }
+.o3-layer.is-light .o3-part { color: #FFFFFF; }
+.o3-line { text-align: right; font-size: 14px; font-weight: 600; opacity: 0; }
+.o3-by { white-space: nowrap; opacity: 0; }
+.o3-sub.ts-sub { background: none; color: #010028; opacity: 0; }
+.o3-plus { position: absolute; font-size: 15px; font-weight: 600; color: #010028; opacity: 0; }
+.o3-phone .tl-phone { position: absolute; margin: 0; transform-origin: 0 0; background: none; box-shadow: none; opacity: 0; }
+.o3-phone .tl-phone-screen { background: none; }
+.o3-label.is-small .tl-tile-face { padding: 9px; }
+.o3-label.is-small .tl-tile-icon { top: 9px; left: 9px; }
+.o3-label.is-small .tl-tile-amount { font-size: 17px; }
+
+/* the safety section: a month under glass (LandingSections.js) */
+.tl[data-tl-mode="dark"] .o3-glass.is-day, .tl[data-tl-mode="light"] .o3-glass.is-night { display: none; }
+.o3-safe-head { max-width: 760px; }
+.o3-glass { display: block; margin-top: 56px; border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 1px var(--tl-line); }
+.o3-glass img { display: block; width: 100%; height: auto; }
+.o3-safe-row { display: grid; grid-template-columns: 420px 1fr; gap: 72px; align-items: start; margin-top: 64px; }
+.o3-safe-row :is(.tl-accounts-card, .tl-feature-list) { margin-top: 0; }
+.o3-safe-row .tl-feature-list { grid-template-columns: 1fr 1fr; gap: 36px 40px; }
+
+/* the closing band: the mark turns over beside the way in. Its ground is the picture's own */
+.o3-band { position: relative; display: grid; align-items: center; min-height: clamp(440px, 40vw, 720px); overflow: hidden; border-top: 1px solid var(--tl-line); }
+.o3-turn, .o3-turn video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.o3-turn { background: #D7DDE6 url(/build/tessel/landing/band-day-end.webp) 86% 50% / cover; }
+.tl[data-tl-mode="dark"] .o3-turn { background: #05060B url(/build/tessel/landing/band-night-end.webp) 86% 50% / cover; }
+.o3-turn video { object-fit: cover; object-position: 86% 50%; }
+.tl[data-tl-mode="dark"] .o3-turn .is-day, .tl[data-tl-mode="light"] .o3-turn .is-night { visibility: hidden; }
+.o3-band .tl-wrap { position: relative; }
+.o3-band-words { max-width: 56%; display: grid; justify-items: start; gap: 36px; }
+
+@media (max-width: 1080px) {
+  .o3-safe-row { grid-template-columns: 1fr; gap: 56px; }
+}
+@media (max-width: 700px) {
+  .o3-glass { margin-top: 40px; border-radius: 20px; }
+  .o3-safe-row { margin-top: 40px; }
+  .o3-safe-row .tl-feature-list { grid-template-columns: 1fr; }
+  .o3-band { min-height: max(125vw, 580px); align-items: end; padding-bottom: 48px; }
+  .o3-band-words { max-width: none; gap: 28px; }
+  .o3-turn { background: #D7DDE6 url(/build/tessel/landing/band-tall-day-end.webp) 50% 0 / cover; }
+  .tl[data-tl-mode="dark"] .o3-turn { background: #05060B url(/build/tessel/landing/band-tall-night-end.webp) 50% 0 / cover; }
+  .o3-turn video { object-position: 50% 0; }
+}

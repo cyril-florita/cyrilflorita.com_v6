@@ -22,7 +22,7 @@ import { CASE_SUMMARIES } from "@/components/data/caseSummaries";
 // Hearthside: a design & dev pitch (the live site is /build/hearthside/,
 // outside the portfolio layout). Screenshots were captured from the prototype
 // in headless Chrome: desktop at 1440×900, tablet at 820×1180, phone at
-// 390×844; the clips with CDP screencast (see CLAUDE.md).
+// 390×844; the clips with CDP screencast (see app/build/hearthside/README.md).
 
 const SECTIONS = [
   { id: "overview", label: "Overview" },

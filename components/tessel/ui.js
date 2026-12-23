@@ -13,6 +13,7 @@ export function LogoMark({ size = 24 }) {
   );
 }
 
+// The lockup: the mark and "tessel".
 export function Logo({ size = 24 }) {
   return (
     <span className="tl-logo">
@@ -55,7 +56,13 @@ const PATHS = {
   id: "M3 6h18v12H3zM7 10h4M7 14h6M15 9.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM13.5 15h3",
   face: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 10h.01M15 10h.01M9 15c1.7 1.3 4.3 1.3 6 0",
   check: "M5 12.5l4.5 4.5L19 7.5",
+  phone: "M5.5 4h3.2l1.8 4.6-2.3 1.4a11 11 0 0 0 5.8 5.8l1.4-2.3 4.6 1.8v3.2a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 4 5.6 1.5 1.5 0 0 1 5.5 4z",
   user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0",
+  budget: "M4 18a8 8 0 1 1 16 0M12 18l3.5-5M4 18h16",
+  bank: "M3 9.5 12 4l9 5.5M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7M3 20h18",
+  tag: "M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9zM8 8h.01",
+  up: "M7 17 17 7M9 7h8v8",
+  minus: "M5 12h14",
 };
 
 export function Icon({ name, size = 20, className = "" }) {

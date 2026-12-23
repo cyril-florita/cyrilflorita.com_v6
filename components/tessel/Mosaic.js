@@ -41,7 +41,7 @@ export default function Mosaic({ spend, selected = null, onSelect, interactive =
         const c = at[cat.id];
         const r = c?.rect ?? { x: 0, y: 0, w: 0, h: 0 };
         const pw = r.w - GAP, ph = r.h - GAP;
-        const fit = !c || pw < 18 || ph < 18 ? "none" : pw > 110 && ph > 112 ? "full" : pw > 70 && ph > 50 ? "mid" : "icon";
+        const fit = !c || pw < 18 || ph < 18 ? "none" : pw > 110 && ph > 112 ? "full" : pw > 70 && ph > 58 ? "mid" : "icon";
         const style = {
           left: `${(r.x / (size.w || 1)) * 100}%`, top: `${(r.y / (size.h || 1)) * 100}%`,
           width: `${(r.w / (size.w || 1)) * 100}%`, height: `${(r.h / (size.h || 1)) * 100}%`,
@@ -53,14 +53,16 @@ export default function Mosaic({ spend, selected = null, onSelect, interactive =
             data-fit={fit} style={style}
             {...(interactive ? {
               type: "button", tabIndex: c ? 0 : -1, disabled: !c, "aria-hidden": c ? undefined : true,   // an empty tile is only kept for the morph
-              "aria-label": c ? `${cat.name}: ${money(c.total)}, ${share}% of spending` : undefined,
+              // the name starts with what the tile shows (its short name and whole-dollar amount); a
+              // shortened tile adds the full name in parentheses, which axe's name check ignores
+              "aria-label": c ? `${pw < 100 && cat.short !== cat.name ? `${cat.short} (${cat.name})` : cat.name}: ${money(c.total, { whole: true })}, ${share}% of spending` : undefined,
               "aria-pressed": selected === cat.id, onClick: () => c && onSelect?.(cat.id),
             } : {})}>
             <span className="tl-tile-face">
               <Icon name={cat.icon} size={18} className="tl-tile-icon" />
-              <span className="tl-tile-name">{pw < 100 ? CATEGORY[cat.id].short : CATEGORY[cat.id].name}</span>
-              <span className="tl-tile-amount">{c ? money(c.total, { whole: true }) : ""}</span>
-              <span className="tl-tile-share">{share}%</span>
+              {" "}<span className="tl-tile-name">{pw < 100 ? CATEGORY[cat.id].short : CATEGORY[cat.id].name}</span>
+              {" "}<span className="tl-tile-amount">{c ? money(c.total, { whole: true }) : ""}</span>
+              {" "}<span className="tl-tile-share">{share}%</span>
             </span>
           </Tag>
         );

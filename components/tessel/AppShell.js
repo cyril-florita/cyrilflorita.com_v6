@@ -3,21 +3,25 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ModeToggle } from "./client";
+import { hasPrefs, resetPrefs, usePrefs } from "./store";
 import { Icon, Logo } from "./ui";
 
 // The app's frame: a phone-width column (centred on wider screens, with the page's paper
 // around it), a top bar with the logo and light/dark toggle, the screen, and a bottom tab bar.
 // The current tab is read from the path (trailing slash stripped: the export uses trailingSlash).
+// Beside it on desktop, the preview note, with a way to undo what you changed.
 
 const TABS = [
   { href: "/build/tessel/app/", label: "Home", icon: "home" },
   { href: "/build/tessel/app/insights/", label: "Insights", icon: "insights" },
+  { href: "/build/tessel/app/budgets/", label: "Budgets", icon: "budget" },
+  { href: "/build/tessel/app/recurring/", label: "Recurring", icon: "repeat" },
   { href: "/build/tessel/app/activity/", label: "Activity", icon: "list" },
-  { href: "/build/tessel/app/card/", label: "Card", icon: "card" },
 ];
 
 export default function AppShell({ children }) {
   const path = (usePathname() || "").replace(/\/$/, "") + "/";
+  const prefs = usePrefs();
   return (
     <div className="tl-app-page">
       <div className="tl-app">
@@ -41,10 +45,21 @@ export default function AppShell({ children }) {
           })}
         </nav>
       </div>
-      <aside className="tl-app-aside">
-        <p><strong>Preview mode.</strong> Tessel is a design concept, not a bank. The account, card and every figure here are sample data, and no money moves.</p>
-        <a href="/build/tessel/" className="tl-link">About Tessel</a>
-      </aside>
+      <AppAside>
+        {hasPrefs(prefs) && (
+          <button type="button" className="tl-link tl-link-btn" onClick={resetPrefs}>Undo my changes</button>
+        )}
+      </AppAside>
     </div>
+  );
+}
+
+export function AppAside({ children, text }) {
+  return (
+    <aside className="tl-app-aside">
+      <p><strong>Preview mode.</strong> {text || "Tessel is a design concept. The banks, accounts and payments are samples: nothing is connected, and budgets or categories you change stay in this browser."}</p>
+      {children}
+      <a href="/build/tessel/" className="tl-link">About Tessel</a>
+    </aside>
   );
 }

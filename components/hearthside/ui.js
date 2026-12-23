@@ -128,7 +128,7 @@ export function Row({ label, labelledBy, children, tight, id }) {
 // grading step) it renders the real image, cropped to `ratio` around
 // `position`; without it, a quiet block that says what the shot should be, so
 // the page doubles as the shot list. Every photo gets the same cool, faded grade
-// at export (see CLAUDE.md).
+// at export (see app/build/hearthside/README.md).
 export function Photo({ shot, ratio = "4 / 3", src, alt, position = "50% 50%", sizes = "(max-width: 900px) 92vw, 60vw" }) {
   // A real photo sits in a frame (the leaf shape, clipping), which paints a
   // tiny blurred preview (photo-lqip.js) until the image arrives, and lets the
