@@ -6,8 +6,9 @@
 .tl-ws { --tl-dock: 74px; min-height: 100vh; }     /* how tall the bar along the bottom is (the button back to the top keeps above it) */
 
 /* ---- phones: a top bar, and the screens along the bottom */
-.tl-side { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px 10px; }
-.tl-side-end { display: flex; align-items: center; gap: 10px; }
+.tl-side { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; padding: 14px 20px 10px; }
+.tl-side-top { flex: 1; display: flex; align-items: center; justify-content: space-between; min-height: 32px; }     /* the logo, and light or dark */
+.tl-side .tl-app-home { display: flex; }     /* no line box round the logo, so it centers on the button */
 .tl-side-note, .tl-side-undo, .tl-side-acc, .tl-side-link.is-wide { display: none; }
 /* no backdrop-filter on .tl-side here: it would pin this fixed bar to it instead of to the screen */
 .tl-side-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--tl-line); background: color-mix(in srgb, var(--tl-paper) 90%, transparent); backdrop-filter: blur(12px); }
@@ -18,6 +19,16 @@
 .tl-ws .tl-balance { padding: 0 0 4px; }
 .tl-ws :focus-visible { scroll-margin: 90px 0 110px; }
 @media (max-width: 480px) { .tl-side-link { font-size: 10.5px; } }
+/* on the way down both bars slide out of the way, and come back on the way up (hideOnScroll in client.js). Each part
+   moves by itself: moving .tl-side would pin the bottom bar to it. What's left of it lets taps through */
+@media (max-width: 700px) {
+  .tl-side-top, .tl-side::before, .tl-side-nav { transition: translate 0.35s var(--tl-ease); }
+  .tl.is-scroll-hidden .tl-side { pointer-events: none; }
+  .tl.is-scroll-hidden .tl-side-top { translate: 0 -96px; }
+  .tl.is-scroll-hidden .tl-side::before { translate: 0 -96px; }
+  .tl.is-scroll-hidden .tl-side-nav { translate: 0 100%; }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) { .tl-side-top, .tl-side::before, .tl-side-nav { transition: none; } }
 
 /* the pieces of a screen, stacked */
 .tl-list, .tl-home-main, .tl-home-side, .tl-home-col, .tl-rec-lists, .tl-rec-rest, .tl-sav-cols, .tl-sav-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: start; min-width: 0; }
@@ -60,6 +71,7 @@
   .tl-ws { --side: 104px; --tl-dock: 0px; display: grid; grid-template-columns: var(--side) minmax(0, 1fr); }   /* its last pixel is the line between them (glass.css) */
   .tl-side { height: 100dvh; flex-direction: column; justify-content: flex-start; gap: 28px; padding: 36px 13px 24px 12px; overflow-y: auto; scrollbar-width: none; }
   .tl-side .tl-logo-word { display: none; }
+  .tl-side-top { flex: none; flex-direction: column; gap: 22px; }
   .tl-side-nav { position: static; width: 100%; grid-template-columns: 1fr; gap: 6px; padding: 0; border: 0; background: none; backdrop-filter: none; }
   .tl-side-link.is-wide { display: grid; }
   .tl-side-link { padding: 10px 0; }
@@ -88,7 +100,7 @@
   .tl-ws .tl-screen { max-width: 1320px; padding: 36px 32px 72px; }
   .tl-ws .tl-card { padding: 22px; }
   .tl-ws .tl-with-pane { --pane: 340px; grid-template-columns: minmax(0, 1fr) var(--pane); gap: 28px; align-items: start; }
-  .tl-pane { position: sticky; top: 28px; max-height: calc(100dvh - 56px); overflow-y: auto; scrollbar-width: thin; border-radius: 26px; outline-offset: -2px; }
+  .tl-pane { position: sticky; top: 28px; max-height: calc(100dvh - 56px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--tl-accent) transparent; border-radius: 26px; outline-offset: -2px; }
   .tl-pane:not(.is-closable) .tl-sheet-close { display: none; }
   .tl-pane h3.tl-h3 { margin-top: 14px; }
   .tl-pane > .tl-card { padding: 24px 22px; border: 0; border-radius: 0; background: none; box-shadow: none; }
@@ -124,7 +136,9 @@
 @media (min-width: 1280px) {
   .tl-ws { --side: 280px; }
   .tl-side { align-items: stretch; gap: 32px; padding: 40px 25px 28px 24px; }
-  .tl-side .tl-app-home { padding: 0 10px; justify-self: start; }
+  .tl-side-top { flex-direction: row; }
+  .tl-side-top .tl-mode { margin-block: -12px; }     /* the row stays as tall as the logo */
+  .tl-side .tl-app-home { padding: 0 10px; }
   .tl-side .tl-logo-word { display: inline; }
   .tl-side-nav { gap: 2px; }
   .tl-side-link { grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 12px; padding: 11px 12px; font-size: 15px; }
@@ -138,10 +152,11 @@
   .tl-side-acc-sub { grid-column: 1 / -1; font-size: 12.5px; color: var(--tl-ink-2); }
   .tl-side-add { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; text-decoration: none; justify-self: start; }
   .tl-side-add:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .tl-side-foot { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 14px; padding: 0 0 0 12px; }
+  .tl-side-foot { display: grid; gap: 10px; padding: 0 12px; }
   .tl-side-note { display: block; font-size: 13px; line-height: 1.45; color: var(--tl-ink-2); }
+  .tl-side-note strong { font-weight: 700; }
   @media (max-height: 780px) { .tl-side { gap: 20px; padding-block: 34px 20px; } .tl-side-link { padding: 8px 12px; } .tl-side-acc { gap: 10px; padding-top: 16px; } .tl-side-acc ul { gap: 8px; } }
-  .tl-side-undo { display: block; grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .tl-side-undo { display: block; justify-self: start; }
   .tl-home-acc { display: none; }   /* they're in the sidebar */
 }
 @media (min-width: 1400px) {
@@ -159,7 +174,7 @@
 .tl-cal-n { padding: 0 2px; font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--tl-ink-2); }
 .tl-cal-day.is-today { box-shadow: inset 0 0 0 2px var(--tl-accent); }
 .tl-cal-day.is-today .tl-cal-n { font-weight: 700; color: var(--tl-ink); }
-.tl-cal-item { display: grid; width: 100%; padding: 6px 7px; border: 0; border-radius: 9px; background: var(--tile, var(--tl-sunk)); color: var(--tile-ink, var(--tl-ink)); font: inherit; font-size: 12px; line-height: 1.3; text-align: left; }
+.tl-cal-item { display: grid; width: 100%; padding: 6px 5px; border: 0; border-radius: 9px; background: var(--tile, var(--tl-sunk)); color: var(--tile-ink, var(--tl-ink)); font: inherit; font-size: 12px; line-height: 1.3; text-align: left; }
 .tl-cal-item.tl-swatch-in { background: var(--tl-accent); color: var(--tl-on-accent); }
 .tl-cal-item.tl-swatch-ink { box-shadow: inset 0 0 0 1px var(--tl-line-strong); }
 .tl-cal-name { font-size: 11.5px; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }

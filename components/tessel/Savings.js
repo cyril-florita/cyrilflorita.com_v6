@@ -37,7 +37,7 @@ export default function Savings() {
   return (
     <div className="tl-screen tl-savings">
       <div className="tl-sav-head">
-        <Link href="/build/tessel/app/" className="tl-icon-btn" aria-label="Back to Home"><Icon name="chevL" /></Link>
+        <Link href="/build/tessel/app/" className="tl-icon-btn is-back" aria-label="Back to Home"><Icon name="chevL" /></Link>
         <h1 className="tl-h1">Savings</h1>
       </div>
 

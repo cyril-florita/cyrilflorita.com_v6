@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { hideOnScroll } from "./client";
 import { PRICE } from "./data";
 import { Icon } from "./ui";
 
@@ -10,7 +11,7 @@ import { Icon } from "./ui";
 // The page's sections. On phones the links are a second row that scrolls sideways when they don't
 // fit (as in Hearthside), with a fade and a chevron at the edge that has more; the section on screen
 // is marked, and its link scrolled into view.
-const LINKS = [["app", "The App"], ["safe", "Accounts Safety"], ["pricing", "Pricing"], ["faq", "Questions"]];
+const LINKS = [["app", "The App"], ["safe", "Account Safety"], ["pricing", "Pricing"], ["faq", "Questions"]];
 export function LandingNav() {
   const strip = useRef(null);
   const [here, setHere] = useState(null);
@@ -48,7 +49,7 @@ export function LandingNav() {
 }
 
 // Phones and tablets: the two ways in, in a bar along the bottom (they're in the top bar on a
-// computer). It steps aside once the closing section's own button, or the footer, is on screen.
+// computer). It steps aside once the footer's own button, or what's under it, is on screen.
 export function Dock({ children }) {
   const [away, setAway] = useState(false);
   useEffect(() => {
@@ -57,7 +58,7 @@ export function Dock({ children }) {
       es.forEach((e) => on[e.isIntersecting ? "add" : "delete"](e.target));
       setAway(on.size > 0);
     });
-    document.querySelectorAll("[data-dock-away], .tl-footer").forEach((el) => io.observe(el));
+    document.querySelectorAll("[data-dock-away]").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
   return <div className={`tl-dock${away ? " is-away" : ""}`} role="region" aria-label="Get started"><div className="tl-wrap">{children}</div></div>;
@@ -93,22 +94,13 @@ export function PricingCard({ href }) {
 // bar). It stays near the top of the page and while the keyboard is in it.
 export function HeaderScroll({ hides = false }) {
   useEffect(() => {
-    const header = document.querySelector(".tl-header"), root = header?.closest(".tl");
+    const header = document.querySelector(".tl-header");
     if (!header) return;
-    let last = Math.max(0, scrollY);
-    const update = () => {
-      const y = Math.max(0, scrollY);
-      header.classList.toggle("is-scrolled", y > 4);
-      if (!hides) return;
-      if (y < 96 || header.contains(document.activeElement) && document.activeElement.matches(":focus-visible")) { root.classList.remove("is-scroll-hidden"); last = y; return; }
-      if (Math.abs(y - last) < 8) return;              // jitter: keep the anchor until a real move
-      root.classList.toggle("is-scroll-hidden", y > last);
-      last = y;
-    };
+    const update = () => header.classList.toggle("is-scrolled", scrollY > 4);
     update();
     addEventListener("scroll", update, { passive: true });
-    header.addEventListener("focusin", update);
-    return () => { removeEventListener("scroll", update); header.removeEventListener("focusin", update); root.classList.remove("is-scroll-hidden"); };
+    const stop = hides ? hideOnScroll(header) : null;
+    return () => { removeEventListener("scroll", update); stop?.(); };
   }, [hides]);
   return null;
 }

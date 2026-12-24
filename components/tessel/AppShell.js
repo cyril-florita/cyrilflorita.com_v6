@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ModeToggle, ToTop, useMonths } from "./client";
+import { useEffect, useRef } from "react";
+import { ModeToggle, ToTop, hideOnScroll, useMonths } from "./client";
 import { ACCOUNTS, balances, money } from "./data";
 import { hasPrefs, resetPrefs, usePrefs } from "./store";
 import { Icon, Logo } from "./ui";
+import WallLight from "./WallLight";
 
 // The web app's frame. On a computer: a sidebar (the screens, the connected accounts with their
 // balances, a note on where changes are kept) beside a full-width page. Between 701 and 1279px the sidebar
@@ -45,11 +47,17 @@ function SideAccounts() {
 export default function AppShell({ children }) {
   const path = (usePathname() || "").replace(/\/$/, "") + "/";
   const prefs = usePrefs();
+  const side = useRef(null);
+  useEffect(() => hideOnScroll(side.current, { atEnd: true }), []);       // on phones (app.css): the top bar and the one along the bottom
   return (
     <div className="tl-ws">
       <a href="#main" className="tl-skip">Skip to content</a>
-      <header className="tl-side">
-        <a href="/build/tessel/" className="tl-app-home" aria-label="Tessel home"><Logo size={24} /></a>
+      <WallLight />
+      <header className="tl-side" ref={side}>
+        <div className="tl-side-top">
+          <a href="/build/tessel/" className="tl-app-home" aria-label="Tessel home"><Logo size={24} /></a>
+          <ModeToggle />
+        </div>
         <nav className="tl-side-nav" aria-label="App">
           {SCREENS.map((s) => {
             const on = path === s.href;
@@ -63,9 +71,8 @@ export default function AppShell({ children }) {
         </nav>
         <SideAccounts />
         <div className="tl-side-foot">
-          <p className="tl-side-note">Budgets and categories you change stay in this browser.</p>
+          <p className="tl-side-note"><strong>This is only a demo.</strong> Budgets and categories you change stay in this browser.</p>
           {hasPrefs(prefs) && <button type="button" className="tl-link tl-link-btn tl-side-undo" onClick={resetPrefs}>Undo My Changes</button>}
-          <div className="tl-side-end"><ModeToggle /></div>
         </div>
       </header>
       <main id="main" tabIndex={-1}>{children}</main>

@@ -98,7 +98,7 @@ export default function Connect() {
           <div className="tl-screen">
             {at >= 0 && step !== "build" && (
               <div className="tl-flow-bar">
-                <button type="button" className="tl-icon-btn" onClick={back} aria-label="Back"><Icon name="chevL" /></button>
+                <button type="button" className="tl-icon-btn is-back" onClick={back} aria-label="Back"><Icon name="chevL" /></button>
                 <ol className="tl-steps" aria-label="Steps">
                   {STEPS.map((s, i) => <li key={s} className={at >= i ? "is-on" : ""}><span className="tl-sr">Step {i + 1} of {STEPS.length}{s === step ? " (current)" : ""}</span></li>)}
                 </ol>
@@ -108,7 +108,7 @@ export default function Connect() {
             {step === "welcome" && (
               <div className="tl-open-welcome">
                 <h1 className="tl-display tl-display-sm" ref={head} tabIndex={-1}>Your month, <em>in two minutes.</em></h1>
-                <p className="tl-lede">Connect your bank and your card, and Tessel reads the last four months of payments, sorts them, and builds your mosaic.</p>
+                <p className="tl-lede">Connect your accounts, and Tessel reads the last four months of payments, sorts them, and builds your mosaic.</p>
                 <ul className="tl-rows tl-open-list">
                   <li className="tl-row"><span className="tl-swatch tl-cat-housing"><Icon name="bank" size={16} /></span><span className="tl-row-main">Choose your bank<span className="tl-row-sub">Banks, credit unions, and cards</span></span></li>
                   <li className="tl-row"><span className="tl-swatch tl-cat-groceries"><Icon name="lock" size={16} /></span><span className="tl-row-main">Sign in on your bank’s screen<span className="tl-row-sub">Tessel never sees your password</span></span></li>

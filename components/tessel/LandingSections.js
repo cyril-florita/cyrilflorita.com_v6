@@ -1,11 +1,12 @@
 import { PricingCard } from "./Landing";
+import LoopClip from "./LoopClip";
 import TurnBand from "./TurnBand";
 import { PHOTOS, UNSPLASH, profile } from "./photos";
 import { ACCOUNTS, PRICE } from "./data";
 import { Icon, Logo } from "./ui";
 
-// The landing page's sections after the story: the web app's picture, safety, price, questions, closing
-// band, footer (with the credits for the photos in the tiles). The safety section's glass case and the band's turning logo are rendered in Blender from
+// The landing page's sections after the story: the web app's picture, safety, price, questions, and
+// the footer, which opens with the last call to action and ends with the credits for the photos in the tiles. The safety section's glass case and the footer's turning logo are rendered in Blender from
 // the brand film's tiles (scripts/tessel/brand_stills.py: glass, band); styles in landing3d.css.
 
 const APP = "/build/tessel/app/";
@@ -37,7 +38,7 @@ const SAFE = [
   { mark: "plug", title: "Disconnect in a tap", text: "Remove an account, or delete everything, whenever you like." },
 ];
 const FAQ = [
-  { q: "Is it safe to connect my bank?", a: "You sign in on your bank’s own screen, so Tessel never sees your password, and the connection is read-only: Tessel can see balances and payments, but it can’t move money or make payments. You can disconnect an account, or delete everything, at any time." },
+  { q: "Is it safe to connect my accounts?", a: "You sign in on your bank’s own screen, so Tessel never sees your password, and the connection is read-only: Tessel can see balances and payments, but it can’t move money or make payments. You can disconnect an account, or delete everything, at any time." },
   { q: "Which accounts can I connect?", a: "Checking, savings, and credit cards from US banks, credit unions, and card issuers. Moving money between your own accounts, like paying off a card, isn’t counted as spending, so nothing is counted twice." },
   { q: "Do I need to install anything?", a: "No. Tessel is a web app, so it runs in the browser on your phone, tablet, and computer. If you’d like an icon for it, add it to your home screen or dock." },
   { q: "How does the mosaic work?", a: "Each spending category is a tile, sized by its share of the month. The layout keeps tiles close to square so they’re easy to compare, and the same tiles move and resize between months, so a change in your spending shows as a change in shape." },
@@ -55,7 +56,8 @@ function Points({ items }) {
 }
 
 // The web app in a browser window: Insights with a tile open, captured from the built app
-// (new-work/tessel-case/webapp.mjs). One per mode, like the glass case; phones get the phone layout.
+// (new-work/tessel-case/webapp.mjs). One per mode, like the glass case; phones get the phone layout. Over
+// it, a loop of the app in use that starts and ends on that picture (r-window.mjs beside it).
 export const AppWindow = ({ mode }) => (
   <figure className={`tl-window is-${mode}`}>
     <span className="tl-window-bar" aria-hidden="true">
@@ -68,6 +70,7 @@ export const AppWindow = ({ mode }) => (
         width="2400" height="1500" loading="lazy" decoding="async"
         alt="Tessel’s Insights screen: November as a mosaic of categories, with Groceries chosen, and its shops and last four months listed beside it" />
     </picture>
+    <LoopClip group="window" src={`${IMG}webapp-${mode}`} phone={`${IMG}webapp-phone-${mode}`} />
   </figure>
 );
 
@@ -106,8 +109,8 @@ export function SafeSection() {
     <section className="tl-section tl-section-surface tl-plaster" id="safe" aria-labelledby="tl-safe-h">
       <div className="tl-wrap">
         <div className="o3-safe-head" data-reveal>
-          <h2 id="tl-safe-h" className="tl-display tl-display-md">It can see your money. <em className="tl-own-line">It can’t touch it.</em></h2>
-          <p className="tl-lede">Connecting a bank is a lot to ask, so here’s exactly what Tessel can and can’t do.</p>
+          <h2 id="tl-safe-h" className="tl-display tl-display-md">Tessel is <span className="tl-nb">read-only.</span> <em className="tl-own-line">Only you can move your money.</em></h2>
+          <p className="tl-lede">Connecting your accounts is a lot to ask, so here’s exactly what Tessel can and can’t do.</p>
         </div>
         <div data-reveal><Glass mode="day" alt={alt} /><Glass mode="night" alt={alt} /></div>
         <div className="o3-safe-row">
@@ -124,8 +127,8 @@ export function PricingSection() {
     <section className="tl-section" id="pricing" aria-labelledby="tl-price-h">
       <div className="tl-wrap tl-split tl-price-split">
         <div data-reveal>
-          <h2 id="tl-price-h" className="tl-display tl-display-md">One plan. <em>No ads, ever.</em></h2>
-          <p className="tl-lede">Free apps are paid for by selling your attention or your data. Tessel is paid for by the people who use it, so it only has to work for them.</p>
+          <h2 id="tl-price-h" className="tl-display tl-display-md">One plan. <em className="tl-own-line">No ads. No selling your data.</em></h2>
+          <p className="tl-lede">Free apps are paid for by selling your attention or your data. Tessel runs on subscriptions, so you don’t have to worry about ads or your data being sold.</p>
         </div>
         <div data-reveal><PricingCard href={START} /></div>
       </div>
@@ -154,25 +157,21 @@ export function FaqSection() {
   );
 }
 
-export function BandSection() {
-  return (
-    <section className="o3-band" aria-labelledby="tl-band-h">
-      <TurnBand />
-      <div className="tl-wrap">
-        <div className="o3-band-words">
-          <h2 id="tl-band-h" className="tl-display tl-display-md">See your month <em>as a mosaic.</em></h2>
-          <a href={START} className="tl-btn tl-btn-lg o3-band-btn" data-dock-away="">Connect Your Bank <Icon name="arrow" size={18} /></a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// `brand`: on the brand page, which has no photos to credit and needs no link to itself
+// The last way in and the small print are one section, on one ground: black at night, brand blue by day.
+// `brand`: on the brand page, which has its own way in, no photos to credit, and needs no link to itself
 export function LandingFooter({ brand = false }) {
   return (
     <footer className="tl-footer">
-      <div className="tl-wrap tl-footer-row">
+      {!brand && <section className="o3-band" aria-labelledby="tl-band-h">
+        <TurnBand />
+        <div className="tl-wrap">
+          <div className="o3-band-words">
+            <h2 id="tl-band-h" className="tl-display tl-display-md">Turn this month’s spending <em>into a mosaic.</em></h2>
+            <a href={START} className="tl-btn tl-btn-primary tl-btn-lg o3-band-btn" data-dock-away="">Try Tessel Free <Icon name="arrow" size={18} /></a>
+          </div>
+        </div>
+      </section>}
+      <div className="tl-wrap tl-footer-row" data-dock-away="">
         <div className="tl-footer-brand">
           <Logo size={24} />
           <p className="tl-slogan">Get a clear, big picture <em>of where your money goes.</em></p>

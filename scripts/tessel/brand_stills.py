@@ -4,10 +4,10 @@ Tessel's brand stills, from the same tiles, glazes and light as the film (brand_
   Blender -b -P scripts/tessel/brand_stills.py -- <icon|icon_night|glazes|month|edge> <out.png> [width] [samples]
 
 and the landing page's: the month in a glass case (safety section; `_night` for dark mode), and the
-mark turning over once on flat blue (closing band, the same in both modes), as frames into a folder.
+mark turning over and back (beside the footer's call to action) on flat blue, or black at night, as frames into a folder.
 `_tall` is for phones.
   ... -- <glass|glass_night|glass_tall|glass_tall_night> <out.png> [width] [samples]
-  ... -- <band|band_tall> <out_dir> [width] [samples] [from] [to]
+  ... -- <band|band_night|band_tall|band_tall_night> <out_dir> [width] [samples] [from] [to]
 """
 import bpy, sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -186,26 +186,33 @@ elif name.startswith("glass"):
     if tall: aspect = 0.76; camera((0.47, 0.37, -0.11), 19.2, -38, 33, 62, 2.6, focus=(2.2, -1.6, 0.4))       # phones: along the case
     else: aspect = 0.465; camera((-0.18, -0.05, 0.42), 21, -76, 29, 62, 2.2, focus=(0, -1.6, 0.4))
 elif name.startswith("band"):
-    # the mark turning over once on a flat ground in the brand's blue: at first it's as blue as the ground, then porcelain,
+    # the mark turning over, and over again, on a flat ground in the brand's blue: at first it's as blue as the ground, then porcelain,
     # with the big tile a step lighter than the ground. A sun and an even sky add up to 1 on that ground, so it comes out as
-    # one flat colour, exactly WALL (landing3d.css's --band): the page carries it on, and there's no pool of light to cut off
-    tall = "tall" in name; K = 1.75; WALL = srgb("#2F55FF"); SUN, WARM = 0.62, (1.0, 0.985, 0.965); az, el = math.radians(138), math.radians(50)
-    ink = glaze("ink", srgb("#F1F4FA"), WALL, seed=0.4); blue = glaze("blue", srgb("#4A80FF"), WALL, seed=0.7); blue.node_tree.nodes["UNI"].inputs[0].default_value = 0.9
+    # one flat colour, exactly WALL (the footer's, in tessel.css): the page carries it on, and there's no pool of light to cut off
+    # At night (_night) the ground is plain black, as the page is, and the tiles start as satin black slabs.
+    night, tall = name.endswith("night"), "tall" in name; K = 1.75; WALL = srgb("#000000" if night else "#2F55FF"); SUN, WARM = 0.62, (1.0, 0.985, 0.965); az, el = math.radians(138), math.radians(50)
+    under = srgb("#24252B") if night else WALL
+    ink = glaze("ink", srgb("#F1F4FA"), under, seed=0.4); blue = glaze("blue", srgb("#2F55FF" if night else "#4A80FF"), under, seed=0.7); blue.node_tree.nodes["UNI"].inputs[0].default_value = 0.9
     base = F.H * K; band_tiles = []
     for nm, x, y, w, h, b, _ in F.MARK:
         k = 0.1 * K; o = tile(nm, (x + w / 2 - 12) * k, (12 - y - h / 2) * k, w * k, h * k, 0.25 * K, blue if b else ink, 0, base); band_tiles.append((o, o.location.copy(), h * k / 2))
-    END_ = 66
+    # two turns, both the same way round: frames 0 to 66 to the mark, 67 to 133 on to where they began, so the clip can loop
+    TURN = 67; END_ = 2 * TURN - 1
     for i, (o, at, hh) in enumerate(band_tiles):
         for f in range(0, END_ + 1):
-            u = F.span(f, 2 + i * 7, 2 + i * 7 + 38); ang = math.pi * F.smoother(F.clamp(u * 1.04))
+            half, g = divmod(f, TURN); u = F.span(g, 2 + i * 7, 2 + i * 7 + 38); ang = math.pi * (half + F.smoother(F.clamp(u * 1.04)))
             o.location = at + Vector((0, 0, math.sin(math.pi * u) ** 0.9 * (hh * 1.05 + 0.3) if 0 < u < 1 else 0)); o.rotation_quaternion = Quaternion((1, 0, 0), math.pi - ang)
             F.key(o, "location", f); F.key(o, "rotation_quaternion", f)
     g = ground(); m = bpy.data.materials.new("flat"); nt = F.nodes(m); d = F.N(nt, "ShaderNodeBsdfDiffuse"); d.inputs[0].default_value = WALL; nt.links.new(d.outputs[0], F.N(nt, "ShaderNodeOutputMaterial").inputs[0]); g.data.materials[0] = m
-    way = Vector((math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el))); s = light("sun", "SUN", way * 12, (0, 0, 0), SUN * math.pi / math.sin(el), WARM); s.data.angle = math.radians(7); s.visible_glossy = False
-    sky(1.0, glossy="#0A1F9A"); next(n for n in sc.world.node_tree.nodes if n.type == "MIX").inputs[6].default_value = tuple(1 - SUN * c for c in WARM) + (1,)
+    if night:       # a lamp from the upper left that falls off across the tiles, and a rim on their far edges: nothing tints them
+        for gm in (ink, blue): next(n for n in gm.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Coat Roughness"].default_value = 0.1
+        s = light("lamp", "AREA", (-7, 6, 9), (0.3, -0.3, 0), 1280, (1.0, 0.99, 0.975), shape="DISK", size=2.4); s.visible_glossy = False; sky(0.2, "#E4E7EE", "#1C1D22")
+        light("rim", "AREA", (9, 6, 3.2), (0, 0, 0.2), 420, (0.94, 0.96, 1.0), shape="RECTANGLE", size=6, size_y=2)
+    way = Vector((math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el))); s = night or light("sun", "SUN", way * 12, (0, 0, 0), SUN * math.pi / math.sin(el), WARM)
+    if not night: s.data.angle = math.radians(7); s.visible_glossy = False; sky(1.0, glossy="#0A1F9A"); next(n for n in sc.world.node_tree.nodes if n.type == "MIX").inputs[6].default_value = tuple(1 - SUN * c for c in WARM) + (1,)
     # for the tiles alone: a front light, or their white sides go lavender off the blue, and a window for the glaze to mirror
-    fill = light("fill", "AREA", (-7, -14, 5), (0, 0, 0.2), 900, (1.0, 0.985, 0.95), shape="RECTANGLE", size=9, size_y=4); fill.visible_glossy = False; only("the_tiles", [o for o, _, _ in band_tiles], [fill])
-    me = bpy.data.meshes.new("pane"); me.from_pydata([(-5, -3, 0), (5, -3, 0), (5, 3, 0), (-5, 3, 0)], [], [(0, 1, 2, 3)]); m = bpy.data.materials.new("pane"); nt = F.nodes(m); e = F.N(nt, "ShaderNodeEmission"); e.inputs[0].default_value = srgb("#C4DCFF"); e.inputs[1].default_value = 2.6
+    fill = light("fill", "AREA", (-7, -14, 5), (0, 0, 0.2), 1000 if night else 900, (1.0, 0.985, 0.95), shape="RECTANGLE", size=9, size_y=4); fill.visible_glossy = False; only("the_tiles", [o for o, _, _ in band_tiles], [fill])
+    me = bpy.data.meshes.new("pane"); me.from_pydata([(-5, -3, 0), (5, -3, 0), (5, 3, 0), (-5, 3, 0)], [], [(0, 1, 2, 3)]); m = bpy.data.materials.new("pane"); nt = F.nodes(m); e = F.N(nt, "ShaderNodeEmission"); e.inputs[0].default_value = srgb("#A9D2FF" if night else "#C4DCFF"); e.inputs[1].default_value = 1.3 if night else 2.6
     nt.links.new(e.outputs[0], F.N(nt, "ShaderNodeOutputMaterial").inputs[0]); me.materials.append(m); o = add(bpy.data.objects.new("pane", me)); o.location = (-3, 9, 13); o.rotation_mode = "QUATERNION"; o.rotation_quaternion = (-o.location).to_track_quat("-Z", "Y")
     for k in ("visible_camera", "visible_diffuse", "visible_shadow"): setattr(o, k, False)
     # framed round the mark, with room for the turn and its shadows. The page lines the mark up with its text by where it
@@ -214,6 +221,7 @@ elif name.startswith("band"):
     else: camera((-4.9, 0.05, 0.1), 23, -90, 62, 50, 2.0, focus=(0, 0, 0.2)); aspect = crop((1440, 576), 778, 0, 1538, 576)
 
 F.setup(width, samples, round(width * aspect / 2) * 2); sc.render.use_motion_blur = name.startswith("band")
+if name.startswith("band"): sc.render.use_persistent_data = False          # kept between frames, a tile that had just stopped moving came out black, or not at all
 if name.startswith("band"): sc.view_settings.view_transform = "Standard"          # colours as given: the ground has to match the page's
 if name.startswith("glass"): sc.cycles.max_bounces = 20; sc.cycles.transmission_bounces = 16; sc.cycles.transparent_max_bounces = 16
 cut = name.startswith("glass")

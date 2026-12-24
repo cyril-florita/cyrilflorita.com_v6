@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import Story, { Intro, Over, Phone, Screen, Still, Subs, Went, day, useStill, whole, wordsOf } from "./Story";
+import Story, { Intro, Over, Phone, Screen, Still, Subs, Went, besidePhone, day, useStill, whole, wordsOf } from "./Story";
 import { useMonths } from "./client";
 import { CATEGORY, accountOf, inWords, money } from "./data";
 import { clamp, inOut, mix, noise, ramp } from "./ease";
 import { PHOTO_SHEET } from "./photos";
+import StoryProgress, { showProgress } from "./StoryProgress";
 import { createChapters, hitIsUp, view } from "./storyChapters";
 import { storyData } from "./storyData";
 import { DEPTH, NOTE, FOOT, PITCH, ROUND, SW, between, cellAt, flight, hides, homeAt, layStory, tall, thickOf } from "./storyFlight";
@@ -51,6 +52,7 @@ export default function Opening3D() {
       <div className="ts-stage">
         <div className="ts-copy"><Intro /></div>
         {data && (want && !failed ? <Scene root={root} data={data} onFail={fail} /> : <Story root={root} data={data} />)}
+        {data && <StoryProgress />}
       </div>
       <noscript><style>{".ts-track { height: auto !important; }"}</style></noscript>
     </section>
@@ -142,8 +144,8 @@ function Scene({ root, data, onFail }) {
         <div className="ts-cap"><span><strong>{whole(data.subsTotal)}</strong> on subscriptions</span></div>
       </div>
       <div className="ts-side"><Went {...data} /></div>
-      <div className="ts-side"><Over {...data} /></div>
-      <div className="ts-side"><Subs {...data} /></div>
+      <div className="ts-side"><Over /></div>
+      <div className="ts-side"><Subs /></div>
       <div className="ts-side"><Phone /></div>
     </>
   );
@@ -174,7 +176,7 @@ function Chapters({ month, total, over, subs, rise, up }) {
 
 function run(el, canvas, data, { createScene, Color }) {
   const { pays, spend, total } = data, $ = (s) => el.querySelector(s);
-  const stage = $(".ts-stage"), copy = $(".ts-copy"), caps = [...el.querySelectorAll(".ts-cap")], sides = [...el.querySelectorAll(".ts-side")], sum = $(".ts-sum");
+  const stage = $(".ts-stage"), copy = $(".ts-copy"), caps = [...el.querySelectorAll(".ts-cap")], sides = [...el.querySelectorAll(".ts-side")], sum = $(".ts-sum"), nav = $(".ts-progress");
   const layer = $(".o3-labels"), labels = [...el.querySelectorAll(".o3-label")];
   const n = pays.length;
   const scene = createScene(canvas, { tiles: n + spend.length + 3, slips: n, sheet: drawReceipts(data, el), note: { ...NOTE, canvas: drawNote(data, el) }, pitch: PITCH, photos: PHOTO_SHEET, onPhotos: () => wake() });
@@ -207,10 +209,11 @@ function run(el, canvas, data, { createScene, Color }) {
   const measure = () => {
     const W = stage.clientWidth, H = stage.clientHeight, plan = layStory(data, W, H), { wrap, box } = plan;
     caps.forEach((c) => Object.assign(c.style, { left: `${box.x}px`, top: `${box.y - 78}px`, width: `${box.w}px` }));
-    sides.forEach((s, i) => Object.assign(s.style, { left: `${box.x + box.w + 72}px`, top: `${i < 3 ? box.y : 0}px`, width: `${wrap - box.w - 72}px`, height: `${i < 3 ? box.h : H}px` }));
+    sides.slice(0, 3).forEach((s) => Object.assign(s.style, { left: `${box.x + box.w + 72}px`, top: `${box.y}px`, width: `${wrap - box.w - 72}px`, height: `${box.h}px` }));
     scene.size(W, H, -$(".o3-canvas").offsetTop);
     const css = getComputedStyle(el), len = ["--open", "--over", "--subs", "--phone"].map((v) => parseFloat(css.getPropertyValue(v)));
-    chapters.measure(plan);
+    const words = besidePhone(box, wrap, chapters.measure(plan));
+    Object.assign(sides[3].style, { left: `${words.x}px`, top: 0, width: `${words.w}px`, height: `${H}px` });
     G = { ...plan, len };
   };
 
@@ -270,6 +273,7 @@ function run(el, canvas, data, { createScene, Color }) {
 
     scene.lay(layer, chapters.draw(pO, pS, pF, eye));
     sum.textContent = whole(p > 0.97 ? total : Math.min(spent, total));
+    showProgress(nav, at, G.len);
     const out = ramp(p, 0.03, 0.12), capIn = ramp(p, 0.1, 0.18), inO = Math.min(ramp(pO, 0.02, 0.14), 1 - ramp(pO, 0.88, 0.98)), inS = Math.min(ramp(pS, 0.02, 0.14), 1 - ramp(pS, 0.88, 0.98));
     show(copy, 1 - out, -40 * out);
     show(caps[0], capIn * (1 - Math.max(ramp(inO, 0, 0.5), ramp(inS, 0, 0.5))) * (1 - ramp(pF, 0.02, 0.12)), 12 * (1 - capIn));

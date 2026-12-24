@@ -29,5 +29,5 @@ export function storyData(months) {
   const subsTotal = cents(subs.reduce((s, t) => s - t.amount, 0));
 
   if (!over || !rise) return null;
-  return { month, prev, pays, spend, total: totalOut(month), over, subs, rise, subsTotal };
+  return { month, pays, spend, total: totalOut(month), over, subs, rise, subsTotal };
 }

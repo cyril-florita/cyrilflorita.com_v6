@@ -124,11 +124,11 @@ export default function Insights() {
         <div className="tl-ins-head">
           <div className="tl-month">
             <h1 className="tl-h1" aria-live="polite">{month.label}</h1>
-            <button type="button" className="tl-icon-btn" onClick={() => setPick(Math.min(k + 1, months.length - 1))}
+            <button type="button" className="tl-icon-btn is-back" onClick={() => setPick(Math.min(k + 1, months.length - 1))}
               aria-disabled={k === months.length - 1} aria-label={`Show ${months[Math.min(k + 1, months.length - 1)].label}`}>
               <Icon name="chevL" />
             </button>
-            <button type="button" className="tl-icon-btn" onClick={() => setPick(Math.max(k - 1, 0))}
+            <button type="button" className="tl-icon-btn is-next" onClick={() => setPick(Math.max(k - 1, 0))}
               aria-disabled={k === 0} aria-label={k ? `Show ${months[k - 1].label}` : "This is the latest month"}>
               <Icon name="chevR" />
             </button>

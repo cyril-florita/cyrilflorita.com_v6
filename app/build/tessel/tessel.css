@@ -28,7 +28,6 @@
   --tl-shadow: 0 1px 1px rgba(1, 0, 40, 0.04), 0 2px 4px rgba(1, 0, 40, 0.04), 0 12px 32px -8px rgba(1, 0, 40, 0.12);
   --tl-shadow-lg: 0 2px 4px rgba(1, 0, 40, 0.05), 0 24px 48px -12px rgba(1, 0, 40, 0.2), 0 60px 120px -40px rgba(1, 0, 40, 0.24);
   --tl-glow: rgba(24, 62, 235, 0.22);
-  --tl-grain-blend: multiply;
   --tl-grain-o: 0.4;
   /* the categories: the glazes of the landing's 3D tiles (GLAZE and LIGHT_TEXT in Opening3D.js), and the one whose text changes with the mode */
   --tl-c-housing: #0F33DC;
@@ -77,7 +76,6 @@
   --tl-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   --tl-shadow-lg: 0 40px 100px -30px rgba(0, 0, 0, 0.7);
   --tl-glow: rgba(24, 62, 235, 0.45);
-  --tl-grain-blend: screen;
   --tl-grain-o: 0.3;
   --tl-c-housing: #2348FF;
   --tl-c-groceries: #E6E9F0;
@@ -91,13 +89,31 @@
   --tl-i-groceries: #010028;
   color-scheme: dark;
 }
-/* a fine paper grain over everything, static (one tiled SVG), never in the way */
+/* a fine paper grain over everything, static (one tiled SVG), never in the way: black by day, white at night, laid on
+   plainly. It was one gray grain on `multiply` and `screen`; these come to the same pixels (its 0.5 is 0.735 in sRGB, times
+   0.18) without the blend modes, which held Firefox to 20-40 frames a second */
 .tl::before {
-  content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: var(--tl-grain-o); mix-blend-mode: var(--tl-grain-blend);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: var(--tl-grain-o);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.0477 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+.tl[data-tl-mode="dark"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.132 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
 html:has(.tl) { background: #000000; scroll-behavior: smooth; }   /* dark is the default */
 html:has(.tl[data-tl-mode="light"]) { background: #EEF0F3; }
+/* the page's scroll bar: a pill in the logo's blue (--tl-accent, which is set further in) on the page's color.
+   Chromium and Safari draw the ::-webkit-scrollbar rules, Firefox gets scrollbar-color (as in Kord's and Mustang's) */
+:root:has(.tl) { --bar: #2F55FF; --bar-on: #6483FF; --bar-bg: #000000; }
+:root:has(.tl[data-tl-mode="light"]) { --bar: #183EEB; --bar-on: #0B2BC0; --bar-bg: #EEF0F3; }
+:root:has(.tl)::-webkit-scrollbar { width: 12px; height: 12px; background: var(--bar-bg); }
+:root:has(.tl)::-webkit-scrollbar-thumb { min-height: 48px; border: 3px solid var(--bar-bg); border-radius: 6px; background: var(--bar); }
+:root:has(.tl)::-webkit-scrollbar-thumb:is(:hover, :active) { background: var(--bar-on); }
+:root:has(.tl-ws) { scrollbar-gutter: stable; }     /* the app keeps its space, so a short tab isn't wider than a long one */
+@supports (-moz-appearance: none) { :root:has(.tl) { scrollbar-color: var(--bar) var(--bar-bg); } }
+/* touch screens: a drawn one in its place (ScrollBar.js), and none of the system's */
+.tl-scrollbar { display: none; position: fixed; z-index: 50; right: calc(3px + env(safe-area-inset-right)); top: calc(3px + env(safe-area-inset-top)); bottom: calc(3px + env(safe-area-inset-bottom)); width: 6px; pointer-events: none; }
+.tl-scrollbar.is-on { display: block; }
+.tl-scrollbar span { display: block; height: 48px; border-radius: 3px; background: var(--bar); will-change: transform; }
+:root:has(.tl-scrollbar.is-on) { scrollbar-width: none; }
+:root:has(.tl-scrollbar.is-on)::-webkit-scrollbar { display: none; }
 body:has(.tl) { margin: 0; }   /* the browser's default 8px margin framed every page (Viteo and Kord reset it the same way) */
 @media (prefers-reduced-motion: reduce) { html:has(.tl) { scroll-behavior: auto; } }
 /* The moving background (Ambient.js, desktop with a mouse): pools of blue light behind a mosaic of
@@ -152,10 +168,34 @@ body:has(.tl) { margin: 0; }   /* the browser's default 8px margin framed every 
 .tl-mark-a { fill: var(--tl-accent); }
 .tl-mark-b { fill: var(--tl-ink); }
 .tl-icon { flex: none; }
-.tl-icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; flex: none; border: 1px solid var(--tl-line-strong); border-radius: 14px; background: transparent; cursor: pointer; text-decoration: none; transition: background 0.2s ease, scale 0.15s ease; }
-.tl-icon-btn:hover { background: var(--tl-sunk); }
-.tl-icon-btn:active { scale: 0.96; }
-.tl-icon-btn[aria-disabled="true"] { opacity: 0.3; cursor: default; background: transparent; }
+/* icon buttons (light and dark, arrows, close, more and less) and back to the top (.tl-totop, below): a tile
+   of clear glass that glows on hover, as the buttons do (one look since 2026-12-24, the user's request) */
+:is(.tl-icon-btn, .tl-totop) {
+  --glass: linear-gradient(158deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.86));      /* clearer than this, it turns lavender on the blue band */
+  --rim: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 0 0 1px rgba(1, 0, 40, 0.07);
+  --rest: 0 14px 30px -12px rgba(1, 0, 40, 0.35); --glow: 0 12px 28px -6px rgba(24, 62, 235, 0.55);
+  place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 16px; color: var(--tl-ink); text-decoration: none; cursor: pointer;
+  background: var(--glass); box-shadow: var(--rim), var(--rest); backdrop-filter: blur(16px) saturate(1.3);
+}
+.tl[data-tl-mode="dark"] :is(.tl-icon-btn, .tl-totop) {
+  --glass: linear-gradient(158deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.09) 60%, rgba(255, 255, 255, 0.15));
+  --rim: inset 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  --rest: 0 16px 32px -14px rgba(0, 0, 0, 0.8); --glow: 0 10px 30px -4px rgba(190, 206, 255, 0.6);
+  backdrop-filter: blur(16px) brightness(0.72) saturate(1.7);
+}
+:is(.tl-icon-btn:not([aria-disabled="true"]), .tl-totop):hover { box-shadow: var(--rim), var(--glow); background-color: rgba(255, 255, 255, 0.12); }
+:is(.tl-icon-btn:not([aria-disabled="true"]), .tl-totop):active { scale: 0.96; }
+:is(.tl-icon-btn, .tl-totop):focus-visible { border-radius: 16px; }
+.tl-icon-btn { display: inline-grid; transition: scale 0.15s ease, box-shadow 0.25s ease, background-color 0.25s ease; }
+.tl-icon-btn[aria-disabled="true"] { opacity: 0.3; cursor: default; }
+:is(.tl-icon-btn, .tl-totop) .tl-icon { transition: translate 0.3s var(--tl-ease); }
+@media (hover: hover) {     /* an arrow leans the way it goes */
+  .tl-totop:hover .tl-icon { translate: 0 -2px; }
+  .tl-icon-btn.is-back:not([aria-disabled="true"]):hover .tl-icon { translate: -2px 0; }
+  .tl-icon-btn.is-next:not([aria-disabled="true"]):hover .tl-icon { translate: 2px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .tl-icon-btn, .tl-totop, :is(.tl-icon-btn, .tl-totop) .tl-icon { transition: none; } }
+@media (prefers-reduced-transparency: reduce) { .tl :is(.tl-icon-btn, .tl-totop) { background: var(--tl-surface); backdrop-filter: none; } }
 .tl-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 16px; letter-spacing: -0.005em; text-decoration: none; border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: translate 0.25s var(--tl-ease), box-shadow 0.25s ease, background 0.2s ease; }
 .tl-btn-sm { height: 42px; padding: 0 18px; font-size: 14.5px; }
 .tl-btn-lg { height: 58px; padding: 0 30px; font-size: 17px; }
@@ -174,35 +214,17 @@ body:has(.tl) { margin: 0; }   /* the browser's default 8px margin framed every 
 .tl[data-tl-mode="dark"] .tl-btn-glass:hover { translate: 0 -1px; border-color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 16px 40px -12px rgba(190, 206, 255, 0.65); }
 .tl-btn:active { translate: 0 0; scale: 0.98; }
 .tl-btn[aria-disabled="true"] { opacity: 0.38; cursor: default; translate: 0 0; }
-/* back to the top (ToTop in client.js): a tile of clear glass that glows on hover, as the buttons do. It
-   keeps above the bar along the bottom, if there is one (--tl-dock is its height). Up to 1099px there's
-   no room beside the text, so it's there only on the way up, and at the end of the page */
+/* back to the top (ToTop in client.js), in the icon buttons' glass (above). It keeps above the bar along the
+   bottom, if there is one (--tl-dock is its height). Up to 1099px there's no room beside the text, so it's
+   there only on the way up, and at the end of the page */
 .tl-totop {
-  --glass: linear-gradient(158deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.86));      /* clearer than this, it turns lavender on the blue band */
-  --rim: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 0 0 1px rgba(1, 0, 40, 0.07);
-  --rest: 0 14px 30px -12px rgba(1, 0, 40, 0.35); --glow: 0 12px 28px -6px rgba(24, 62, 235, 0.55);
-  position: fixed; right: 32px; bottom: calc(32px + var(--tl-dock, 0px) + env(safe-area-inset-bottom)); z-index: 9;
-  display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 16px; color: var(--tl-ink); cursor: pointer;
-  background: var(--glass); box-shadow: var(--rim), var(--rest); backdrop-filter: blur(16px) saturate(1.3);
+  position: fixed; right: 32px; bottom: calc(32px + var(--tl-dock, 0px) + env(safe-area-inset-bottom)); z-index: 9; display: grid;
   opacity: 0; visibility: hidden; translate: 0 12px; transition: opacity 0.3s ease, translate 0.5s var(--tl-ease), scale 0.15s ease, box-shadow 0.25s ease, background-color 0.25s ease, visibility 0s 0.3s;
 }
-.tl[data-tl-mode="dark"] .tl-totop {
-  --glass: linear-gradient(158deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.09) 60%, rgba(255, 255, 255, 0.15));
-  --rim: inset 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  --rest: 0 16px 32px -14px rgba(0, 0, 0, 0.8); --glow: 0 10px 30px -4px rgba(190, 206, 255, 0.6);
-  backdrop-filter: blur(16px) brightness(0.72) saturate(1.7);
-}
 .tl-totop.is-on { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
-.tl-totop:hover { box-shadow: var(--rim), var(--glow); background-color: rgba(255, 255, 255, 0.12); }
-.tl-totop:active { scale: 0.96; }
-.tl-totop:focus-visible { border-radius: 16px; }
-.tl-totop .tl-icon { transition: translate 0.3s var(--tl-ease); }
-@media (hover: hover) { .tl-totop:hover .tl-icon { translate: 0 -2px; } }
 @media (max-width: 1099px) { .tl-totop:not(.is-up) { opacity: 0; visibility: hidden; translate: 0 12px; transition-delay: 0s, 0s, 0s, 0s, 0s, 0.3s; } }
 @media (max-width: 960px) { .tl-totop { bottom: calc(16px + var(--tl-dock, 0px) + env(safe-area-inset-bottom)); } }
 @media (max-width: 700px) { .tl-totop { right: 20px; } }
-@media (prefers-reduced-motion: reduce) { .tl-totop, .tl-totop .tl-icon { transition: none; } }
-@media (prefers-reduced-transparency: reduce) { .tl-totop { background: var(--tl-surface); backdrop-filter: none; } }
 .tl-btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 
 /* ------------------------------------------------------------------ landing */
@@ -212,15 +234,23 @@ body:has(.tl) { margin: 0; }   /* the browser's default 8px margin framed every 
 .tl-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid transparent; }
 .tl-header::before { content: ""; position: absolute; inset: 0 0 -1px; z-index: -1; background: color-mix(in srgb, var(--tl-paper) 82%, transparent); backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid var(--tl-line); opacity: 0; transition: opacity 0.25s ease; }
 .tl-header.is-scrolled::before { opacity: 1; }
+.tl[data-tl-mode="light"] .tl-header::before, .tl[data-tl-mode="light"] .tl-dock { background: color-mix(in srgb, var(--tl-paper) 95%, transparent); backdrop-filter: blur(14px); }     /* clearer, they turn lavender over the blue footer */
 @media (scripting: none) { .tl-header::before { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .tl-header::before { transition: none; } }
 .tl-header-row { display: flex; align-items: center; gap: 36px; height: 76px; }
 .tl-home { text-decoration: none; }
 .tl-nav { margin-left: auto; font-size: 14.5px; font-weight: 500; }
 .tl-nav ul { display: flex; gap: 30px; margin: 0; padding: 0; list-style: none; }
-.tl-nav a { text-decoration: none; color: var(--tl-ink-2); transition: color 0.2s ease; }
+.tl-nav a { text-decoration: none; white-space: nowrap; color: var(--tl-ink-2); transition: color 0.2s ease; }
 .tl-nav a:is(:hover, [aria-current]) { color: var(--tl-ink); }
 .tl-header-end { display: flex; align-items: center; gap: 10px; }
+/* on a computer the light and dark button stands over the back-to-top button (and the story's logo), its middle
+   56px from the edge; the rest of the bar stops short of it where the page has no margin to hold it */
+@media (min-width: 961px) {
+  .tl-header-row { width: auto; margin-inline: max(32px, 50% - 600px) max(88px, 50% - 600px); }
+  .tl-header-end .tl-icon-btn { position: absolute; right: 32px; top: 14px; }
+}
+@media (min-width: 961px) and (max-width: 1060px) { .tl-header-row { gap: 24px; } .tl-nav ul { gap: 22px; } }     /* so the links and both buttons fit on one line */
 
 .tl-section { padding: 136px 0; border-top: 1px solid var(--tl-line); }
 .tl-section-surface { background: var(--tl-surface); }
@@ -241,7 +271,11 @@ body:has(.tl) { margin: 0; }   /* the browser's default 8px margin framed every 
 /* told apart by the space between them: no frame, no lines */
 .tl-features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 72px clamp(56px, 5vw, 72px); margin-top: 88px; }
 .tl-feature { display: flex; flex-direction: column; }
-.tl-footer { padding: 56px 0 64px; border-top: 1px solid var(--tl-line); font-size: 14px; color: var(--tl-ink-2); }
+/* one ground with the call to action at its top (.o3-band in landing3d.css): the page's black at night, brand
+   blue by day. On the blue everything is white, and the mark's big tile a paler blue, as the 3D one's is */
+.tl-footer { padding: 56px 0 64px; font-size: 14px; color: var(--tl-ink-2); }
+.tl[data-tl-mode="light"] .tl-footer { --tl-ink: #FFFFFF; --tl-ink-2: #EAEFFF; --tl-line: rgba(255, 255, 255, 0.34); --tl-line-strong: rgba(255, 255, 255, 0.6); --tl-accent: #ABC6FF; background: #2F55FF; }
+.tl[data-tl-mode="light"] .tl-footer ::selection { background: #FFFFFF; color: #2F55FF; }
 .tl-footer-row { display: grid; gap: 14px; }
 .tl-footer .tl-credit { margin-top: 14px; }
 /* the slogan beside the logo, past a hairline, both centred on one line (the 5px centres the letters, which sit high in their line) */
@@ -591,7 +625,12 @@ button.tl-budget { cursor: pointer; transition: translate 0.25s var(--tl-ease), 
 /* the landing's phones and pieces */
 .tl-accounts-card { width: min(460px, 100%); margin-top: 44px; padding: 22px 24px; }
 .tl-pill { font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: var(--tl-sunk); color: var(--tl-ink-2); white-space: nowrap; }
-.tl-price-split { align-items: start; }
+.tl-price-split { align-items: start; column-gap: 64px; }
+.tl-price-split .tl-lede { text-wrap: balance; }
+/* The italic half stays on one line at every width: it's 10.5 times as wide as its font size, so
+   the heading is a little smaller than the others, and on phones it's sized to the column. */
+.tl-price-split h2 { font-size: min(clamp(40px, 4.2vw, 60px), (100vw - 40px) / 10.8); }
+.tl-price-split h2 em { white-space: nowrap; }
 .tl-price-card { display: grid; gap: 22px; padding: 32px; border-radius: 28px; background: var(--tl-surface); border: 1px solid var(--tl-line); box-shadow: var(--tl-shadow-lg); }
 /* in the dark: satin black glass. A soft light from the top left, a little back from the floor,
    and an edge that catches it (no reflection across: the client dropped those) */

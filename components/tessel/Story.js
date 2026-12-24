@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import Mosaic from "./Mosaic";
+import { showProgress } from "./StoryProgress";
 import { TilePhoto } from "./photos";
 import { CATEGORY, PRICE, inWords, money } from "./data";
 import { clamp, inOut, mix, noise, ramp } from "./ease";
@@ -47,10 +48,7 @@ const subStill = (cb) => { const m = matchMedia(STILL); m.addEventListener("chan
 export const useStill = () => useSyncExternalStore(subStill, () => matchMedia(STILL).matches, () => false);
 
 export const day = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-const nth = (d) => { const n = d.getDate(), t = n % 100; return `${n}${t > 10 && t < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"}`; };
 export const whole = (n) => money(n, { whole: true });
-const COUNT = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
-const count = (n) => COUNT[n] ?? n;
 
 /* ---- the words */
 // Which wording shows is up to landing3d.css, so it's right from the first paint
@@ -58,47 +56,42 @@ export function Intro() {
   return (
     <>
       <h1 className="tl-display">Get a clear, big picture <em>of where your money goes.</em></h1>
-      <p className="tl-lede">A month of spending is <span className="ts-if-flat">a very long receipt</span><span className="ts-if-3d">a long stack of receipts</span>. Tessel connects to your accounts and turns it into something you can read at a glance.</p>
+      <p className="tl-lede">Tessel turns a month of receipts into one simple mosaic.</p>
       <div className="tl-btn-row tl-docked">
-        <a href={START} className="tl-btn tl-btn-primary tl-btn-lg">Connect Your Bank <Icon name="arrow" size={18} /></a>
         <a href={APP} className="tl-btn tl-btn-ghost tl-btn-glass tl-btn-lg">Explore the App</a>
+        <a href={START} className="tl-btn tl-btn-primary tl-btn-lg">Try Tessel Free <Icon name="arrow" size={18} /></a>
       </div>
     </>
   );
 }
-export const Went = ({ month, spend }) => (
+export const Went = ({ month }) => (
   <>
-    <h2 className="tl-display tl-display-md">Every payment in {month.label}, <em>sorted into tiles.</em></h2>
-    <p className="tl-lede">The bigger the tile, the more it cost: {inWords(spend[0].id)} first, then {inWords(spend[1].id)}.</p>
+    <h2 className="tl-display tl-display-md">See every payment in {month.label}, <em>sorted into tiles.</em></h2>
+    <p className="tl-lede">The bigger the tile, the more it cost.</p>
   </>
 );
-export function Over({ over }) {
-  const { parts, k, before, budget, name } = over, hit = parts[k];
-  return (
-    <>
-      <h2 className="tl-display tl-display-md">{name} went over <em>on the {nth(hit.date)}.</em></h2>
-      <p className="tl-lede">
-        {k > 0
-          ? `By the ${nth(parts[k - 1].date)}, ${whole(before)} of the ${whole(budget)} budget was gone. Then ${whole(-hit.amount)} at ${hit.merchant} took it past the line.`
-          : `One payment, ${whole(-hit.amount)} at ${hit.merchant}, was more than the whole ${whole(budget)} budget.`}
-        {" "}Tessel tells you when a category is running ahead of the month, while there’s still time to ease off.
-      </p>
-    </>
-  );
-}
-export const Subs = ({ rise, prev, month, subs, subsTotal }) => (
+export const Over = () => (
   <>
-    <h2 className="tl-display tl-display-md">One of these <em>went up {Number.isInteger(rise.by) ? whole(rise.by) : money(rise.by)}.</em></h2>
-    <p className="tl-lede">{rise.merchant} was {money(rise.from)} in {prev.label} and {money(rise.to)} in {month.label}. Tessel pulls your subscriptions together, spots the change, and works out the year: {whole(rise.by * 12)} more for this one, {whole(subsTotal * 12)} for all {count(subs.length)}.</p>
+    <h2 className="tl-display tl-display-md">Know before <em>you go over.</em></h2>
+    <p className="tl-lede">Tessel tells you when a category is filling up too fast, while there’s still time to ease off.</p>
   </>
 );
+export const Subs = () => (
+  <>
+    <h2 className="tl-display tl-display-md">Catch every <em>price increase.</em></h2>
+    <p className="tl-lede">Tessel keeps your subscriptions in one place and tells you when one goes up.</p>
+  </>
+);
+// The last words' place beside the phone (k: its scale), which stands in the middle of the mosaic's box m. The
+// phone is much slimmer than the mosaic, so they get a wider column than the others: both buttons fit on a line
+export const besidePhone = (m, wrap, k) => { const x = (m.w + 340 * k) / 2 + 72 + 28 * Math.min(1, Math.max(0, (wrap - 900) / 300)); return { x: m.x + x, w: wrap - x }; };
 export const Phone = () => (
   <>
-    <h2 className="tl-display tl-display-md">The whole month, <em>at a glance.</em></h2>
-    <p className="tl-lede">It keeps up as you spend: what’s left in each budget, what’s due next, and anything that changed.</p>
-    <div className="tl-btn-row tl-docked">
-      <a href={START} className="tl-btn tl-btn-primary tl-btn-lg">Connect Your Bank <Icon name="arrow" size={18} /></a>
+    <h2 className="tl-display tl-display-md"><span className="ts-keep">See the whole month,</span> <em className="ts-keep">in one app.</em></h2>
+    <p className="tl-lede">Tessel shows what’s left to spend, what’s due next, and what changed, on your phone or your computer.</p>
+    <div className="tl-btn-row ts-btns tl-docked">
       <a href={APP} className="tl-btn tl-btn-ghost tl-btn-glass tl-btn-lg">Explore the App</a>
+      <a href={START} className="tl-btn tl-btn-primary tl-btn-lg">Try Tessel Free <Icon name="arrow" size={18} /></a>
     </div>
     <p className="tl-fine ts-fine">{PRICE.trialDays} days free, then ${PRICE.month} a month. Read-only: it can’t move your money.</p>
   </>
@@ -154,7 +147,7 @@ export default function Story({ root, data }) {
     if (!el) return;
     const { pays, spend, total, over, subs, rise } = data;
     const $ = (s) => el.querySelector(s), $$ = (s) => [...el.querySelectorAll(s)];
-    const stage = $(".ts-stage"), copy = $(".ts-copy"), sum = $(".ts-sum"), ghost = $(".ts-ghost");
+    const stage = $(".ts-stage"), copy = $(".ts-copy"), sum = $(".ts-sum"), ghost = $(".ts-ghost"), nav = $(".ts-progress");
     const [went, overCopy, subsCopy, phoneCopy] = $$(".ts-side"), sides = [went, overCopy, subsCopy];
     const caps = $$(".ts-cap"), phone = $(".ts-phone"), slot = $(".ts-phone .tl-phone-mosaic");
     const stripsBox = $(".ts-strips"), strips = $$(".ts-strip");
@@ -224,7 +217,7 @@ export default function Story({ root, data }) {
 
       // phone: beside its words on wide screens; under them, running off the bottom, on phones
       const k = wide ? Math.min(1, (H - 64) / 700) : Math.min(300, wrap) / 340, pw = 340 * k;
-      if (wide) place(phoneCopy, { x: m.x + m.w + 72, y: 0, w: wrap - m.w - 72, h: H });
+      if (wide) place(phoneCopy, { ...besidePhone(m, wrap, k), y: 0, h: H });
       else Object.assign(phoneCopy.style, { left: `${left}px`, top: "28px" });
       const f = { x: wide ? m.x + (m.w - pw) / 2 : (W - pw) / 2, y: wide ? (H - 700 * k) / 2 : 28 + phoneCopy.offsetHeight + 28 };
       phone.style.left = `${f.x}px`; phone.style.top = `${f.y}px`;
@@ -348,6 +341,7 @@ export default function Story({ root, data }) {
     const draw = (at) => {
       const [a, b, c, d] = G.len;
       const p = clamp(at / a), pO = clamp((at - a) / b), pS = clamp((at - a - b) / c), pF = clamp((at - a - b - c) / d);
+      showProgress(nav, at, G.len);
       const out = ramp(p, 0.03, 0.12);
       show(copy, 1 - out, -40 * out);
       const cap = ramp(p, 0.1, 0.18);
@@ -442,8 +436,8 @@ export default function Story({ root, data }) {
         <div className="ts-cap"><span><strong>{whole(data.subsTotal)}</strong> on subscriptions</span></div>
       </div>
       <div className="ts-side"><Went {...data} /></div>
-      <div className="ts-side"><Over {...data} /></div>
-      <div className="ts-side"><Subs {...data} /></div>
+      <div className="ts-side"><Over /></div>
+      <div className="ts-side"><Subs /></div>
       <div className="ts-side"><Phone /></div>
     </>
   );
@@ -471,7 +465,7 @@ export function Still({ data }) {
         {over.parts.map((t, i) => <Part key={i} t={t} above={above[i]} past={above[i] >= 0.5} style={{ left: 0, width: "66%", bottom: pct((100 * tops[i]) / over.total), height: `calc(${pct((-100 * t.amount) / over.total)} - 2px)` }} />)}
         <div className="ts-line" style={{ left: 0, width: "100%", bottom: pct((100 * over.budget) / over.total) }}><span>{whole(over.budget)} budget</span></div>
       </div>
-      <div><Over {...data} /></div>
+      <div><Over /></div>
       <div className="ts-still-box" aria-hidden="true">
         {subs.map((t, i) => (
           <Sub key={t.merchant} t={t} rise={i === rise.i ? rise : null} sliver={{ height: pct((100 * rise.by) / rise.to) }}
@@ -479,7 +473,7 @@ export function Still({ data }) {
             style={{ left: `calc((100% + 6px) * ${(box[i].x / 460).toFixed(4)})`, top: `calc((100% + 6px) * ${(box[i].y / 400).toFixed(4)})`, width: `calc((100% + 6px) * ${(box[i].w / 460).toFixed(4)} - 6px)`, height: `calc((100% + 6px) * ${(box[i].h / 400).toFixed(4)} - 6px)` }} />
         ))}
       </div>
-      <div><Subs {...data} /></div>
+      <div><Subs /></div>
       <div className="tl-phone" aria-hidden="true"><Screen {...data}><Mosaic spend={data.spend} interactive={false} /></Screen></div>
       <div><Phone /></div>
     </section>

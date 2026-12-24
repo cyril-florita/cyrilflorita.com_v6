@@ -146,8 +146,8 @@ const Page = () => {
               <p>The scores are from Lighthouse, on the live site. The landing page gets 98 for performance on a computer, 3D story included, and 98 on a throttled phone. The connect flow gets 99 on both, the brand page 98 and 87, and the app 96 and 82. Accessibility and best practices are 100 on all four. An axe audit (WCAG A and AA, plus best practices) of all nine pages, in light and dark, at desktop and phone widths, finds no violations. Once it&apos;s in people&apos;s hands, the numbers to watch are how many finish connecting a bank, how many come back in the second month, and how many budgets end the month under.</p>
 
               <h3 className="cyril-case-subheading">The Story on the Landing Page</h3>
-              <Desktop name="landing" caption="A month of spending is a long stack of receipts" />
-              <p><strong>Every payment in November, sorted into tiles.</strong> The page opens on the month as a stack of 47 receipts. Scroll, and they turn over one after another, like pages, and each one lands as a tile. When a category&apos;s last payment is down, the seams close and one tile takes its place, with its name, its total, and a photo. The running total climbs with them, so by the end you&apos;ve watched $3,837 sort itself.</p>
+              <Desktop name="landing" caption="A month of receipts, before the first tile" />
+              <p><strong>See every payment in November, sorted into tiles.</strong> The page opens on the month as a stack of 47 receipts. Scroll, and they turn over one after another, like pages, and each one lands as a tile. When a category&apos;s last payment is down, the seams close and one tile takes its place, with its name, its total, and a photo. The running total climbs with them, so by the end you&apos;ve watched $3,837 sort itself.</p>
               <Desktop name="mosaic" caption="The whole month, sorted" />
               <p><strong>Then it shows what Tessel would have told you.</strong> The shopping tile opens into its payments, stacks them to scale against a $200 budget, and snaps the one that crossed the line. The subscriptions spread out next, and the $2 one of them went up by slides in as a blue sliver. Last, the tiles settle into a phone.</p>
               <CaseGrid layout="two">
@@ -206,7 +206,7 @@ const Page = () => {
                 <Desktop name="brand-close" caption="Up close, and as an app icon" path="/brand/" />
               </CaseGrid>
               <h3 className="cyril-case-subheading">The Same Tiles, in Glass</h3>
-              <p>Ceramic suits a film, and a page you scroll through once. The app is for every day, so its tiles are flat, tinted glass, in the same colors and with the same gaps between them.</p>
+              <p>Ceramic suits a film, and a page you scroll through once. The app is for every day, so its tiles are flat, tinted glass, in the same colors and with the same gaps between them. Behind them, soft strands of the logo&apos;s blue drift across the page, slowly, so the glass has something to stand out from.</p>
               <p>Every tile with room for one holds a photo of what it stands for, in black and white so that it takes the tile&apos;s color: a living room for housing, a light bulb for bills, a dumbbell for fitness. The photos are faint. They help you find a tile again, and its name and amount do the rest.</p>
               <CaseGrid layout="two">
                 <Desktop name="mosaic-light" caption="November in ceramic, by day" />
@@ -237,7 +237,7 @@ const Page = () => {
                 <li><strong>One set of tiles:</strong> all four chapters use the same tiles, drawn in a single batch. Their names and amounts are real page text, laid onto the glaze to match the camera, so they stay sharp.</li>
                 <li><strong>A mosaic that keeps its place:</strong> a treemap layout keeps the tiles close to square, and each category keeps its own tile, so changing months moves and resizes them and your eye can follow.</li>
                 <li><strong>One app, two shapes:</strong> where there&apos;s room, details open in a pane beside the screen. Where there isn&apos;t, the same details come up in a sheet.</li>
-                <li><strong>The words follow the data:</strong> the landing page and the app read the same payments, so &ldquo;went over on the 18th&rdquo; is worked out, and it would change if the month did.</li>
+                <li><strong>The pictures follow the data:</strong> the landing page and the app read the same payments, so the budget that breaks and the price that rises are worked out, and they would change if the month did.</li>
                 <li><strong>For everyone:</strong> the story reads in order to a screen reader, everything works by keyboard, and reduced motion gets a still version. Phones, and browsers without 3D, get the flat one, and phones never download three.js.</li>
               </ul>
             </CaseSection>

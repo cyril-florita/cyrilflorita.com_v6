@@ -62,7 +62,7 @@ const IMAGES = {
   // from the top (logo and nav in, the spec strip out), 2x capture, 1.905:1
   kord: ["/img/portfolio/kord_desktop-landing.jpg", "cover", "centre", { left: 0, top: 0, width: 2880, height: 1512 }],
   // from the top (logo, headline, card and the facts row), 2x capture, 1.905:1
-  tessel: ["/img/portfolio/tessel_desktop-landing.jpg", "cover", "centre", { left: 0, top: 0, width: 2880, height: 1440 }],
+  tessel: ["/img/portfolio/tessel_desktop-landing.jpg", "cover", "centre", { left: 0, top: 0, width: 2880, height: 1512 }],
   "volunteer-leadership-team": ["/img/thumbs/portfolio/chf-volunteer-leadership_preview-poster.webp", "cover"],
 };
 

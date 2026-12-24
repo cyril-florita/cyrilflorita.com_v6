@@ -49,6 +49,24 @@ export function useMonths({ plain = false } = {}) {
   return useMemo(() => (today ? buildMonths(today, recat) : null), [today, recat]);
 }
 
+// Phones and tablets: a page's bars slide away on the way down and return on the way up (`.tl.is-scroll-hidden`),
+// near the top, and when the keyboard reaches them; with `atEnd`, at the end of the page too. `bar` is the top one.
+export function hideOnScroll(bar, { atEnd = false } = {}) {
+  const root = bar.closest(".tl"), show = (y) => { root.classList.remove("is-scroll-hidden"); last = y; };
+  let last = Math.max(0, scrollY);
+  const update = () => {
+    const y = Math.max(0, scrollY), held = bar.contains(document.activeElement) && document.activeElement.matches(":focus-visible");
+    if (y < 96 || held || (atEnd && y > document.documentElement.scrollHeight - innerHeight - 8)) return show(y);
+    if (Math.abs(y - last) < 8) return;              // jitter: keep the anchor until a real move
+    root.classList.toggle("is-scroll-hidden", y > last);
+    last = y;
+  };
+  update();
+  addEventListener("scroll", update, { passive: true });
+  bar.addEventListener("focusin", update);
+  return () => { removeEventListener("scroll", update); bar.removeEventListener("focusin", update); root.classList.remove("is-scroll-hidden"); };
+}
+
 // Back to the top: a small tile of glass at the bottom right, once the page is well under way: past the
 // element with the id `after` (on the landing, the story, whose scenes it would sit on), or a screen
 // and a half down. Where there's no room beside the text (.tl-totop in tessel.css) it shows only on the
@@ -62,7 +80,7 @@ export function ToTop({ after }) {
     const read = () => {
       const y = scrollY, end = document.documentElement.scrollHeight - innerHeight;
       setOn(el ? el.getBoundingClientRect().top < innerHeight / 2 : y > innerHeight * 1.5);
-      if (Math.abs(y - last) < 8) return;              // jitter, as in HeaderScroll
+      if (Math.abs(y - last) < 8) return;              // jitter, as in hideOnScroll
       setUp(y < last || y > end - innerHeight / 2);
       last = y;
     };

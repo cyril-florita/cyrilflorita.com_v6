@@ -9,8 +9,9 @@ import { useEffect, useRef } from "react";
 // light the tiles vanish into the page colour. One pool leans toward the pointer.
 //
 // Behind the web app and the connect flow, whose tiles are glass (glass.css), the wall gives way to
-// smooth light: larger, brighter pools and a copper one at the right edge, so there's something for
-// the glass to pick up. It's smooth on purpose: the glass then needs no backdrop blur per tile.
+// smooth light: larger, brighter pools, so there's something for the glass to pick up. It's smooth on
+// purpose: the glass then needs no backdrop blur per tile. (A copper pool at the right edge went on
+// 2026-12-24: the user didn't want an orange orb there.)
 //
 // Plain WebGL (no three.js: a full-screen triangle and one fragment shader, a few KB). Desktop
 // with a mouse only, never under reduced motion; drawn at half resolution, ~30fps, paused while
@@ -34,7 +35,7 @@ uniform vec2 uSize;      // viewport, CSS px
 uniform float uScale;    // drawing-buffer px per CSS px
 uniform float uTime;
 uniform vec2 uPointer;   // CSS px
-uniform vec3 uBase, uA, uB, uC, uD;  // linear colours: page, main light, bright light, cool light, warm light (glass only)
+uniform vec3 uBase, uA, uB, uC;  // linear colours: page, main light, bright light, cool light
 uniform float uStrength, uDark, uLimit, uGlass;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -42,8 +43,7 @@ float pool(vec2 p, vec2 c, float r) { vec2 d = (p - c) / r; return exp(-dot(d, d
 float lum(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
 
 // The light behind the glass: blue from the top right and the lower left, a fainter blue behind the
-// middle, a little at the pointer, and copper at the right edge. Most of the page stays its own
-// colour. The blue steps aside near the copper: mixed, they turn plum.
+// middle, and a little at the pointer. Most of the page stays its own colour.
 vec3 glassLight(vec2 p) {
   float t = uTime;
   vec2 W = uSize;
@@ -53,9 +53,7 @@ vec3 glassLight(vec2 p) {
   l += uC * pool(p, W * vec2(0.06 + 0.06 * cos(t * 0.047), 1.0 + 0.05 * sin(t * 0.061)), m * 0.22) * 0.75;
   l += uB * pool(p, W * vec2(0.44 + 0.14 * sin(t * 0.034 + 1.7), 0.50 + 0.14 * sin(t * 0.043 + 0.4)), m * 0.17) * 0.24;
   l += uA * pool(p, uPointer, m * 0.11) * 0.3;
-  vec2 warm = W * vec2(1.05 + 0.02 * sin(t * 0.043), 0.84 + 0.05 * sin(t * 0.051 + 0.8));
-  l *= 1.0 - 0.96 * pool(p, warm, m * 0.42);
-  return l + uD * pool(p, warm, m * 0.2);
+  return l;
 }
 
 // The light at a point (CSS px): four drifting pools, one following the pointer. rgb = colour × intensity.
@@ -149,8 +147,8 @@ const LOOK = {
 };
 // `limit` is tighter than CEIL and FLOOR: the glass lifts the light further before text sits on it.
 const GLASS = {
-  dark: { base: "#010208", a: "#183EEB", b: "#2A50F5", c: "#1650C8", d: "#A8561F", strength: 0.42, limit: 0.036 },
-  light: { base: "#EEF0F3", a: "#8DB0F8", b: "#B4CCF8", c: "#8FCBE6", d: "#EFC98A", strength: 0.62, limit: 0.68 },
+  dark: { base: "#010208", a: "#183EEB", b: "#2A50F5", c: "#1650C8", strength: 0.42, limit: 0.036 },
+  light: { base: "#EEF0F3", a: "#8DB0F8", b: "#B4CCF8", c: "#8FCBE6", strength: 0.62, limit: 0.68 },
 };
 
 export default function Ambient() {
@@ -178,7 +176,7 @@ export default function Ambient() {
     const aLoc = gl.getAttribLocation(prog, "a");
     gl.enableVertexAttribArray(aLoc);
     gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
-    const U = Object.fromEntries(["uSize", "uScale", "uTime", "uPointer", "uBase", "uA", "uB", "uC", "uD", "uStrength", "uDark", "uLimit", "uGlass"].map((n) => [n, gl.getUniformLocation(prog, n)]));
+    const U = Object.fromEntries(["uSize", "uScale", "uTime", "uPointer", "uBase", "uA", "uB", "uC", "uStrength", "uDark", "uLimit", "uGlass"].map((n) => [n, gl.getUniformLocation(prog, n)]));
 
     const palette = () => {
       const dark = root.dataset.tlMode === "dark";
@@ -187,7 +185,6 @@ export default function Ambient() {
       gl.uniform3fv(U.uA, lin(l.a));
       gl.uniform3fv(U.uB, lin(l.b));
       gl.uniform3fv(U.uC, lin(l.c));
-      gl.uniform3fv(U.uD, lin(l.d || l.base));
       gl.uniform1f(U.uGlass, glass ? 1 : 0);
       gl.uniform1f(U.uStrength, l.strength);
       gl.uniform1f(U.uDark, dark ? 1 : 0);

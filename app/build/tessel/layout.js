@@ -2,6 +2,7 @@ import { Geist, Newsreader } from "next/font/google";
 import "./tessel.css";
 import InlineScript from "@/components/InlineScript";
 import Ambient from "@/components/tessel/Ambient";
+import ScrollBar from "@/components/tessel/ScrollBar";
 
 // Tessel: a budgeting app that connects to your bank and card accounts and shows the month as a
 // mosaic (budgets, bills and subscriptions around it); the fifth design and dev build (in
@@ -43,6 +44,7 @@ export default function TesselLayout({ children }) {
     <div className={`tl ${geist.variable} ${news.variable}`} data-tl-mode="dark" suppressHydrationWarning>
       <InlineScript html={MODE_SCRIPT} />
       <Ambient />
+      <ScrollBar />
       {children}
     </div>
   );

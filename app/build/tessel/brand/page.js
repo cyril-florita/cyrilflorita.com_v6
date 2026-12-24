@@ -62,8 +62,8 @@ export default function TesselBrand() {
         <div className="tl-wrap tl-header-row">
           <a href="/build/tessel/" className="tl-home" aria-label="Tessel home"><Logo /></a>
           <div className="tl-header-end tb-header-end">
-            <ModeToggle />
             <a href="/build/tessel/" className="tl-btn tl-btn-ghost tl-btn-glass tl-btn-sm"><span>Back<span className="tb-back-to"> to Tessel</span></span></a>
+            <ModeToggle />
           </div>
         </div>
       </header>

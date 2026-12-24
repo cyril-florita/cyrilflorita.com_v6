@@ -1,10 +1,7 @@
 /* The landing's 3D pieces. First the story (components/tessel/Opening3D.js); its layout comes from story.css */
 /* where the story is in 3D (WANT in Opening3D.js); .is-flat is a browser without WebGL */
-.ts-if-3d { display: none; }
 @media (min-width: 961px) and (min-height: 521px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .ts-track:not(.is-flat) { --open: 330; --over: 115; --subs: 100; --phone: 105; }
-  .ts-track:not(.is-flat) .ts-if-3d { display: inline; }
-  .ts-track:not(.is-flat) .ts-if-flat { display: none; }
 }
 .o3-canvas { position: absolute; inset: -77px 0 0; z-index: -1; width: 100%; height: calc(100% + 77px); opacity: 0; transition: opacity 0.6s ease; }
 .o3-canvas canvas { display: block; width: 100%; height: 100%; }
@@ -38,7 +35,8 @@
 
 /* the safety section: a month under glass (LandingSections.js) */
 .tl[data-tl-mode="dark"] .o3-glass.is-day, .tl[data-tl-mode="light"] .o3-glass.is-night { display: none; }
-.o3-safe-head { max-width: 760px; }
+.o3-safe-head { max-width: 960px; }     /* its second sentence fits on a line */
+.o3-safe-head .tl-lede { text-wrap: balance; }
 .o3-glass { display: block; margin-top: 24px; }      /* no card: the case stands on the section */
 .o3-glass img { display: block; width: 100%; height: auto; }
 .o3-safe-row { display: grid; grid-template-columns: 420px 1fr; gap: 72px; align-items: start; margin-top: 64px; }
@@ -108,7 +106,11 @@ main:has(> .ts-still) { overflow-x: clip; }
 }
 @media (scripting: none) { .fp { display: none; } }
 
-/* the web app in a window (AppWindow): one picture per mode */
+/* a looping clip (LoopClip) over its still: it goes at once and comes back softly */
+.tl-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
+.tl-loop.is-on { opacity: 1; transition: opacity 0.3s ease; }
+
+/* the web app in a window (AppWindow): one picture per mode, and the app in use over it */
 .tl[data-tl-mode="dark"] .tl-window.is-light, .tl[data-tl-mode="light"] .tl-window.is-dark { display: none; }
 /* one frame all the way round, in the phone's satin aluminum (storyTiles.js): a flat face lit from the
    upper left and falling to dark at the foot, with one polished edge. The dots are drilled, and the
@@ -128,6 +130,7 @@ main:has(> .ts-still) { overflow-x: clip; }
 .tl-window-dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--dot); box-shadow: var(--sunk); }
 .tl-window-field { display: flex; align-items: center; justify-content: center; gap: 7px; height: 27px; border-radius: 9px; font-size: 12.5px; font-weight: 500; color: var(--field-ink); background: var(--field); box-shadow: var(--sunk); }
 .tl-window img { display: block; width: 100%; height: auto; border-radius: 15px; box-shadow: 0 0 0 1px rgba(1, 0, 40, 0.42), 0 0 0 2px rgba(255, 255, 255, 0.5); }
+.tl-window .tl-loop { inset: 44px var(--edge) var(--edge); width: calc(100% - 2 * var(--edge)); height: calc(100% - 44px - var(--edge)); border-radius: 15px; }     /* the picture's place: under the bar, inside the frame */
 .tl-window.is-dark img { box-shadow: 0 0 0 1.5px #040405, 0 0 0 2.5px rgba(255, 255, 255, 0.16); }     /* the black glass round the screen */
 @media (max-width: 700px) { .tl-window { --edge: 7px; --at: 50% 116px; } .tl-window-bar { grid-template-columns: 1fr minmax(0, min(150px, 44%)) 1fr; } }     /* taller than wide: the light stays where it is on the wide one */
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
@@ -135,24 +138,28 @@ main:has(> .ts-still) { overflow-x: clip; }
 }
 @keyframes tl-light { from { --tl-turn: -18deg; } to { --tl-turn: 18deg; } }
 
-/* the closing band: flat brand blue, the same in both modes, with the mark turning over beside the way
-   in. The picture was rendered on this same blue (WALL in scripts/tessel/brand_stills.py), so it has no
-   edge to see; it fades at its sides anyway, for a browser that shows the clip a shade off. It's as tall
-   as the band, and moved right by what lies past the mark, so the mark ends where the page's text does */
-.o3-band { --band: #2F55FF; --tl-ink: #FFFFFF; position: relative; display: grid; align-items: center; min-height: clamp(440px, 40vw, 720px); overflow: hidden; background: var(--band); color: var(--tl-ink); }
-.o3-band ::selection { background: #FFFFFF; color: var(--band); }
-.o3-turn { position: absolute; inset-block: 0; right: max(32px, (100% - 1200px) / 2); aspect-ratio: 760 / 576; translate: 26.5% 0; background: url(/build/tessel/landing/band-end.webp) 0 0 / 100% 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.o3-turn video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease; }
-.o3-turn.is-done video { opacity: 0; }
+/* the last call to action, the top of the footer and on its ground (.tl-footer in tessel.css): the mark turns
+   over beside the way in. The pictures were rendered on that same black, and by day that same blue (WALL in
+   scripts/tessel/brand_stills.py), so they have no edge to see; they fade at their sides and foot anyway, for a
+   browser that shows the clip a shade off. They're as tall as this part, and moved right by what lies past the
+   mark, so the mark ends where the page's text does */
+.tl-footer:has(.o3-band) { padding-top: 0; }
+.o3-band { position: relative; display: grid; align-items: center; min-height: clamp(440px, 40vw, 720px); overflow: hidden; color: var(--tl-ink); }
+.o3-turn {
+  --still: url(/build/tessel/landing/band-night-end.webp); --tall: url(/build/tessel/landing/band-tall-night-end.webp);     /* the mark at rest */
+  position: absolute; inset-block: 0; right: max(32px, (100% - 1200px) / 2); aspect-ratio: 760 / 576; translate: 26.5% 0; background: var(--still) 0 0 / 100% 100%;
+  mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent) intersect, linear-gradient(#000 90%, transparent);
+}
+.o3-turn.is-light { --still: url(/build/tessel/landing/band-end.webp); --tall: url(/build/tessel/landing/band-tall-end.webp); }
+.tl[data-tl-mode="dark"] .o3-turn.is-light, .tl[data-tl-mode="light"] .o3-turn.is-dark { display: none; }
 .o3-band .tl-wrap { position: relative; }
 .o3-band-words { max-width: 56%; display: grid; justify-items: start; gap: 36px; }
-.o3-band-btn {     /* white glass, as "Explore the App" at night; its shadow is the tiles', and on hover it glows */
+.tl[data-tl-mode="light"] .o3-band-btn {     /* on the blue it's white glass, as "Explore the App" at night; its shadow is the tiles', and on hover it glows */
   color: #010028; border-color: rgba(255, 255, 255, 0.75);
   background: radial-gradient(70% 90% at 50% 125%, rgba(160, 182, 255, 0.5), transparent), linear-gradient(180deg, #FFFFFF, rgba(255, 255, 255, 0.88)); background-origin: border-box;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 14px 28px -12px rgba(6, 16, 110, 0.6);
 }
-.o3-band-btn:hover { translate: 0 -1px; border-color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 18px 44px -8px rgba(206, 222, 255, 0.9); }
-.tl:has(.o3-band) .tl-footer { border-top: 0; }
+.tl[data-tl-mode="light"] .o3-band-btn:hover { border-color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 18px 44px -8px rgba(206, 222, 255, 0.9); }
 
 @media (max-width: 1080px) {
   .o3-safe-row { grid-template-columns: 1fr; gap: 56px; }
@@ -162,5 +169,5 @@ main:has(> .ts-still) { overflow-x: clip; }
   .o3-safe-row .tl-feature-list { grid-template-columns: 1fr; }
   .o3-band { --w: min(116vw, 560px); min-height: 0; padding: calc(var(--w) * 0.67 + 36px) 0 64px; }     /* the mark, then the words under it, on the same left edge */
   .o3-band-words { max-width: none; gap: 28px; }
-  .o3-turn { inset: 0 auto auto 20px; width: var(--w); aspect-ratio: 820 / 720; translate: -18% 0; background-image: url(/build/tessel/landing/band-tall-end.webp); }
+  .o3-turn { inset: 0 auto auto 20px; width: var(--w); aspect-ratio: 820 / 720; translate: -18% 0; background-image: var(--tall); }
 }

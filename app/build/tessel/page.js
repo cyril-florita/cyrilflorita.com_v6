@@ -1,5 +1,5 @@
 import { Dock, HeaderScroll, LandingNav, Reveal } from "@/components/tessel/Landing";
-import { AppWindow, BandSection, FaqSection, LandingFooter, PricingSection, SafeSection } from "@/components/tessel/LandingSections";
+import { AppWindow, FaqSection, LandingFooter, PricingSection, SafeSection } from "@/components/tessel/LandingSections";
 import FeaturePieces from "@/components/tessel/FeaturePieces";
 import Opening3D from "@/components/tessel/Opening3D";
 import { ModeToggle, ToTop } from "@/components/tessel/client";
@@ -23,9 +23,9 @@ export default function TesselLanding() {
           <a href="/build/tessel/" className="tl-home" aria-label="Tessel home"><Logo /></a>
           <LandingNav />
           <div className="tl-header-end">
-            <ModeToggle />
             <a href={APP} className="tl-btn tl-btn-ghost tl-btn-glass tl-btn-sm tl-docked">Explore the App</a>
-            <a href="/build/tessel/start/" className="tl-btn tl-btn-primary tl-btn-sm tl-docked">Start Free</a>
+            <a href="/build/tessel/start/" className="tl-btn tl-btn-primary tl-btn-sm tl-docked">Try Tessel Free <Icon name="arrow" size={16} /></a>
+            <ModeToggle />
           </div>
         </div>
       </header>
@@ -45,11 +45,10 @@ export default function TesselLanding() {
         <SafeSection />
         <PricingSection />
         <FaqSection />
-        <BandSection />
       </main>
       <Dock>
         <a href={APP} className="tl-btn tl-btn-ghost tl-btn-glass">Explore the App</a>
-        <a href="/build/tessel/start/" className="tl-btn tl-btn-primary">Start Free</a>
+        <a href="/build/tessel/start/" className="tl-btn tl-btn-primary">Try Tessel Free <Icon name="arrow" size={18} /></a>
       </Dock>
       <LandingFooter />
       <ToTop after="app" />

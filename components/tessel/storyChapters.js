@@ -93,6 +93,7 @@ export function createChapters({ el, data, scene, depth, round, labels, tones, i
     const small = squarify(spend.map((c) => c.total), s.w + g, s.h + g).map((q) => ({ x: s.x + q.x, y: s.y + q.y, w: q.w - g, h: q.h - g }));
     const far = (into) => { const d = full.map((a) => Math.min(...into.map((k) => Math.hypot(a.x + a.w / 2 - full[k].x - full[k].w / 2, a.y + a.h / 2 - full[k].y - full[k].h / 2)))), top = Math.max(...d); return d.map((v) => v / top); };
     C = { ...column, ...subsAt, W, H, m, full, small, lane: lanes(full, small), k, f, fits: full.map((q, k) => fitOf(k, q)), tiny: small.map((q, k) => WORDS[fitOf(k, q, true)] ?? 0), farOver: far([iOver]), farSubs: far(srcs), state: "" };
+    return k;                                      // the phone's scale
   };
 
   // a category's photo, on tiles with room for words

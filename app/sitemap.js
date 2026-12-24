@@ -7,8 +7,8 @@ const SITE = 'https://cyrilflorita.com';
 const PROJECTS = [
   'tessel',
   'kord',
-  'hearthside',
   'mustang',
+  'hearthside',
   'viteo',
   'hunger-action-month-dashboard',
   'the-study-bible-app',
