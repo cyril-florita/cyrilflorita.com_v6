@@ -140,10 +140,10 @@ const Page = () => {
               <CaseStats items={[
                 { value: "100", label: "Accessibility" },
                 { value: "100", label: "Best practices" },
-                { value: "100", label: "Performance, landing page" },
+                { value: "98", label: "Performance, landing page" },
                 { value: "0", label: "Accessibility violations" },
               ]} />
-              <p>The scores are from Lighthouse, on the production build. The landing page gets 100 for performance on a computer, 3D story included, and 100 on a throttled phone. So does the connect flow. The brand page gets 100 and 93, and the app 97 and 88. Accessibility and best practices are 100 on all four. An axe audit (WCAG A and AA, plus best practices) of all nine pages, in light and dark, at desktop and phone widths, finds no violations. Once it&apos;s in people&apos;s hands, the numbers to watch are how many finish connecting a bank, how many come back in the second month, and how many budgets end the month under.</p>
+              <p>The scores are from Lighthouse, on the live site. The landing page gets 98 for performance on a computer, 3D story included, and 98 on a throttled phone. The connect flow gets 99 on both, the brand page 98 and 87, and the app 96 and 82. Accessibility and best practices are 100 on all four. An axe audit (WCAG A and AA, plus best practices) of all nine pages, in light and dark, at desktop and phone widths, finds no violations. Once it&apos;s in people&apos;s hands, the numbers to watch are how many finish connecting a bank, how many come back in the second month, and how many budgets end the month under.</p>
 
               <h3 className="cyril-case-subheading">The Story on the Landing Page</h3>
               <Desktop name="landing" caption="A month of spending is a long stack of receipts" />
