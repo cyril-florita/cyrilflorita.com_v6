@@ -7,7 +7,7 @@ import { CATEGORY, accountOf, money } from "./data";
 import { squarify } from "./squarify";
 import { createChapters, hitIsUp, view } from "./storyChapters";
 import { storyData } from "./storyData";
-import { Icon, Sample } from "./ui";
+import { Icon } from "./ui";
 
 // The landing's story in real 3D (2026-12-23). This file has the first chapter
 // (storyChapters.js has the rest): a month of receipts, one per payment, fanned into a long stack
@@ -127,9 +127,9 @@ function Scene({ root, data, onFail }) {
           ))}
         </div>
         <Chapters {...data} up={hitIsUp(data)} />
-        <div className="ts-cap"><span><strong className="ts-sum" /> spent in {data.month.label}</span><Sample>Sample data</Sample></div>
-        <div className="ts-cap"><span><strong>{whole(data.over.total)}</strong> on {data.over.name.toLowerCase()}</span><Sample>Sample data</Sample></div>
-        <div className="ts-cap"><span><strong>{whole(data.subsTotal)}</strong> on subscriptions</span><Sample>Sample data</Sample></div>
+        <div className="ts-cap"><span><strong className="ts-sum" /> spent in {data.month.label}</span></div>
+        <div className="ts-cap"><span><strong>{whole(data.over.total)}</strong> on {data.over.name.toLowerCase()}</span></div>
+        <div className="ts-cap"><span><strong>{whole(data.subsTotal)}</strong> on subscriptions</span></div>
       </div>
       <div className="ts-side"><Went {...data} /></div>
       <div className="ts-side"><Over {...data} /></div>

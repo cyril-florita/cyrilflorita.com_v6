@@ -3,7 +3,7 @@ import PhotoMosaic from "./PhotoMosaic";
 import TurnBand from "./TurnBand";
 import { PHOTOS, UNSPLASH, profile } from "./photos";
 import { ACCOUNTS, PRICE } from "./data";
-import { Icon, Logo, Sample } from "./ui";
+import { Icon, Logo } from "./ui";
 
 // The landing page's sections after the story: photo mosaic, safety, price, questions, closing band,
 // footer. The safety section's glass case and the band's turning logo are rendered in Blender from
@@ -28,7 +28,6 @@ const FAQ = [
   { q: "How are budgets suggested?", a: "From your average for each category over the last three full months, rounded up to the next $10, with rent at its exact amount. Change any of them in a tap, or have Tessel suggest them all again." },
   { q: "Why compare with the same days of last month?", a: "Halfway through a month you’ve always spent less than in all of last month, which tells you nothing. While a month is in progress, Tessel compares it with the same days of the month before: the 1st to the 14th with the 1st to the 14th." },
   { q: "What happens after the free trial?", a: `Tessel is $${PRICE.month} a month, or $${PRICE.year} a year. You get a reminder three days before the ${PRICE.trialDays}-day trial ends, and you can cancel in the app before then.` },
-  { q: "Is Tessel real?", a: "No. It’s a design concept by Cyril Florita. It connects to no bank and charges nothing; the banks, accounts, prices and figures are samples. What you change in the preview stays in your browser." },
 ];
 
 function Points({ items }) {
@@ -45,7 +44,7 @@ export function LifeSection() {
       <div className="tl-wrap">
         <div className="tl-life-head" data-reveal>
           <h2 id="tl-life-h" className="tl-display tl-display-md">Life, <em>in tiles.</em></h2>
-          <p className="tl-lede">Every part of your month gets a tile, sized by what it cost. This is one person’s usual month, and the month they took a trip. <Sample>Sample figures</Sample></p>
+          <p className="tl-lede">Every part of your month gets a tile, sized by what it cost. This is one person’s usual month, and the month they took a trip.</p>
         </div>
         <div data-reveal><PhotoMosaic /></div>
         <p className="tl-credit tl-life-credit">
@@ -62,7 +61,7 @@ export function LifeSection() {
 function AccountsCard() {
   return (
     <div className="tl-card tl-accounts-card">
-      <div className="tl-card-head"><span className="tl-h3">Connected</span><Sample /></div>
+      <div className="tl-card-head"><span className="tl-h3">Connected</span></div>
       <ul className="tl-rows">
         {ACCOUNTS.map((a) => (
           <li key={a.id} className="tl-row">
@@ -112,7 +111,6 @@ export function PricingSection() {
         <div data-reveal>
           <h2 id="tl-price-h" className="tl-display tl-display-md">One plan. <em>No ads, ever.</em></h2>
           <p className="tl-lede">Free apps are paid for by selling your attention or your data. Tessel is paid for by the people who use it, so it only has to work for them.</p>
-          <p className="tl-fine tl-price-note"><Sample>Sample pricing</Sample> Nothing is charged in the preview.</p>
         </div>
         <div data-reveal><PricingCard href={START} /></div>
       </div>
@@ -126,7 +124,7 @@ export function FaqSection() {
       <div className="tl-wrap tl-split tl-faq-split">
         <div data-reveal>
           <h2 id="tl-faq-h" className="tl-display tl-display-md">Questions, <em>answered.</em></h2>
-          <p className="tl-lede">Or <a href={APP} className="tl-link tl-link-inline">try the app</a> on a sample month.</p>
+          <p className="tl-lede">Or <a href={APP} className="tl-link tl-link-inline">try the app</a> yourself.</p>
         </div>
         <div className="tl-faq" data-reveal>
           {FAQ.map((f) => (
@@ -159,8 +157,10 @@ export function LandingFooter() {
   return (
     <footer className="tl-footer">
       <div className="tl-wrap tl-footer-row">
-        <Logo size={20} />
-        <p>Tessel is a design concept, not a real app or company. It connects to no bank and charges nothing; the banks, accounts, prices and figures shown are samples.</p>
+        <div className="tl-footer-brand">
+          <Logo size={24} />
+          <p className="tl-slogan">Get a clear, big picture <em>of where your money goes.</em></p>
+        </div>
         <p><a href="/build/tessel/brand/" className="tl-link">The brand in 3D</a></p>
         <p className="tl-footer-legal">Designed and built by <a href="/">Cyril Florita</a> · © {YEAR}. All rights reserved.</p>
       </div>

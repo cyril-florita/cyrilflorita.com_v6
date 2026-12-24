@@ -10,8 +10,7 @@ import "./landing3d.css";
 // month as a mosaic. One scroll story opens it, in 3D on desktop (Opening3D.js: a stack of receipts
 // that becomes the mosaic, the budget that broke, the price that rose, the phone) and flat elsewhere
 // (Story.js), then a month in photos, the rest of the app, why connecting is safe, the price,
-// questions and the way in (LandingSections.js). Written as a real product's page, but it says
-// plainly (opening, FAQ, footer) that it's a concept, and invented figures carry stamps.
+// questions and the way in (LandingSections.js). Written as the product's own page.
 
 const APP = "/build/tessel/app/";
 const MORE = [
@@ -29,8 +28,8 @@ export default function TesselLanding() {
         <div className="tl-wrap tl-header-row">
           <a href="/build/tessel/" className="tl-home" aria-label="Tessel home"><Logo /></a>
           <nav className="tl-nav" aria-label="Main">
-            <a href="#app">The app</a>
-            <a href="#safe">Is it safe?</a>
+            <a href="#app">The App</a>
+            <a href="#safe">Financial Accounts Safety</a>
             <a href="#pricing">Pricing</a>
             <a href="#faq">Questions</a>
           </nav>

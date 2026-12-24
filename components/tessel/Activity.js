@@ -5,7 +5,7 @@ import { TxRow } from "./Home";
 import TxSheet from "./TxSheet";
 import { useMonths } from "./client";
 import { CATEGORIES, dayLabel, money } from "./data";
-import { Icon, Sample } from "./ui";
+import { Icon } from "./ui";
 
 // Activity: every payment across the connected accounts over the last four months, by day, with a
 // search (merchant or note) and a filter (money in, transfers, a category); each payment opens its
@@ -32,7 +32,7 @@ export default function Activity() {
 
   return (
     <div className="tl-screen tl-activity">
-      <h1 className="tl-h1">Activity <Sample /></h1>
+      <h1 className="tl-h1">Activity</h1>
       <label className="tl-field tl-search">
         <span className="tl-sr">Search payments</span>
         <Icon name="search" size={18} />

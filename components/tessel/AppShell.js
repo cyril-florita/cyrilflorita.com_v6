@@ -9,7 +9,7 @@ import { Icon, Logo } from "./ui";
 // The app's frame: a phone-width column (centred on wider screens, with the page's paper
 // around it), a top bar with the logo and light/dark toggle, the screen, and a bottom tab bar.
 // The current tab is read from the path (trailing slash stripped: the export uses trailingSlash).
-// Beside it on desktop, the preview note, with a way to undo what you changed.
+// Beside it on desktop, the prototype note, with a way to undo what you changed.
 
 const TABS = [
   { href: "/build/tessel/app/", label: "Home", icon: "home" },
@@ -28,7 +28,7 @@ export default function AppShell({ children }) {
         <header className="tl-app-bar">
           <a href="/build/tessel/" className="tl-app-home" aria-label="Tessel home"><Logo size={22} /></a>
           <div className="tl-app-bar-end">
-            <span className="tl-preview-pill">Preview</span>
+            <span className="tl-preview-pill">Prototype</span>
             <ModeToggle />
           </div>
         </header>
@@ -57,7 +57,7 @@ export default function AppShell({ children }) {
 export function AppAside({ children, text }) {
   return (
     <aside className="tl-app-aside">
-      <p><strong>Preview mode.</strong> {text || "Tessel is a design concept. The banks, accounts and payments are samples: nothing is connected, and budgets or categories you change stay in this browser."}</p>
+      <p><strong>Prototype.</strong> {text || "Budgets and categories you change stay in this browser."}</p>
       {children}
       <a href="/build/tessel/" className="tl-link">About Tessel</a>
     </aside>

@@ -224,6 +224,14 @@ export const TILE_MEDIA = {
     shape: "wide",
   },
 
+  // Tessel: a 14s loop: the Blender brand film (loose ceramic tiles closing into the mark, then day to night), then the
+  // landing page's story, from receipts to the mosaic to the phone. How it was cut is in app/build/tessel/README.md.
+  "/tessel": {
+    kind: "video", src: "/img/portfolio/tessel_tile.mp4", poster: "/img/thumbs/portfolio/tessel_tile-poster.webp",
+    label: "Tessel: loose ceramic tiles closing into the logo as day turns to night, then a month of receipts turning into a mosaic on a phone",
+    shape: "wide",
+  },
+
   // Kord (design & dev pitch): a 12s loop recorded from the built site (CDP screencast, 1600×900): the hero, then the
   // scroll story turning the bike side-on and taking it apart, and back up to the hero, so it loops without a seam.
   "/kord": {

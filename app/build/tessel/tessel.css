@@ -130,7 +130,6 @@ body:has(.tl) { margin: 0; }   /* the browser's default 8px margin framed every 
 .tl-up { color: var(--tl-up); }
 .tl-down, .tl-in { color: var(--tl-in); }
 .tl-center { text-align: center; }
-.tl-sample { font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tl-ink-2); white-space: nowrap; font-family: var(--tl-font-text), sans-serif; }
 .tl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .tl-skip { position: absolute; left: 16px; top: -60px; z-index: 50; padding: 10px 16px; background: var(--tl-btn-b); color: var(--tl-on-btn); border-radius: 10px; text-decoration: none; }
 .tl-skip:focus { top: 12px; }
@@ -185,6 +184,9 @@ body:has(.tl) { margin: 0; }   /* the browser's default 8px margin framed every 
 .tl-feature h3 { margin-top: 16px; }
 .tl-footer { padding: 56px 0 64px; border-top: 1px solid var(--tl-line); font-size: 14px; color: var(--tl-ink-2); }
 .tl-footer-row { display: grid; gap: 14px; }
+/* the slogan beside the logo, past a hairline, both centred on one line (the 5px centres the letters, which sit high in their line) */
+.tl-footer-brand { display: flex; align-items: center; gap: 20px; margin-bottom: 10px; color: var(--tl-ink); }
+.tl-slogan { padding: 5px 0 0 20px; border-left: 1px solid var(--tl-line); font-family: var(--tl-font-display), Georgia, serif; font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
 .tl-footer-legal a { color: var(--tl-ink); }
 
 /* scroll reveal (Landing.js): only pieces that start below the first screen, once JS runs */
@@ -195,7 +197,8 @@ body:has(.tl) { margin: 0; }   /* the browser's default 8px margin framed every 
   .tl-features [data-reveal]:nth-child(3) { transition-delay: 0.16s; }
   .tl-features [data-reveal]:nth-child(4) { transition-delay: 0.24s; }
 }
-@keyframes tl-rise { from { opacity: 0; translate: 0 24px; } }
+/* from 0.01, not 0: Chrome doesn't count text at 0 as painted, which put the headline's largest paint seconds late on phones */
+@keyframes tl-rise { from { opacity: 0.01; translate: 0 24px; } }
 
 /* the phones on the landing page */
 .tl-phone { justify-self: center; position: relative; width: 340px; aspect-ratio: 340 / 700; border-radius: 56px; padding: 11px; background: var(--tl-bezel); box-shadow: var(--tl-shadow-lg), inset 0 0 0 1.5px rgba(255, 255, 255, 0.08); margin-inline: auto; }
@@ -449,7 +452,6 @@ button.tl-row { cursor: pointer; border-radius: 0; }
 /* A month in photos: the photo mosaic band after the hero */
 .tl-life-head { display: grid; grid-template-columns: 1fr 1fr; gap: 88px; align-items: end; margin-bottom: 48px; }
 .tl-life-head .tl-lede { margin-top: 0; }
-.tl-life-head .tl-sample { display: inline-block; margin-left: 4px; }
 .tl-life-credit { margin-top: 20px; max-width: 70em; }
 .tl-pm-head { display: flex; justify-content: space-between; align-items: center; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 16px; }
 .tl-pm-total { display: flex; align-items: baseline; gap: 8px; font-size: 15px; }
@@ -490,7 +492,6 @@ button.tl-row { cursor: pointer; border-radius: 0; }
 .tl-pace-fill { position: absolute; inset: 0 auto 0 0; width: var(--p); border-radius: inherit; background: linear-gradient(90deg, #6F8BFF, var(--tl-accent)); }
 .tl-pace-mark { position: absolute; top: -5px; bottom: -5px; left: var(--m); width: 2px; margin-left: -1px; border-radius: 2px; background: var(--tl-ink); }
 .tl-balance .tl-pace + .tl-card-label { margin-top: 12px; }
-.tl-home .tl-balance .tl-sample { margin-left: 4px; }
 
 .tl-budget-list { display: grid; gap: 8px; }
 .tl-budget { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px 12px; width: 100%; padding: 14px 16px 16px; border-radius: 18px; border: 1px solid var(--tl-line); background: var(--tl-surface); box-shadow: var(--tl-shadow); text-align: left; font: inherit; color: inherit; }
@@ -541,8 +542,6 @@ button.tl-budget { cursor: pointer; transition: translate 0.25s var(--tl-ease), 
 .tl-accounts-card { width: min(460px, 100%); margin-top: 44px; padding: 22px 24px; }
 .tl-pill { font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: var(--tl-sunk); color: var(--tl-ink-2); white-space: nowrap; }
 .tl-price-split { align-items: start; }
-.tl-price-note { margin-top: 28px; }
-.tl-price-note .tl-sample { margin-right: 8px; }
 .tl-price-card { display: grid; gap: 22px; padding: 32px; border-radius: 28px; background: var(--tl-surface); border: 1px solid var(--tl-line); box-shadow: var(--tl-shadow-lg); }
 .tl-price-card .tl-seg { justify-self: start; }
 .tl-price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }

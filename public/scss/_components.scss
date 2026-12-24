@@ -2608,7 +2608,7 @@ portfolio
     .cyril-portfolio-grid.is-spotlight .cyril-grid-item:not(.is-spotlit) .cyril-portfolio-item:hover .cyril-cover {
         & img,
         & video {
-            filter: grayscale(100%) brightness(110%) contrast(160%);
+            filter: grayscale(100%) brightness(var(--rest-brightness, 110%)) contrast(var(--rest-contrast, 160%));
         }
 
         // !important: the burn's shorthand goes through var(--fire), and
@@ -2624,6 +2624,13 @@ portfolio
             animation: none;
         }
     }
+}
+
+// Tessel's tile opens on pale plaster, which the resting black-and-white
+// treatment would bleach to the page's own color: a gentler one keeps its edges.
+#tessel {
+    --rest-brightness: 86%;
+    --rest-contrast: 125%;
 }
 
 // Crossfading slideshow tile (GridSlideshow in PortfolioIsotope.js): the
@@ -2984,7 +2991,7 @@ portfolio
             object-position: center;
             transform: scale(1);
             transition: variables.$tr;
-            filter: grayscale(100%) brightness(110%) contrast(160%);
+            filter: grayscale(100%) brightness(var(--rest-brightness, 110%)) contrast(var(--rest-contrast, 160%));
 
             @media screen and (max-width: 1200px) {
                 filter: grayscale(0) brightness(100%) contrast(100%);
@@ -4924,7 +4931,7 @@ scoped to .cyril-case-* so the other project pages keep their old layout.
     .cyril-page.cyril-case-page .cyril-case-next-image {
         & img,
         & video {
-            filter: grayscale(100%) brightness(110%) contrast(160%);
+            filter: grayscale(100%) brightness(var(--rest-brightness, 110%)) contrast(var(--rest-contrast, 160%));
             transition: filter 0.5s ease;
         }
     }

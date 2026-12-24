@@ -5,7 +5,7 @@ import Sheet from "./Sheet";
 import { useMonths } from "./client";
 import { CATEGORY, EMPLOYER, PAY, PAYDAYS, money, nextDate, recurring, shortDay } from "./data";
 import { toggleCancel, usePrefs } from "./store";
-import { Icon, Sample } from "./ui";
+import { Icon } from "./ui";
 
 // Recurring: what repeats, found in the payments. Subscriptions first, each with what it costs
 // a year and — when its price went up — the old price; then bills and paydays. A subscription
@@ -62,7 +62,7 @@ export default function Recurring() {
 
   return (
     <div className="tl-screen tl-recurring">
-      <h1 className="tl-h1">Recurring <Sample /></h1>
+      <h1 className="tl-h1">Recurring</h1>
 
       <section className="tl-card tl-forecast" aria-labelledby="tl-subs-total tl-subs-line">
         <h2 id="tl-subs-total" className="tl-card-label">Subscriptions</h2>

@@ -5,8 +5,8 @@ import Ambient from "@/components/tessel/Ambient";
 
 // Tessel: a budgeting app that connects to your bank and card accounts and shows the month as a
 // mosaic (budgets, bills and subscriptions around it); the fifth design and dev build (in
-// progress). A concept: sample banks and data only, nothing connected or charged — the app and
-// the footer say so. Like the other builds it lives outside
+// progress). A prototype for a client: no bank is contacted and nothing is charged, which
+// the connect flow says. Like the other builds it lives outside
 // app/(site), so none of the portfolio's styles or chrome load here. Read app/build/tessel/README.md.
 
 // Geist for everything, tabular figures for money; Newsreader for the large numbers and headlines.
@@ -14,16 +14,16 @@ const geist = Geist({ subsets: ["latin"], variable: "--tl-font-text", display: "
 const news = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--tl-font-display", display: "swap" });
 
 export const metadata = {
-  title: "Tessel · See your month as a mosaic",
+  title: "Tessel · Get a clear, big picture of where your money goes",
   description:
-    "Tessel is a concept for a budgeting app that connects to your bank and card accounts and shows your month as a mosaic of where your money went, with budgets, bills and subscriptions around it. Designed and built by Cyril Florita.",
+    "Tessel is a budgeting app that connects to your bank and card accounts and shows your month as a mosaic of where your money went, with budgets, bills and subscriptions around it. Brand and prototype by Cyril Florita.",
   alternates: { canonical: "/build/tessel/" },
   robots: { index: false, follow: true },
   openGraph: {
     type: "website",
     siteName: "Cyril Florita",
     locale: "en_US",
-    images: [{ url: "/og/tessel.jpg", width: 1200, height: 630, alt: "Tessel, a budgeting app concept: the headline Your money, in one clear picture, beside a month of spending as one long receipt" }],
+    images: [{ url: "/og/tessel.jpg", width: 1200, height: 630, alt: "Tessel: the headline Get a clear, big picture of where your money goes, beside a month of spending as one long receipt" }],
   },
   twitter: { card: "summary_large_image", images: ["/og/tessel.jpg"] },
 };

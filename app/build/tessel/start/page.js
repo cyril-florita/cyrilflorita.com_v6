@@ -1,6 +1,6 @@
 import Connect from "@/components/tessel/Connect";
 
-// Connecting your accounts, simulated with sample banks. Not indexed.
+// Connecting your accounts, prototyped. Not indexed.
 export const metadata = {
   title: "Connect your accounts · Tessel",
   robots: { index: false, follow: true },

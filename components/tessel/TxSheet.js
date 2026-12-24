@@ -4,7 +4,7 @@ import { useState } from "react";
 import Sheet from "./Sheet";
 import { CATEGORIES, CATEGORY, TRANSFER, accountOf, budgetRows, money, refOf, shortDay, upcoming } from "./data";
 import { budgetsOf, setCategory, usePrefs } from "./store";
-import { Icon, Sample } from "./ui";
+import { Icon } from "./ui";
 
 // One payment's details, in a bottom sheet (from Home's Latest and from Activity): the amount,
 // when, which account it came from, its category (which can be changed: the mosaic and budgets
@@ -98,7 +98,6 @@ function Details({ t, months, onClose }) {
         )
       )}
       <p className="tl-note" role="status">{note}</p>
-      <p className="tl-meta tl-center"><Sample /></p>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import Mosaic from "./Mosaic";
 import { CATEGORY, PRICE, money } from "./data";
 import { squarify } from "./squarify";
-import { Icon, Sample } from "./ui";
+import { Icon } from "./ui";
 
 // The landing page's story, flat: what phones, and desktops without a mouse or WebGL, get instead of
 // the 3D one. Opening3D.js holds the frame both share and picks between them; it also takes the words
@@ -61,13 +61,12 @@ const count = (n) => COUNT[n] ?? n;
 export function Intro() {
   return (
     <>
-      <h1 className="tl-display">Your money, <em>in one clear picture.</em></h1>
+      <h1 className="tl-display">Get a clear, big picture <em>of where your money goes.</em></h1>
       <p className="tl-lede">A month of spending is <span className="ts-if-flat">a very long receipt</span><span className="ts-if-3d">a long stack of receipts</span>. Tessel connects to your accounts and turns it into something you can read at a glance.</p>
       <div className="tl-btn-row">
         <a href={START} className="tl-btn tl-btn-primary tl-btn-lg">Connect your bank <Icon name="arrow" size={18} /></a>
         <a href={APP} className="tl-btn tl-btn-ghost tl-btn-lg ts-hide-sm">Explore the app</a>
       </div>
-      <p className="tl-fine ts-fine">A design concept by Cyril Florita. All figures are samples.</p>
     </>
   );
 }
@@ -143,7 +142,7 @@ export const Screen = ({ month, total, children }) => (
   </div>
 );
 
-export const wordsOf = (data) => `Sample receipts for ${data.month.label}: ${data.pays.length} payments, ${money(data.total)} in all. By category: ${data.spend.map((c) => `${c.name} ${whole(c.total)}`).join(", ")}.`;
+export const wordsOf = (data) => `Receipts for ${data.month.label}: ${data.pays.length} payments, ${money(data.total)} in all. By category: ${data.spend.map((c) => `${c.name} ${whole(c.total)}`).join(", ")}.`;
 
 // Everything but the frame and the intro; `root` is the frame.
 export default function Story({ root, data }) {
@@ -431,9 +430,9 @@ export default function Story({ root, data }) {
           {data.pays.map((t, i) => <div key={i} className={`ts-strip tl-cat-${t.category}`}><div className="ts-cut"><Line t={t} /></div></div>)}
           <div className="ts-strip"><div className="ts-cut"><Foot total={data.total} /></div></div>
         </div>
-        <div className="ts-cap"><span><strong className="ts-sum" /> spent in {data.month.label}</span><Sample>Sample data</Sample></div>
-        <div className="ts-cap"><span><strong>{whole(data.over.total)}</strong> on {data.over.name.toLowerCase()}</span><Sample>Sample data</Sample></div>
-        <div className="ts-cap"><span><strong>{whole(data.subsTotal)}</strong> on subscriptions</span><Sample>Sample data</Sample></div>
+        <div className="ts-cap"><span><strong className="ts-sum" /> spent in {data.month.label}</span></div>
+        <div className="ts-cap"><span><strong>{whole(data.over.total)}</strong> on {data.over.name.toLowerCase()}</span></div>
+        <div className="ts-cap"><span><strong>{whole(data.subsTotal)}</strong> on subscriptions</span></div>
       </div>
       <div className="ts-side"><Went {...data} /></div>
       <div className="ts-side"><Over {...data} /></div>

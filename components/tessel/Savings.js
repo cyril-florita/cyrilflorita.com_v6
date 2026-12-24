@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useMonths } from "./client";
 import { ACCOUNT_BY, GOAL, PAYDAYS, money, shortDay, totalOut } from "./data";
 import { budgetsOf, usePrefs } from "./store";
-import { Icon, Sample } from "./ui";
+import { Icon } from "./ui";
 
 // The savings goal (from Home's goal card): progress, when you'll reach it at this pace, and the
 // two ways it grows — the payday transfer the payments show, and (a switch) moving what's left of
@@ -42,7 +42,7 @@ export default function Savings() {
       </div>
 
       <section className="tl-balance" aria-labelledby="tl-sav-h">
-        <h1 id="tl-sav-h" className="tl-h1">{GOAL.name} <Sample /></h1>
+        <h1 id="tl-sav-h" className="tl-h1">{GOAL.name}</h1>
         <p className="tl-figure tl-figure-xl">{money(GOAL.saved)}</p>
         <div className="tl-progress tl-progress-lg" role="progressbar" aria-valuemin={0} aria-valuemax={GOAL.target} aria-valuenow={GOAL.saved}
           aria-label={`${pct}% of ${money(GOAL.target, { whole: true })}`}>

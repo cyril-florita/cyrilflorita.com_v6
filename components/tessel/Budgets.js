@@ -6,7 +6,7 @@ import { STATUS, spentOf } from "./Home";
 import { useMonths } from "./client";
 import { BUDGETS, CATEGORY, budgetRows, budgetSplit, money, monthFraction, spendByCategory, suggestBudget } from "./data";
 import { budgetsOf, setBudget, usePrefs } from "./store";
-import { Icon, Sample } from "./ui";
+import { Icon } from "./ui";
 
 // Budgets: this month against a budget per category. Each row shows what's spent, what's left,
 // and — for everyday spending — a mark for where the month is, so "ahead of the month" is
@@ -45,7 +45,7 @@ function BudgetSheet({ row, months, onClose }) {
         {draft !== suggested && <button type="button" className="tl-link tl-link-btn" onClick={() => setDraft(suggested)}>Use {money(suggested, { whole: true })}</button>}
       </div>
       <button type="button" className="tl-btn tl-btn-primary tl-btn-block" onClick={save}>Save budget</button>
-      {draft !== BUDGETS[row.id] && <p className="tl-meta tl-center">The preview started at {money(BUDGETS[row.id], { whole: true })}.</p>}
+      {draft !== BUDGETS[row.id] && <p className="tl-meta tl-center">This budget started at {money(BUDGETS[row.id], { whole: true })}.</p>}
     </div>
   );
 }
@@ -70,7 +70,7 @@ export default function Budgets() {
 
   return (
     <div className="tl-screen tl-budgets">
-      <h1 className="tl-h1">Budgets <Sample /></h1>
+      <h1 className="tl-h1">Budgets</h1>
       <section className="tl-card tl-budget-total" aria-label="This month">
         <div className="tl-card-head">
           <span className="tl-h3">{now.label}</span>

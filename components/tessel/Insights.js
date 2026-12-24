@@ -5,7 +5,7 @@ import Mosaic from "./Mosaic";
 import { useMonths } from "./client";
 import { CATEGORY, budgetRows, firstDays, money, openingMonth, spendByCategory, totalOut } from "./data";
 import { budgetsOf, usePrefs } from "./store";
-import { Icon, Sample } from "./ui";
+import { Icon } from "./ui";
 
 // Insights: the month as a mosaic (Mosaic.js), a month switcher that morphs it, what changed
 // against the month before, and a sheet per category (merchants, count, the change). A month
@@ -64,7 +64,7 @@ export default function Insights() {
       </div>
 
       <Mosaic spend={spend} selected={open} onSelect={select} label={`Spending in ${month.label} by category`} />
-      <p className="tl-hint">Tap a tile to see where it went. <Sample /></p>
+      <p className="tl-hint">Tap a tile to see where it went.</p>
 
       {changes.length > 0 && (
         <section className="tl-card tl-changes" aria-labelledby="tl-changes-h">

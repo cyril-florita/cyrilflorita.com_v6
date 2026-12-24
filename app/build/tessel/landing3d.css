@@ -15,7 +15,7 @@
 .o3-label .tl-tile-share { color: inherit; }
 .o3-label.is-light .tl-tile-face { color: #FFFFFF; }
 .o3-label[data-fit="full"] .tl-tile-amount { font-size: 26px; }
-.o3-canvas ~ .ts-art .ts-cap { justify-content: flex-start; gap: 20px; }   /* the stamp stays clear of the receipts in the air */
+.o3-canvas ~ .ts-art .ts-cap { justify-content: flex-start; }
 
 /* chapters 2–4 (storyChapters.js): layers of words, each laid flat at its height in the scene */
 .o3-layer { position: absolute; inset: 0; transform-origin: 0 0; visibility: hidden; }

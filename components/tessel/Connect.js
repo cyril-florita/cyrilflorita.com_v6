@@ -5,16 +5,16 @@ import Mosaic from "./Mosaic";
 import { AppAside } from "./AppShell";
 import { ModeToggle, useMonths } from "./client";
 import { ACCOUNT_BY, BANKS, CATEGORIES, PRICE, money, openingMonth, recurring, spendByCategory, totalOut } from "./data";
-import { Icon, Logo, Sample } from "./ui";
+import { Icon, Logo } from "./ui";
 
-// Connecting your accounts: the first two minutes, simulated. Choose a bank, sign in on the
-// bank's own screen (a sample login, read-only fields: nothing anyone types is taken or kept),
+// Connecting your accounts: the first two minutes, prototyped. Choose a bank, sign in on the
+// bank's own screen (a filled-in login, read-only fields: nothing anyone types is taken or kept),
 // pick the accounts, add the card Tessel spotted in the payments, then watch the payments being
-// read and sorted until the month's mosaic builds itself. Only the two sample banks have
-// accounts; every step says it's a preview, and nothing is connected or charged.
+// read and sorted until the month's mosaic builds itself. Only two banks have
+// accounts; it says plainly that it's a prototype, since no bank is contacted and nothing is charged.
 
 const STEPS = ["bank", "signin", "accounts", "more", "build"];
-const SAMPLE_LOGIN = { larkspur: "alex.rivera", fernway: "arivera92" };
+const LOGIN = { larkspur: "alex.rivera", fernway: "arivera92" };
 
 // A radio group of choice cards, with arrow keys (roving tabindex).
 function Choices({ items, value, onChange, label }) {
@@ -31,7 +31,7 @@ function Choices({ items, value, onChange, label }) {
             e.currentTarget.parentElement.querySelectorAll("[role=radio]")[items.indexOf(nx)]?.focus();
           }}>
           <span className="tl-swatch tl-swatch-ink"><Icon name="bank" size={18} /></span>
-          <span className="tl-row-main">{d.name}{" "}<span className="tl-row-sub">{d.accounts ? d.sub : `${d.sub} · not in the preview`}</span></span>
+          <span className="tl-row-main">{d.name}{" "}<span className="tl-row-sub">{d.accounts ? d.sub : `${d.sub} · not in this prototype`}</span></span>
           <span className="tl-radio" aria-hidden="true" />
         </button>
       ))}
@@ -82,7 +82,7 @@ export default function Connect() {
   const q = query.trim().toLowerCase();
   const list = BANKS.filter((x) => !q || x.name.toLowerCase().includes(q));
   const chooseBank = () => {
-    if (!b.accounts) { setNote(`${b.name} isn’t in the preview. Choose Larkspur Bank or Fernway, which have sample accounts.`); return; }
+    if (!b.accounts) { setNote(`${b.name} isn’t in this prototype yet. Choose Larkspur Bank or Fernway.`); return; }
     go("signin");
   };
   const count = Object.values(picked).filter(Boolean).length;
@@ -93,7 +93,7 @@ export default function Connect() {
       <div className="tl-app tl-open">
         <header className="tl-app-bar">
           <a href="/build/tessel/" className="tl-app-home" aria-label="Tessel home"><Logo size={22} /></a>
-          <div className="tl-app-bar-end"><span className="tl-preview-pill">Preview</span><ModeToggle /></div>
+          <div className="tl-app-bar-end"><span className="tl-preview-pill">Prototype</span><ModeToggle /></div>
         </header>
         <main id="main" className="tl-app-main" tabIndex={-1}>
           <div className="tl-screen">
@@ -116,7 +116,7 @@ export default function Connect() {
                   <li className="tl-row"><span className="tl-swatch tl-cat-transport"><Icon name="check" size={16} /></span><span className="tl-row-main">Pick the accounts<span className="tl-row-sub">Read-only: Tessel can’t move money</span></span></li>
                   <li className="tl-row"><span className="tl-swatch tl-cat-dining"><Icon name="insights" size={16} /></span><span className="tl-row-main">Your mosaic builds<span className="tl-row-sub">With budgets suggested from your spending</span></span></li>
                 </ul>
-                <p className="tl-preview-line"><Icon name="shield" size={16} /> Preview mode: sample banks and a sample login. Nothing is connected, and nothing you type is kept.</p>
+                <p className="tl-preview-line"><Icon name="shield" size={16} /> This is a prototype: the login is filled in for you, and no bank is contacted.</p>
                 <button type="button" className="tl-btn tl-btn-primary tl-btn-block" onClick={() => go("bank")}>Start <Icon name="arrow" size={18} /></button>
               </div>
             )}
@@ -130,8 +130,7 @@ export default function Connect() {
                   <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search banks and cards" autoComplete="off" />
                 </label>
                 {list.length ? <Choices items={list} value={bank} onChange={(id) => { setBank(id); setNote(""); }} label="Bank" />
-                  : <p className="tl-empty">No sample bank matches “{query.trim()}”. <button type="button" className="tl-link tl-link-btn" onClick={() => setQuery("")}>Show all</button></p>}
-                <p className="tl-meta"><Sample>Sample banks</Sample></p>
+                  : <p className="tl-empty">No bank matches “{query.trim()}”. <button type="button" className="tl-link tl-link-btn" onClick={() => setQuery("")}>Show all</button></p>}
                 <p className="tl-note" role="status">{note}</p>
                 <button type="button" className="tl-btn tl-btn-primary tl-btn-block" onClick={chooseBank}>Continue <Icon name="arrow" size={18} /></button>
               </>
@@ -143,14 +142,14 @@ export default function Connect() {
                 <p className="tl-preview-line"><Icon name="lock" size={16} /> This is {b.name}’s own screen. Tessel never sees your password, and gets read-only access.</p>
                 <div className={`tl-bank-panel is-${bank}`}>
                   <p className="tl-bank-name"><Icon name="bank" size={20} /> {b.name}</p>
-                  <label className="tl-ro-field"><span>Username</span><input type="text" value={SAMPLE_LOGIN[bank]} readOnly autoComplete="off" tabIndex={-1} /></label>
-                  <label className="tl-ro-field"><span>Password</span><input type="password" value="sample-password" readOnly autoComplete="off" tabIndex={-1} /></label>
+                  <label className="tl-ro-field"><span>Username</span><input type="text" value={LOGIN[bank]} readOnly autoComplete="off" tabIndex={-1} /></label>
+                  <label className="tl-ro-field"><span>Password</span><input type="password" value="filled-in-for-you" readOnly autoComplete="off" tabIndex={-1} /></label>
                   <button type="button" className="tl-btn tl-btn-block tl-bank-btn" aria-disabled={signing} onClick={() => !signing && setSigning(true)}>
                     {signing ? "Signing in…" : `Sign in to ${b.name}`}
                   </button>
                 </div>
                 <p className="tl-sr" role="status">{signing ? "Signing in" : ""}</p>
-                <p className="tl-preview-line"><Icon name="shield" size={16} /> A sample login, filled in for the preview. Nothing is sent anywhere.</p>
+                <p className="tl-preview-line"><Icon name="shield" size={16} /> The login is filled in for this prototype. Nothing is sent anywhere.</p>
               </>
             )}
 
@@ -213,7 +212,7 @@ export default function Connect() {
                     </li>
                   ))}
                 </ul>
-                <p className="tl-preview-line"><Icon name="shield" size={16} /> Sample payments, generated in your browser. No real account is read.</p>
+                <p className="tl-preview-line"><Icon name="shield" size={16} /> Read-only: Tessel can’t move your money.</p>
               </>
             )}
 
@@ -223,13 +222,13 @@ export default function Connect() {
                 <h1 className="tl-display tl-display-sm tl-center" ref={head} tabIndex={-1}>Here’s your <em>{month.label}.</em></h1>
                 <p className="tl-lede tl-center">{money(totalOut(month), { whole: true })} spent{month.current ? " so far" : ""}, across {spend.length} categories. Your budgets start from your last three months; change any of them in a tap.</p>
                 <a href="/build/tessel/app/" className="tl-btn tl-btn-primary tl-btn-block">Open Tessel <Icon name="arrow" size={18} /></a>
-                <p className="tl-meta tl-center">Free for {PRICE.trialDays} days, then ${PRICE.month} a month. Preview mode: nothing was connected and nothing is charged.</p>
+                <p className="tl-meta tl-center">Free for {PRICE.trialDays} days, then ${PRICE.month} a month. Nothing is charged in this prototype.</p>
               </div>
             )}
           </div>
         </main>
       </div>
-      <AppAside text="Tessel is a design concept. Connecting uses sample banks and a sample login: nothing is connected, nothing you type is kept, and nothing is charged." />
+      <AppAside text="The login is filled in for you, no bank is contacted, and nothing is charged." />
     </div>
   );
 }

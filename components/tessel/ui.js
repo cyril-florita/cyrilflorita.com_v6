@@ -74,5 +74,3 @@ export function Icon({ name, size = 20, className = "" }) {
   );
 }
 
-// The honest marker on invented content, as on the other builds.
-export const Sample = ({ children = "Sample data" }) => <span className="tl-sample">[ {children} ]</span>;

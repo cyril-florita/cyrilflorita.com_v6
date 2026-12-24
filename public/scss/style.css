@@ -1061,174 +1061,174 @@ box to be used for the random glitch effect. Also adds a very subtle
 skew to change the 'thickness' of the glitch.*/
 @keyframes glitch-anim {
   0% {
-    clip: rect(342px, 9999px, 132px, 0);
-    transform: skew(0.15deg);
+    clip: rect(49px, 9999px, 237px, 0);
+    transform: skew(0.8deg);
   }
   5% {
-    clip: rect(172px, 9999px, 396px, 0);
-    transform: skew(0.05deg);
+    clip: rect(362px, 9999px, 224px, 0);
+    transform: skew(0.11deg);
   }
   10% {
-    clip: rect(100px, 9999px, 7px, 0);
-    transform: skew(0.58deg);
+    clip: rect(294px, 9999px, 349px, 0);
+    transform: skew(0.99deg);
   }
   15% {
-    clip: rect(288px, 9999px, 129px, 0);
-    transform: skew(0.51deg);
+    clip: rect(261px, 9999px, 272px, 0);
+    transform: skew(0.97deg);
   }
   20% {
-    clip: rect(104px, 9999px, 370px, 0);
-    transform: skew(0.47deg);
+    clip: rect(109px, 9999px, 293px, 0);
+    transform: skew(0.59deg);
   }
   25% {
-    clip: rect(87px, 9999px, 282px, 0);
-    transform: skew(0.55deg);
+    clip: rect(70px, 9999px, 38px, 0);
+    transform: skew(0.94deg);
   }
   30% {
-    clip: rect(327px, 9999px, 143px, 0);
-    transform: skew(0.63deg);
+    clip: rect(371px, 9999px, 303px, 0);
+    transform: skew(0.23deg);
   }
   35% {
-    clip: rect(264px, 9999px, 199px, 0);
-    transform: skew(0.05deg);
+    clip: rect(237px, 9999px, 224px, 0);
+    transform: skew(0.29deg);
   }
   40% {
-    clip: rect(256px, 9999px, 224px, 0);
-    transform: skew(0.76deg);
-  }
-  45% {
-    clip: rect(101px, 9999px, 233px, 0);
-    transform: skew(0.49deg);
-  }
-  50% {
-    clip: rect(276px, 9999px, 376px, 0);
-    transform: skew(0.49deg);
-  }
-  55% {
-    clip: rect(148px, 9999px, 269px, 0);
-    transform: skew(0.54deg);
-  }
-  60% {
-    clip: rect(218px, 9999px, 154px, 0);
-    transform: skew(0.45deg);
-  }
-  65% {
-    clip: rect(206px, 9999px, 329px, 0);
-    transform: skew(0.06deg);
-  }
-  70% {
-    clip: rect(109px, 9999px, 315px, 0);
-    transform: skew(0.45deg);
-  }
-  75% {
-    clip: rect(104px, 9999px, 15px, 0);
-    transform: skew(0.13deg);
-  }
-  80% {
-    clip: rect(266px, 9999px, 281px, 0);
-    transform: skew(0.26deg);
-  }
-  85% {
-    clip: rect(86px, 9999px, 141px, 0);
-    transform: skew(0.95deg);
-  }
-  90% {
-    clip: rect(225px, 9999px, 321px, 0);
-    transform: skew(0.85deg);
-  }
-  95% {
-    clip: rect(343px, 9999px, 248px, 0);
+    clip: rect(229px, 9999px, 49px, 0);
     transform: skew(0.02deg);
   }
+  45% {
+    clip: rect(139px, 9999px, 39px, 0);
+    transform: skew(0.28deg);
+  }
+  50% {
+    clip: rect(2px, 9999px, 339px, 0);
+    transform: skew(0.35deg);
+  }
+  55% {
+    clip: rect(112px, 9999px, 300px, 0);
+    transform: skew(0.06deg);
+  }
+  60% {
+    clip: rect(135px, 9999px, 316px, 0);
+    transform: skew(0.8deg);
+  }
+  65% {
+    clip: rect(348px, 9999px, 289px, 0);
+    transform: skew(0.2deg);
+  }
+  70% {
+    clip: rect(170px, 9999px, 184px, 0);
+    transform: skew(0.83deg);
+  }
+  75% {
+    clip: rect(302px, 9999px, 347px, 0);
+    transform: skew(0.34deg);
+  }
+  80% {
+    clip: rect(123px, 9999px, 320px, 0);
+    transform: skew(1deg);
+  }
+  85% {
+    clip: rect(83px, 9999px, 76px, 0);
+    transform: skew(0.14deg);
+  }
+  90% {
+    clip: rect(186px, 9999px, 232px, 0);
+    transform: skew(0.2deg);
+  }
+  95% {
+    clip: rect(130px, 9999px, 92px, 0);
+    transform: skew(0.75deg);
+  }
   100% {
-    clip: rect(78px, 9999px, 275px, 0);
-    transform: skew(0.93deg);
+    clip: rect(120px, 9999px, 344px, 0);
+    transform: skew(0.01deg);
   }
 }
 @keyframes glitch-anim2 {
   0% {
-    clip: rect(43px, 9999px, 83px, 0);
-    transform: skew(0.65deg);
+    clip: rect(97px, 9999px, 19px, 0);
+    transform: skew(0.63deg);
   }
   5% {
-    clip: rect(84px, 9999px, 54px, 0);
-    transform: skew(0.62deg);
+    clip: rect(2px, 9999px, 83px, 0);
+    transform: skew(0.2deg);
   }
   10% {
-    clip: rect(87px, 9999px, 61px, 0);
-    transform: skew(0.25deg);
+    clip: rect(33px, 9999px, 98px, 0);
+    transform: skew(0.16deg);
   }
   15% {
-    clip: rect(32px, 9999px, 42px, 0);
-    transform: skew(0.77deg);
+    clip: rect(31px, 9999px, 20px, 0);
+    transform: skew(0.95deg);
   }
   20% {
-    clip: rect(55px, 9999px, 60px, 0);
-    transform: skew(0.88deg);
+    clip: rect(42px, 9999px, 66px, 0);
+    transform: skew(0.34deg);
   }
   25% {
-    clip: rect(35px, 9999px, 70px, 0);
-    transform: skew(0.86deg);
+    clip: rect(14px, 9999px, 6px, 0);
+    transform: skew(0.9deg);
   }
   30% {
-    clip: rect(47px, 9999px, 41px, 0);
-    transform: skew(0.41deg);
+    clip: rect(26px, 9999px, 34px, 0);
+    transform: skew(0.79deg);
   }
   35% {
-    clip: rect(80px, 9999px, 33px, 0);
-    transform: skew(0.08deg);
+    clip: rect(19px, 9999px, 44px, 0);
+    transform: skew(0.41deg);
   }
   40% {
-    clip: rect(33px, 9999px, 92px, 0);
-    transform: skew(0.24deg);
+    clip: rect(22px, 9999px, 50px, 0);
+    transform: skew(0.55deg);
   }
   45% {
-    clip: rect(8px, 9999px, 67px, 0);
-    transform: skew(0.56deg);
+    clip: rect(7px, 9999px, 59px, 0);
+    transform: skew(0.54deg);
   }
   50% {
-    clip: rect(3px, 9999px, 14px, 0);
-    transform: skew(0.93deg);
+    clip: rect(26px, 9999px, 73px, 0);
+    transform: skew(0.65deg);
   }
   55% {
-    clip: rect(28px, 9999px, 75px, 0);
-    transform: skew(0.12deg);
+    clip: rect(57px, 9999px, 62px, 0);
+    transform: skew(0.05deg);
   }
   60% {
-    clip: rect(100px, 9999px, 1px, 0);
-    transform: skew(0.61deg);
+    clip: rect(50px, 9999px, 16px, 0);
+    transform: skew(0.99deg);
   }
   65% {
-    clip: rect(23px, 9999px, 24px, 0);
-    transform: skew(0.37deg);
+    clip: rect(81px, 9999px, 24px, 0);
+    transform: skew(0.87deg);
   }
   70% {
-    clip: rect(100px, 9999px, 5px, 0);
-    transform: skew(0.19deg);
+    clip: rect(69px, 9999px, 90px, 0);
+    transform: skew(0.35deg);
   }
   75% {
-    clip: rect(10px, 9999px, 77px, 0);
-    transform: skew(0.89deg);
+    clip: rect(27px, 9999px, 92px, 0);
+    transform: skew(0.86deg);
   }
   80% {
-    clip: rect(4px, 9999px, 21px, 0);
-    transform: skew(0.45deg);
+    clip: rect(76px, 9999px, 11px, 0);
+    transform: skew(0.61deg);
   }
   85% {
-    clip: rect(70px, 9999px, 78px, 0);
-    transform: skew(0.45deg);
+    clip: rect(48px, 9999px, 95px, 0);
+    transform: skew(0.32deg);
   }
   90% {
-    clip: rect(88px, 9999px, 11px, 0);
-    transform: skew(0.94deg);
+    clip: rect(77px, 9999px, 80px, 0);
+    transform: skew(0.4deg);
   }
   95% {
-    clip: rect(28px, 9999px, 11px, 0);
-    transform: skew(0.49deg);
+    clip: rect(1px, 9999px, 19px, 0);
+    transform: skew(0.98deg);
   }
   100% {
-    clip: rect(94px, 9999px, 18px, 0);
-    transform: skew(0.29deg);
+    clip: rect(61px, 9999px, 65px, 0);
+    transform: skew(0.77deg);
   }
 }
 /* -------------------------------------------
@@ -3377,7 +3377,7 @@ portfolio
 
 @media (hover: hover) and (pointer: fine) and (min-width: 1201px) {
   .cyril-portfolio-grid.is-spotlight .cyril-grid-item:not(.is-spotlit) .cyril-portfolio-item:hover .cyril-cover img, .cyril-portfolio-grid.is-spotlight .cyril-grid-item:not(.is-spotlit) .cyril-portfolio-item:hover .cyril-cover video {
-    filter: grayscale(100%) brightness(110%) contrast(160%);
+    filter: grayscale(100%) brightness(var(--rest-brightness, 110%)) contrast(var(--rest-contrast, 160%));
   }
   .cyril-portfolio-grid.is-spotlight .cyril-grid-item:not(.is-spotlit) .cyril-portfolio-item:hover .cyril-cover::after {
     border-color: var(--color-frame);
@@ -3389,6 +3389,11 @@ portfolio
     animation: none;
   }
 }
+#tessel {
+  --rest-brightness: 86%;
+  --rest-contrast: 125%;
+}
+
 .cyril-grid-slideshow {
   position: absolute;
   z-index: 0;
@@ -3694,7 +3699,7 @@ portfolio
   object-position: center;
   transform: scale(1);
   transition: 0.4s cubic-bezier(0, 0, 0.3642, 1);
-  filter: grayscale(100%) brightness(110%) contrast(160%);
+  filter: grayscale(100%) brightness(var(--rest-brightness, 110%)) contrast(var(--rest-contrast, 160%));
 }
 @media screen and (max-width: 1200px) {
   .cyril-portfolio-item .cyril-cover img, .cyril-portfolio-item .cyril-cover video {
@@ -5314,7 +5319,7 @@ scoped to .cyril-case-* so the other project pages keep their old layout.
 
 @media screen and (min-width: 1201px) {
   .cyril-page.cyril-case-page .cyril-case-next-image img, .cyril-page.cyril-case-page .cyril-case-next-image video {
-    filter: grayscale(100%) brightness(110%) contrast(160%);
+    filter: grayscale(100%) brightness(var(--rest-brightness, 110%)) contrast(var(--rest-contrast, 160%));
     transition: filter 0.5s ease;
   }
   .cyril-case-next:hover .cyril-case-next-image img, .cyril-case-next:hover .cyril-case-next-image video {

@@ -11,7 +11,7 @@ import { squarify } from "./squarify";
 // rest make room. It turns to the trip month once, the first time it's well in view (unless
 // someone has already picked one, and never under reduced motion); the two buttons switch it.
 // Tiles keep their place in the DOM and move/resize with CSS transitions. The figures are
-// illustrative (fixed, not today's sample month) and stamped as samples; the photos are
+// illustrative (fixed, not today's sample month); the photos are
 // decorative and the figures are given in text for screen readers.
 
 const MONTHS = [

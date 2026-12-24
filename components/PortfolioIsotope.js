@@ -527,8 +527,24 @@ const PortfolioIsotope = () => {
 
           <div className="grid-sizer" />
 
-          {/* wide . kord (design & dev pitch, an online road-bike store; first in Case Studies, second in Web & App, third in Marketing & Branding) */}
-          <div id="kord" data-project="kord" data-order-web="2" data-order-brand="3" className="cyril-grid-item fil-uix fil-branding">
+          {/* wide . tessel (a budgeting app; first in Case Studies, second in Web & App, third in Marketing & Branding) */}
+          <div id="tessel" data-project="tessel" data-order-web="2" data-order-brand="3" className="cyril-grid-item fil-uix fil-branding">
+            <Link href="/tessel" onClick={saveFilterOnNavigate}>
+              <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
+                <div className="cyril-cover">
+                  <TileMedia slug="/tessel" />
+                  <h3>Case Study</h3>
+                </div>
+                <div className="cyril-project-descr">
+                  <p className="cyril-upper cyril-accent cyril-mb-10">Branding, Product Design &amp; Development</p>
+                  <h4 className="cyril-up">Tessel</h4>
+                </div>
+              </div>
+            </Link>
+          </div>
+
+          {/* wide . kord (an online road-bike store; second in Case Studies, third in Web & App, fourth in Marketing & Branding) */}
+          <div id="kord" data-project="kord" data-order-web="3" data-order-brand="4" className="cyril-grid-item fil-uix fil-branding">
             <Link href="/kord" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
                 <div className="cyril-cover">
@@ -543,8 +559,8 @@ const PortfolioIsotope = () => {
             </Link>
           </div>
 
-          {/* wide . hearthside (design & dev pitch; second in Case Studies, third in Web & App) */}
-          <div id="hearthside" data-project="hearthside" data-order-web="3" className="cyril-grid-item fil-uix">
+          {/* wide . hearthside (third in Case Studies, starts row two in Web & App) */}
+          <div id="hearthside" data-project="hearthside" data-order-web="4" className="cyril-grid-item fil-uix">
             <Link href="/hearthside" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
                 <div className="cyril-cover">
@@ -559,7 +575,7 @@ const PortfolioIsotope = () => {
             </Link>
           </div>
 
-          {/* wide . mustang (design & dev pitch, an interactive car ad; third in Case Studies, first in Web & App, second in Marketing & Branding) */}
+          {/* wide . mustang (an interactive concept ad; starts row two in Case Studies, first in Web & App, second in Marketing & Branding) */}
           <div id="mustang" data-project="mustang" data-order-web="1" data-order-brand="2" className="cyril-grid-item fil-uix fil-marketing">
             <Link href="/mustang" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
@@ -575,8 +591,8 @@ const PortfolioIsotope = () => {
             </Link>
           </div>
 
-          {/* wide . viteo (design & dev pitch; starts row two in Case Studies, middle of row two in Web & App) */}
-          <div id="viteo" data-project="viteo" data-order-web="5" className="cyril-grid-item fil-uix">
+          {/* wide . viteo (middle of row two in Case Studies, ends row two in Web & App) */}
+          <div id="viteo" data-project="viteo" data-order-web="6" className="cyril-grid-item fil-uix">
             <Link href="/viteo" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
                 <div className="cyril-cover">
@@ -592,7 +608,7 @@ const PortfolioIsotope = () => {
           </div>
 
           {/* square . hunger action month campaign dashboard (looping video thumbnail) */}
-          <div id="hamdashboard" data-project="hamdashboard" data-order-web="8" data-order-brand="1" className="cyril-grid-item fil-uix fil-marketing">
+          <div id="hamdashboard" data-project="hamdashboard" data-order-web="9" data-order-brand="1" className="cyril-grid-item fil-uix fil-marketing">
             <Link href="/hunger-action-month-dashboard" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-square-item cyril-mb-80">
                 <div className="cyril-cover">
@@ -608,7 +624,7 @@ const PortfolioIsotope = () => {
           </div>
 
           {/* wide . the study bible app */}
-          <div id="thestudybibleapp" data-project="thestudybibleapp" data-order-web="4" className="cyril-grid-item fil-uix">
+          <div id="thestudybibleapp" data-project="thestudybibleapp" data-order-web="5" className="cyril-grid-item fil-uix">
             <Link href="/the-study-bible-app" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
                 <div className="cyril-cover">
@@ -624,7 +640,7 @@ const PortfolioIsotope = () => {
           </div>
 
           {/* wide . gty v9 (looping video thumbnail) */}
-          <div id="gty9" data-project="gty9" data-order-web="6" className="cyril-grid-item fil-uix">
+          <div id="gty9" data-project="gty9" data-order-web="7" className="cyril-grid-item fil-uix">
             <Link href="/gty_v9" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
                 <div className="cyril-cover">
@@ -642,8 +658,24 @@ const PortfolioIsotope = () => {
             </Link>
           </div>
 
+          {/* wide . hunger action month */}
+          <div id="hungeractionmonth" data-project="hungeractionmonth" data-order-web="8" data-order-brand="5" className="cyril-grid-item fil-uix fil-marketing">
+            <Link href="/hunger-action-month" onClick={saveFilterOnNavigate}>
+              <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
+                <div className="cyril-cover">
+                  <TileMedia slug="/hunger-action-month" />
+                  <h3>Case Study</h3>
+                </div>
+                <div className="cyril-project-descr">
+                  <p className="cyril-upper cyril-accent cyril-mb-10">Design, Development, &amp; Campaign Performance Tracking</p>
+                  <h4 className="cyril-up">Hunger Action Month</h4>
+                </div>
+              </div>
+            </Link>
+          </div>
+
           {/* wide . giving tuesday (looping video thumbnail) */}
-          <div id="givingtuesday" data-project="givingtuesday" data-order-web="14" data-order-brand="5" className="cyril-grid-item fil-uix fil-marketing">
+          <div id="givingtuesday" data-project="givingtuesday" data-order-web="15" data-order-brand="6" className="cyril-grid-item fil-uix fil-marketing">
             <Link href="/giving-tuesday" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
                 <div className="cyril-cover">
@@ -659,7 +691,7 @@ const PortfolioIsotope = () => {
           </div>
 
           {/* long . gty v8 */}
-          <div id="gty8" data-project="gty8" data-order-web="9" className="cyril-grid-item fil-uix">
+          <div id="gty8" data-project="gty8" data-order-web="10" className="cyril-grid-item fil-uix">
             <Link href="/gty_v8" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
                 <div className="cyril-cover">
@@ -674,24 +706,24 @@ const PortfolioIsotope = () => {
             </Link>
           </div>
 
-          {/* wide . hunger action month */}
-          <div id="hungeractionmonth" data-project="hungeractionmonth" data-order-web="7" data-order-brand="4" className="cyril-grid-item fil-uix fil-marketing">
-            <Link href="/hunger-action-month" onClick={saveFilterOnNavigate}>
+          {/* wide . 35-day generosity challenge (looping video thumbnail) */}
+          <div id="generositychallenge" data-project="generositychallenge" data-order-web="18" data-order-brand="12" className="cyril-grid-item fil-uix fil-marketing">
+            <Link href="/35-day-generosity-challenge" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
                 <div className="cyril-cover">
-                  <TileMedia slug="/hunger-action-month" />
+                  <TileMedia slug="/35-day-generosity-challenge" />
                   <h3>Case Study</h3>
                 </div>
                 <div className="cyril-project-descr">
                   <p className="cyril-upper cyril-accent cyril-mb-10">Design, Development, &amp; Campaign Performance Tracking</p>
-                  <h4 className="cyril-up">Hunger Action Month</h4>
+                  <h4 className="cyril-up">35-Day Generosity Challenge</h4>
                 </div>
               </div>
             </Link>
           </div>
 
           {/* square . gracestream */}
-          <div id="gracestream" data-project="gracestream" data-order-web="13" data-order-brand="6" className="cyril-grid-item fil-branding fil-uix">
+          <div id="gracestream" data-project="gracestream" data-order-web="13" data-order-brand="7" className="cyril-grid-item fil-branding fil-uix">
             <Link href="/grace-stream" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-square-item cyril-mb-80">
                 <div className="cyril-cover">
@@ -707,7 +739,7 @@ const PortfolioIsotope = () => {
           </div>
 
           {/* wide (16:9) . truth matters conference (branding + web: Case Studies after 35-Day, Web & App after GTY Dashboard) */}
-          <div id="tmconference" data-project="tmconference" data-order-web="11" data-order-brand="8" className="cyril-grid-item fil-branding fil-uix">
+          <div id="tmconference" data-project="tmconference" data-order-web="12" data-order-brand="9" className="cyril-grid-item fil-branding fil-uix">
             <Link href="/truth-matters-conference" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
                 <div className="cyril-cover" style={{ paddingBottom: "56.25%" }}>
@@ -722,17 +754,17 @@ const PortfolioIsotope = () => {
             </Link>
           </div>
 
-          {/* wide . 35-day generosity challenge (looping video thumbnail) */}
-          <div id="generositychallenge" data-project="generositychallenge" data-order-web="17" data-order-brand="9" className="cyril-grid-item fil-uix fil-marketing">
-            <Link href="/35-day-generosity-challenge" onClick={saveFilterOnNavigate}>
+          {/* wide . gty dashboard */}
+          <div id="gtydashboard" data-project="gtydashboard" data-order-web="11" className="cyril-grid-item fil-uix">
+            <Link href="/gty-dashboard" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
                 <div className="cyril-cover">
-                  <TileMedia slug="/35-day-generosity-challenge" />
+                  <TileMedia slug="/gty-dashboard" />
                   <h3>Case Study</h3>
                 </div>
                 <div className="cyril-project-descr">
-                  <p className="cyril-upper cyril-accent cyril-mb-10">Design, Development, &amp; Campaign Performance Tracking</p>
-                  <h4 className="cyril-up">35-Day Generosity Challenge</h4>
+                  <p className="cyril-upper cyril-accent cyril-mb-10">Design &amp; Development</p>
+                  <h4 className="cyril-up">GTY Dashboard</h4>
                 </div>
               </div>
             </Link>
@@ -755,7 +787,7 @@ const PortfolioIsotope = () => {
           </div>
 
           {/* square . truth matters podcast */}
-          <div id="truthmatters" data-project="truthmatters" data-order-web="15" data-order-brand="7" className="cyril-grid-item fil-branding fil-uix">
+          <div id="truthmatters" data-project="truthmatters" data-order-web="17" data-order-brand="8" className="cyril-grid-item fil-branding fil-uix">
             <Link href="/truth-matters" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-square-item cyril-mb-80">
                 <div className="cyril-cover truth-matters">
@@ -770,17 +802,18 @@ const PortfolioIsotope = () => {
             </Link>
           </div>
 
-          {/* wide . gty dashboard */}
-          <div id="gtydashboard" data-project="gtydashboard" data-order-web="10" className="cyril-grid-item fil-uix">
-            <Link href="/gty-dashboard" onClick={saveFilterOnNavigate}>
+          {/* wide . gty app (looping video thumbnail — Fig. 01 on its page) */}
+          <div id="gtyapplanding" data-project="gtyapplanding" data-order-web="14" className="cyril-grid-item fil-uix">
+            <Link href="/gty-app-landing" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
-                <div className="cyril-cover">
-                  <TileMedia slug="/gty-dashboard" />
+                {/* Cover sized to the video (640×488), so none of it is cropped. */}
+                <div className="cyril-cover" style={{ paddingBottom: `${(488 / 640) * 100}%` }}>
+                  <TileMedia slug="/gty-app-landing" />
                   <h3>Case Study</h3>
                 </div>
                 <div className="cyril-project-descr">
                   <p className="cyril-upper cyril-accent cyril-mb-10">Design &amp; Development</p>
-                  <h4 className="cyril-up">GTY Dashboard</h4>
+                  <h4 className="cyril-up">GTY App Landing Page</h4>
                 </div>
               </div>
             </Link>
@@ -802,25 +835,8 @@ const PortfolioIsotope = () => {
             </Link>
           </div>
 
-          {/* wide . gty app (looping video thumbnail — Fig. 01 on its page) */}
-          <div id="gtyapplanding" data-project="gtyapplanding" data-order-web="12" className="cyril-grid-item fil-uix">
-            <Link href="/gty-app-landing" onClick={saveFilterOnNavigate}>
-              <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
-                {/* Cover sized to the video (640×488), so none of it is cropped. */}
-                <div className="cyril-cover" style={{ paddingBottom: `${(488 / 640) * 100}%` }}>
-                  <TileMedia slug="/gty-app-landing" />
-                  <h3>Case Study</h3>
-                </div>
-                <div className="cyril-project-descr">
-                  <p className="cyril-upper cyril-accent cyril-mb-10">Design &amp; Development</p>
-                  <h4 className="cyril-up">GTY App Landing Page</h4>
-                </div>
-              </div>
-            </Link>
-          </div>
-
           {/* wide . marketing . blog graphics */}
-          <div id="gtyblog" data-project="gtyblog" data-order-brand="12" className="cyril-grid-item cyril-not-featured fil-marketing">
+          <div id="gtyblog" data-project="gtyblog" data-order-brand="14" className="cyril-grid-item cyril-not-featured fil-marketing">
             <Link href="/gty-blog-graphics" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
                 <div className="cyril-cover">
@@ -852,7 +868,7 @@ const PortfolioIsotope = () => {
           </div>
 
           {/* square . (branding) study bible app */}
-          <div id="thestudybibleapplogo" data-project="thestudybibleapplogo" data-order-brand="14" className="cyril-grid-item cyril-not-featured fil-branding">
+          <div id="thestudybibleapplogo" data-project="thestudybibleapplogo" data-order-brand="15" className="cyril-grid-item cyril-not-featured fil-branding">
             <Link href="/the-study-bible-app-logo" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-square-item cyril-mb-80">
                 <div className="cyril-cover">
@@ -868,7 +884,7 @@ const PortfolioIsotope = () => {
           </div>
 
           {/* square . patricia macarthur */}
-          <div id="patriciamacarthur" data-project="patriciamacarthur" data-order-brand="15" className="cyril-grid-item cyril-not-featured fil-branding fil-illustration">
+          <div id="patriciamacarthur" data-project="patriciamacarthur" data-order-brand="17" className="cyril-grid-item cyril-not-featured fil-branding fil-illustration">
             <Link href="/patricia-macarthur-pastoral-care-fund" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-square-item cyril-mb-80">
                 <div className="cyril-cover">
@@ -902,7 +918,7 @@ const PortfolioIsotope = () => {
           </div>
 
           {/* square . illustration . he took my place */}
-          <div id="hetookmyplace" data-project="hetookmyplace" data-order-brand="17" className="cyril-grid-item fil-illustration">
+          <div id="hetookmyplace" data-project="hetookmyplace" data-order-brand="18" className="cyril-grid-item fil-illustration">
             <Link href="/he-took-my-place" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-square-item cyril-mb-80">
                 <div className="cyril-cover">

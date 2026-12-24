@@ -20,7 +20,7 @@ export const TRANSFER = { id: "transfer", name: "Transfer", icon: "send" };
 
 export const ACCOUNT = { holder: "Alex Rivera", first: "Alex" };
 
-// The connected accounts (invented banks: Larkspur Bank and Fernway; stamped as samples).
+// The connected accounts (invented banks: Larkspur Bank and Fernway).
 // Everyday spending goes on the card, paid in full each month on PAY_CARD_DAY from checking;
 // rent and bills come straight out of checking. Tessel only reads them.
 export const ACCOUNTS = [

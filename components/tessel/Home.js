@@ -7,7 +7,7 @@ import TxSheet from "./TxSheet";
 import { useMonths } from "./client";
 import { ACCOUNTS, CATEGORY, GOAL, TRANSFER, balances, budgetRows, budgetSplit, dayLabel, firstDays, money, monthFraction, openingMonth, shortDay, spendByCategory, totalOut, upcoming } from "./data";
 import { budgetsOf, usePrefs } from "./store";
-import { Icon, Sample } from "./ui";
+import { Icon } from "./ui";
 
 // Home: what's left of this month's budget (and whether spending is keeping pace with the
 // month), this month's mosaic as a door into Insights, the budgets worth a look, what's coming
@@ -68,7 +68,7 @@ export default function Home() {
       <section className="tl-balance" aria-labelledby="tl-left-h">
         <p className={`tl-figure tl-figure-xl${left < 0 ? " tl-up" : ""}`}>{money(left, { whole: true })}</p>
         <h1 id="tl-left-h" className="tl-total-label">
-          {left < 0 ? "over" : "left"} of your {money(budget, { whole: true })} budget for {now.label} <Sample />
+          {left < 0 ? "over" : "left"} of your {money(budget, { whole: true })} budget for {now.label}
         </h1>
         <div className="tl-pace" aria-hidden="true">
           <span className="tl-pace-fill" style={{ "--p": `${Math.min(100, (split.everyday.spent / split.everyday.budget) * 100)}%` }} />
