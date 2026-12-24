@@ -5,7 +5,7 @@ import Ambient from "@/components/tessel/Ambient";
 
 // Tessel: a budgeting app that connects to your bank and card accounts and shows the month as a
 // mosaic (budgets, bills and subscriptions around it); the fifth design and dev build (in
-// progress). A prototype for a client: no bank is contacted and nothing is charged, which
+// progress). For a client: no bank is contacted and nothing is charged, which
 // the connect flow says. Like the other builds it lives outside
 // app/(site), so none of the portfolio's styles or chrome load here. Read app/build/tessel/README.md.
 
@@ -16,7 +16,7 @@ const news = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], varia
 export const metadata = {
   title: "Tessel · Get a clear, big picture of where your money goes",
   description:
-    "Tessel is a budgeting app that connects to your bank and card accounts and shows your month as a mosaic of where your money went, with budgets, bills and subscriptions around it. Brand and prototype by Cyril Florita.",
+    "Tessel is a budgeting web app that connects to your bank and card accounts and shows your month as a mosaic of where your money went, with budgets, bills, and subscriptions around it. Designed and built by Cyril Florita.",
   alternates: { canonical: "/build/tessel/" },
   robots: { index: false, follow: true },
   openGraph: {

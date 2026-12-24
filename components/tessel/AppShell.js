@@ -2,64 +2,74 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ModeToggle } from "./client";
+import { ModeToggle, ToTop, useMonths } from "./client";
+import { ACCOUNTS, balances, money } from "./data";
 import { hasPrefs, resetPrefs, usePrefs } from "./store";
 import { Icon, Logo } from "./ui";
 
-// The app's frame: a phone-width column (centred on wider screens, with the page's paper
-// around it), a top bar with the logo and light/dark toggle, the screen, and a bottom tab bar.
-// The current tab is read from the path (trailing slash stripped: the export uses trailingSlash).
-// Beside it on desktop, the prototype note, with a way to undo what you changed.
+// The web app's frame. On a computer: a sidebar (the screens, the connected accounts with their
+// balances, a note on where changes are kept) beside a full-width page. Between 701 and 1279px the sidebar
+// narrows to a rail of icons; on phones it's a top bar, with the screens in a bar at the bottom.
+// It's one header and one nav, laid out three ways in app/build/tessel/app/app.css.
+// The current screen is read from the path (trailing slash stripped: the export uses trailingSlash).
 
-const TABS = [
+const SCREENS = [
   { href: "/build/tessel/app/", label: "Home", icon: "home" },
   { href: "/build/tessel/app/insights/", label: "Insights", icon: "insights" },
   { href: "/build/tessel/app/budgets/", label: "Budgets", icon: "budget" },
   { href: "/build/tessel/app/recurring/", label: "Recurring", icon: "repeat" },
   { href: "/build/tessel/app/activity/", label: "Activity", icon: "list" },
+  { href: "/build/tessel/app/savings/", label: "Savings", icon: "goal", wide: true },   // on phones, from Home's goal card
 ];
+
+function SideAccounts() {
+  const months = useMonths();
+  const bal = months ? balances(months, new Date()) : null;
+  return (
+    <section className="tl-side-acc" aria-labelledby="tl-side-acc-h">
+      <h2 id="tl-side-acc-h" className="tl-meta">Accounts · Read-only</h2>
+      <ul>
+        {ACCOUNTS.map((a) => (
+          <li key={a.id}>
+            <span className="tl-side-acc-name">{a.name}</span>
+            <span className="tl-side-acc-bal">{bal ? money(bal[a.id]) : ""}</span>
+            <span className="tl-side-acc-sub">{a.kind} ···· {a.last4}</span>
+          </li>
+        ))}
+      </ul>
+      <a href="/build/tessel/start/" className="tl-side-add"><Icon name="plus" size={16} /> Connect Another</a>
+    </section>
+  );
+}
 
 export default function AppShell({ children }) {
   const path = (usePathname() || "").replace(/\/$/, "") + "/";
   const prefs = usePrefs();
   return (
-    <div className="tl-app-page">
-      <div className="tl-app">
-        <header className="tl-app-bar">
-          <a href="/build/tessel/" className="tl-app-home" aria-label="Tessel home"><Logo size={22} /></a>
-          <div className="tl-app-bar-end">
-            <span className="tl-preview-pill">Prototype</span>
-            <ModeToggle />
-          </div>
-        </header>
-        <main id="main" className="tl-app-main" tabIndex={-1}>{children}</main>
-        <nav className="tl-tabs" aria-label="App">
-          {TABS.map((t) => {
-            const on = path === t.href;
+    <div className="tl-ws">
+      <a href="#main" className="tl-skip">Skip to content</a>
+      <header className="tl-side">
+        <a href="/build/tessel/" className="tl-app-home" aria-label="Tessel home"><Logo size={24} /></a>
+        <nav className="tl-side-nav" aria-label="App">
+          {SCREENS.map((s) => {
+            const on = path === s.href;
             return (
-              <Link key={t.href} href={t.href} className={`tl-tab${on ? " is-on" : ""}`} aria-current={on ? "page" : undefined}>
-                <Icon name={t.icon} size={22} />
-                <span>{t.label}</span>
+              <Link key={s.href} href={s.href} className={`tl-side-link${on ? " is-on" : ""}${s.wide ? " is-wide" : ""}`} aria-current={on ? "page" : undefined}>
+                <Icon name={s.icon} size={20} />
+                <span>{s.label}</span>
               </Link>
             );
           })}
         </nav>
-      </div>
-      <AppAside>
-        {hasPrefs(prefs) && (
-          <button type="button" className="tl-link tl-link-btn" onClick={resetPrefs}>Undo my changes</button>
-        )}
-      </AppAside>
+        <SideAccounts />
+        <div className="tl-side-foot">
+          <p className="tl-side-note">Budgets and categories you change stay in this browser.</p>
+          {hasPrefs(prefs) && <button type="button" className="tl-link tl-link-btn tl-side-undo" onClick={resetPrefs}>Undo My Changes</button>}
+          <div className="tl-side-end"><ModeToggle /></div>
+        </div>
+      </header>
+      <main id="main" tabIndex={-1}>{children}</main>
+      <ToTop />
     </div>
-  );
-}
-
-export function AppAside({ children, text }) {
-  return (
-    <aside className="tl-app-aside">
-      <p><strong>Prototype.</strong> {text || "Budgets and categories you change stay in this browser."}</p>
-      {children}
-      <a href="/build/tessel/" className="tl-link">About Tessel</a>
-    </aside>
   );
 }

@@ -1,6 +1,7 @@
+import "../glass.css";
 import Connect from "@/components/tessel/Connect";
 
-// Connecting your accounts, prototyped. Not indexed.
+// Connecting your accounts. Not indexed.
 export const metadata = {
   title: "Connect your accounts · Tessel",
   robots: { index: false, follow: true },

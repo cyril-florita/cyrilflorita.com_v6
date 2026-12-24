@@ -1,0 +1,132 @@
+/* Tessel's glass (the web app and the connect flow): panels and tiles are see-through, with a lit
+   edge and a sheen from the top left, over the light in Ambient.js. That light is smooth, so the
+   panels need no backdrop blur; only what slides over content blurs (the phone's bars, sheets).
+   Without the canvas (phones, tablets, reduced motion) a still version of the light stands in. */
+
+.tl-ws, .tl-app-page {
+  --tl-ink-2: #40435E; --tl-up: #8A2E0C;   /* a step stronger than on solid panels, since the light behind varies */
+  --g-fill: linear-gradient(158deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.52) 60%, rgba(255, 255, 255, 0.62));
+  --g-edge: linear-gradient(150deg, #FFFFFF, rgba(255, 255, 255, 0.55) 40%, rgba(120, 140, 220, 0.28) 70%, rgba(255, 255, 255, 0.95));
+  --g-line: rgba(60, 80, 170, 0.14);
+  --g-shadow: 0 1px 2px rgba(1, 0, 40, 0.04), 0 22px 48px -22px rgba(30, 50, 140, 0.28);
+  --g-sheen: rgba(255, 255, 255, 0.6);
+  --g-tile: 86%; --g-cool: transparent;
+  --g-tile-edge: linear-gradient(150deg, #FFFFFF, rgba(255, 255, 255, 0.35) 38%, rgba(70, 90, 190, 0.18) 72%, rgba(255, 255, 255, 0.8));
+  --g-on: rgba(1, 0, 40, 0.07);
+  --g-catch: rgba(255, 255, 255, 0.5);
+  --g-well: rgba(1, 0, 40, 0.08);
+  --g-sheet: rgba(255, 255, 255, 0.86);
+  --g-bar: rgba(238, 240, 243, 0.72);
+  --g-rule: rgba(60, 80, 170, 0.3);
+  --g-col: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6)) 100% 0 / 30px 100% no-repeat,
+    linear-gradient(175deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.24) 50%, rgba(255, 255, 255, 0.36));
+  --g-col-shadow: 14px 0 40px -24px rgba(30, 50, 140, 0.34); --g-col-light: brightness(1.02);
+  --g-light: radial-gradient(70vmax 50vmax at 88% -6%, rgba(127, 151, 248, 0.5), transparent 70%), radial-gradient(44vmax 40vmax at 106% 82%, rgba(240, 184, 120, 0.42), transparent 70%), radial-gradient(60vmax 50vmax at 4% 96%, rgba(134, 191, 226, 0.42), transparent 70%);
+  position: relative; isolation: isolate;
+}
+.tl[data-tl-mode="dark"] :is(.tl-ws, .tl-app-page) {
+  --tl-ink-2: #BEC5DD; --tl-up: #FFAC8B;
+  --g-fill: linear-gradient(158deg, rgba(150, 172, 255, 0.115), rgba(84, 104, 210, 0.05) 48%, rgba(6, 8, 34, 0.22));
+  --g-edge: linear-gradient(150deg, rgba(190, 206, 255, 0.55), rgba(170, 190, 255, 0.14) 34%, rgba(170, 190, 255, 0.07) 66%, rgba(170, 190, 255, 0.3));
+  --g-line: rgba(170, 190, 255, 0.13);
+  --g-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.75);
+  --g-sheen: rgba(200, 214, 255, 0.17);
+  --g-tile: 84%; --g-cool: rgba(74, 98, 255, 0.13);   /* the 3D story's night lamp is blue, so its pale tiles are cool */
+  --g-tile-edge: linear-gradient(150deg, rgba(214, 224, 255, 0.62), rgba(190, 206, 255, 0.14) 36%, rgba(190, 206, 255, 0.08) 70%, rgba(190, 206, 255, 0.34));
+  --g-on: rgba(130, 156, 255, 0.17);
+  --g-well: rgba(150, 172, 255, 0.14);
+  --g-sheet: rgba(22, 24, 31, 0.88);
+  --g-bar: rgba(6, 7, 10, 0.66);
+  --g-rule: rgba(190, 206, 255, 0.42);
+  --g-col: linear-gradient(90deg, transparent, rgba(226, 233, 255, 0.075)) 100% 0 / 36px 100% no-repeat,
+    radial-gradient(130% 40% at 0 0, rgba(226, 233, 255, 0.13), transparent),
+    linear-gradient(180deg, rgba(226, 233, 255, 0.07), rgba(226, 233, 255, 0.045) 50%, rgba(226, 233, 255, 0.065));
+  --g-col-shadow: 22px 0 54px -24px rgba(0, 0, 0, 0.85); --g-col-light: saturate(0.8);
+  --g-light: radial-gradient(70vmax 50vmax at 88% -6%, rgba(24, 62, 235, 0.42), transparent 70%), radial-gradient(42vmax 40vmax at 108% 82%, rgba(196, 98, 42, 0.3), transparent 70%), radial-gradient(60vmax 50vmax at 4% 96%, rgba(22, 80, 200, 0.32), transparent 70%);
+}
+.tl:not(.has-ambient) :is(.tl-ws, .tl-app-page)::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--g-light); }
+
+/* ---- a pane of glass */
+.tl-ws :is(.tl-card, .tl-budget, .tl-field), .tl-app-page :is(.tl-app, .tl-card, .tl-choice, .tl-field) { position: relative; border-color: transparent; background: var(--g-fill); background-origin: border-box; box-shadow: var(--g-shadow); }
+.tl-ws :is(.tl-card, .tl-budget)::before, .tl-app-page .tl-app::before, .tl-ws .tl-tile-face::before, .tl-app-page .tl-tile-face::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: var(--g-edge);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.tl-ws :is(.tl-card, .tl-budget)::before, .tl-app-page .tl-app::before { inset: -1px; }
+/* Home's mosaic sits straight on the page, as in Insights: the tiles are frame enough */
+.tl-ws .tl-card.tl-month-card { padding: 14px 0 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.tl-ws .tl-card.tl-month-card::before { display: none; }
+.tl-ws .tl-field, .tl-app-page :is(.tl-card, .tl-choice, .tl-field) { border-color: var(--g-line); }
+.tl-ws .tl-field:focus-within, .tl-app-page :is(.tl-field:focus-within, .tl-choice.is-on) { border-color: var(--tl-ink); }
+.tl-ws .tl-forecast { background: linear-gradient(150deg, color-mix(in srgb, var(--tl-accent) 26%, transparent), transparent 62%), var(--g-fill); }
+/* chosen: a ring in ink, as round a chosen tile */
+.tl-ws button.tl-budget.is-picked { border-color: var(--tl-ink); box-shadow: inset 0 0 0 1px var(--tl-ink), var(--g-shadow); }
+.tl-ws button.tl-budget.is-picked::before { display: none; }
+
+/* lines, wells and what's chosen, see-through too */
+.tl-ws :is(.tl-row, .tl-dl div, .tl-day-head) { border-color: var(--g-line); }
+.tl-ws .tl-rows > li > .tl-row-tap { border-color: transparent; }
+.tl-ws .tl-row-tap::before { background: var(--g-line); }
+.tl-ws .tl-row-tap:is(.is-picked, .is-picked:hover), .tl-side-link.is-on { background: var(--g-on); box-shadow: inset 0 1px 0 var(--g-sheen); }
+.tl-ws :is(.tl-pace, .tl-progress, .tl-budget-bar, .tl-row-bar), .tl-ws .tl-suggest { background: var(--g-well); }
+.tl-ws :is(.tl-pace-fill, .tl-progress span) { box-shadow: 0 0 18px -2px var(--tl-accent); }
+.tl[data-tl-mode="dark"] .tl-ws .tl-suggest { background: rgba(2, 3, 14, 0.32); }
+.tl-ws .tl-tx-insight { background: color-mix(in srgb, var(--tl-accent) 14%, transparent); }
+.tl-ws :is(.tl-swatch, .tl-cal-item) { box-shadow: inset 0 1px 0 var(--g-sheen); }
+:is(.tl-ws, .tl-app-page) .tl-swatch-ink { background: var(--g-well); }
+.tl[data-tl-mode="light"] :is(.tl-ws, .tl-app-page) :is(.tl-swatch, .tl-cal-item).tl-cat-dining { box-shadow: inset 0 0 0 1px rgba(1, 0, 40, 0.12); }     /* white on white, by day */
+:is(.tl-ws, .tl-app-page) :is(.tl-chip:not(.is-on), .tl-btn-ghost, .tl-icon-btn) { background: var(--g-well); border-color: var(--g-line); }
+.tl-ws .tl-cal-day { background: color-mix(in srgb, var(--tl-ink) 4%, transparent); }
+.tl-ws .tl-bars-box span { background: var(--g-well); box-shadow: inset 0 1px 0 var(--g-sheen); }
+.tl-ws .tl-bars .is-on .tl-bars-box span { background: linear-gradient(180deg, #7C9BFF, var(--tl-accent) 70%); box-shadow: 0 8px 26px -6px var(--tl-accent); }
+
+.tl-ws .tl-cal-item.is-picked { background: var(--tile, var(--g-well)); color: var(--tile-ink, var(--tl-ink)); outline: 2px solid var(--tl-ink); outline-offset: 1px; }
+/* money in, and what's connected, is green glass: blue is housing's color */
+:is(.tl-ws, .tl-app-page) :is(.tl-swatch, .tl-cal-item).tl-swatch-in { background: color-mix(in srgb, var(--tl-in) 15%, transparent); color: color-mix(in srgb, var(--tl-in) 78%, var(--tl-ink)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tl-in) 34%, transparent); }
+
+/* ---- the mosaic, in tinted glass: a sheen at the top left, and light caught in the far corner */
+:is(.tl-ws, .tl-app-page) .tl-tile { overflow: visible; }   /* its shadow and glow */
+:is(.tl-ws, .tl-app-page) .tl-tile-face {
+  background: radial-gradient(130% 100% at 0% 0%, var(--g-sheen), transparent 58%), radial-gradient(90% 70% at 100% 100%, var(--g-catch), transparent 72%), linear-gradient(var(--g-cool), var(--g-cool)), color-mix(in srgb, var(--tile) var(--g-tile), transparent);
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.45);
+}
+.tl[data-tl-mode="light"] :is(.tl-ws, .tl-app-page) .tl-tile-face { box-shadow: 0 12px 26px -18px rgba(30, 50, 140, 0.4); }
+:is(.tl-ws, .tl-app-page) .tl-tile-face::before { background: var(--g-tile-edge); }
+.tl[data-tl-mode="light"] :is(.tl-ws, .tl-app-page) :is(.tl-cat-housing, .tl-cat-groceries, .tl-cat-travel) .tl-tile-face { --g-tile: 95%; --g-sheen: rgba(255, 255, 255, 0.22); --g-catch: rgba(150, 175, 255, 0.24); --g-tile-edge: linear-gradient(150deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12) 38%, transparent 72%, rgba(255, 255, 255, 0.35)); }
+/* the photo is inside the glass, so the sheen lies over it too */
+:is(.tl-ws, .tl-app-page) .tl-tile[data-fit="full"] .tl-tile-face::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(130% 100% at 0% 0%, var(--g-sheen), transparent 58%); opacity: 0.5; }
+/* chosen: a ring in the gap round it and a glow in its own color (blue is a category here, so it can't mean "chosen") */
+.tl-ws .tl-tile.is-selected { z-index: 1; }
+.tl-ws .tl-tile.is-selected .tl-tile-face { outline: 2px solid var(--tl-ink); outline-offset: 2px; box-shadow: 0 14px 44px -8px color-mix(in srgb, var(--tile) 75%, transparent); }
+.tl-ws .tl-tile:focus-visible .tl-tile-face { box-shadow: inset 0 0 0 3px var(--tile-ink); }
+.tl[data-tl-mode="dark"] :is(.tl-ws, .tl-app-page) .tl-tile-face { --g-catch: color-mix(in srgb, color-mix(in srgb, var(--tile) 82%, #9DB4FF) 62%, transparent); }
+@media (min-width: 1100px) {
+  /* it scrolls inside, so its edge is a shadow (a ::before would scroll away) */
+  .tl-pane { background: var(--g-fill); box-shadow: inset 0 0 0 1px var(--g-line), inset 0 1px 0 var(--g-sheen), var(--g-shadow); }
+  .tl-pane > .tl-card { background: none; box-shadow: none; }
+  .tl-pane > .tl-card::before { display: none; }
+  .tl-pane > .tl-card + .tl-card { border-top-color: var(--g-line); }
+}
+
+/* ---- the sidebar and rail: one sheet of glass, as tall as the window and flush with its edge, so it
+   has no corners and no frame. Only its free edge shows, a thin line that fades out at both ends.
+   The page's light comes through it, with a soft sheen at the top. (It's a layer of its own behind
+   the column: .tl-side scrolls when the window is short, and would take it along.) On phones the
+   bars slide over content, so they blur */
+.tl-side::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--g-bar); backdrop-filter: blur(18px) saturate(1.3); }
+.tl-side-nav { background: var(--g-bar); border-color: var(--g-line); backdrop-filter: blur(18px) saturate(1.3); }
+@media (min-width: 701px) {
+  .tl-side::before { display: none; }
+  .tl-side-nav { background: none; backdrop-filter: none; }
+  .tl-ws::after {
+    content: ""; position: fixed; inset: 0 auto 0 0; width: var(--side); z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, transparent, var(--g-rule) 18%, var(--g-rule) 82%, transparent) 100% 0 / 1px 100% no-repeat, var(--g-col);
+    box-shadow: var(--g-col-shadow); backdrop-filter: var(--g-col-light);
+  }
+}
+.tl-ws .tl-sheet { background: var(--g-sheet); backdrop-filter: blur(28px) saturate(1.3); box-shadow: inset 0 0 0 1px var(--g-line), inset 0 1px 0 var(--g-sheen), var(--g-shadow); }
+@media (max-width: 520px) { .tl-app-page .tl-app { background: none; box-shadow: none; } .tl-app-page .tl-app::before { display: none; } }
+
+@media (prefers-reduced-transparency: reduce) {
+  .tl-ws, .tl-app-page { --g-col: linear-gradient(var(--tl-surface), var(--tl-surface)) !important; --g-fill: var(--tl-surface) !important; --g-sheet: var(--tl-surface) !important; --g-bar: var(--tl-paper) !important; --g-tile: 100% !important; }
+}

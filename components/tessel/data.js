@@ -5,15 +5,16 @@
 export const CATEGORIES = [
   { id: "housing", name: "Housing", short: "Housing", icon: "home" },
   { id: "groceries", name: "Groceries", short: "Grocery", icon: "basket" },
-  { id: "dining", name: "Eating out", short: "Dining", icon: "cup" },
-  { id: "transport", name: "Getting around", short: "Transit", icon: "car" },
+  { id: "dining", name: "Eating out", short: "Eating", icon: "cup" },
+  { id: "car", name: "Car", said: "the car", short: "Car", icon: "car" },
   { id: "shopping", name: "Shopping", short: "Shops", icon: "bag" },
   { id: "bills", name: "Bills", short: "Bills", icon: "bolt" },
-  { id: "subscriptions", name: "Subscriptions", short: "Subs", icon: "repeat" },
-  { id: "health", name: "Health", short: "Health", icon: "heart" },
+  { id: "gas", name: "Gas", short: "Gas", icon: "pump" },
+  { id: "fitness", name: "Fitness", short: "Fitness", icon: "dumbbell" },
   { id: "travel", name: "Travel", short: "Travel", icon: "plane" },
 ];
 export const CATEGORY = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
+export const inWords = (id) => CATEGORY[id].said ?? CATEGORY[id].name.toLowerCase();   // "$293 on eating out"
 // moving money between your own accounts (to savings, paying the card): in Activity, but not
 // spending, so not in the mosaic or the budgets
 export const TRANSFER = { id: "transfer", name: "Transfer", icon: "send" };
@@ -34,7 +35,7 @@ export const PAY_CARD_DAY = 22;
 export const BANKS = [
   { id: "larkspur", name: "Larkspur Bank", sub: "Checking and savings", accounts: ["checking", "savings"] },
   { id: "fernway", name: "Fernway", sub: "Credit cards", accounts: ["card"] },
-  { id: "copperleaf", name: "Copperleaf Credit Union", sub: "Checking, savings and loans" },
+  { id: "copperleaf", name: "Copperleaf Credit Union", sub: "Checking, savings, and loans" },
   { id: "halcyon", name: "Halcyon Savings", sub: "Savings and certificates" },
   { id: "meadowgate", name: "Meadowgate Bank", sub: "Checking and cards" },
 ];
@@ -44,33 +45,34 @@ export const PRICE = { trialDays: 14, month: 8, year: 72 };
 
 // Monthly budgets per category (the preview's starting point; changes are kept in this browser,
 // store.js). Set a little under the sample averages, so a month has something to watch.
-export const BUDGETS = { housing: 1850, groceries: 450, dining: 300, transport: 150, shopping: 200, bills: 200, subscriptions: 80, health: 60, travel: 150 };
+export const BUDGETS = { housing: 1850, groceries: 450, dining: 300, car: 180, shopping: 200, bills: 240, gas: 180, fitness: 130, travel: 150 };
 
 // The savings goal: a transfer to savings on each payday (`payday`, in the payments as
 // "To Larkspur Savings"). Saved is the goal's balance today.
 export const GOAL = { name: "Rainy day fund", saved: 3240, target: 5000, payday: 75, account: "savings" };
 
-// What's paid every month, on which day. `range`: a bill that varies (power); the next one is
-// shown as an estimate from the last. `was`: an older price (a subscription that went up two
-// months ago). The paydays are in `PAYDAYS`.
+// What's paid every month, on which day. `sub`: a subscription. That isn't a category: Tessel finds
+// them wherever they're filed, streaming in Bills, the gym in Fitness. `range`: a bill that varies
+// (power); the next one is shown as an estimate from the last. `was`: an older price (a subscription
+// that went up two months ago). The paydays are in `PAYDAYS`.
 export const BILLS = [
   { day: 1, merchant: "Parkline Apartments", category: "housing", amount: 1850 },
   { day: 4, merchant: "Valley Power & Light", category: "bills", range: [68, 112] },
   { day: 6, merchant: "Clearwave Internet", category: "bills", amount: 59.99 },
   { day: 11, merchant: "Mobile plan · Relay", category: "bills", amount: 45 },
-  { day: 3, merchant: "StreamBox", category: "subscriptions", amount: 15.99, was: 13.99 },
-  { day: 8, merchant: "Tunely", category: "subscriptions", amount: 10.99 },
-  { day: 12, merchant: "Cloudnest storage", category: "subscriptions", amount: 2.99 },
-  { day: 2, merchant: "Peak Fitness", category: "subscriptions", amount: 39 },
-  { day: 20, merchant: "Daily Ledger", category: "subscriptions", amount: 6 },
+  { day: 3, merchant: "StreamBox", category: "bills", amount: 15.99, was: 13.99, sub: true },
+  { day: 8, merchant: "Tunely", category: "bills", amount: 10.99, sub: true },
+  { day: 12, merchant: "Cloudnest storage", category: "bills", amount: 2.99, sub: true },
+  { day: 2, merchant: "Peak Fitness", category: "fitness", amount: 39, sub: true },
+  { day: 20, merchant: "Daily Ledger", category: "bills", amount: 6, sub: true },
 ];
 export const PAYDAYS = [1, 15];
 export const EMPLOYER = "Orchard Studio";
 export const PAY = 2480;
 
-// Paid by card: everyday categories. Bills, rent and transfers come out of checking.
-export const CARD_CATEGORIES = new Set(["groceries", "dining", "transport", "shopping", "health", "travel"]);
-export const paidByCard = (t) => t.amount < 0 && CARD_CATEGORIES.has(t.category);
+// Paid by card: everyday spending. Rent, bills, subscriptions and transfers come out of checking.
+export const CARD_CATEGORIES = new Set(["groceries", "dining", "car", "shopping", "gas", "fitness", "travel"]);
+export const paidByCard = (t) => t.amount < 0 && !t.recurring && CARD_CATEGORIES.has(t.category);
 // which account a payment came from (set when it's made, so changing its category doesn't move it)
 export const accountOf = (t) => ACCOUNT_BY[t.account || (paidByCard(t) ? "card" : "checking")];
 
@@ -93,8 +95,9 @@ function monthOf(year, month, untilDay, seed, age = 0) {
   const last = Math.min(days, untilDay);
   const out = [];
   const add = (day, merchant, category, amount, extra = {}) => {
-    if (day < 1 || day > last) return;
+    // drawn even for a day still to come, or this month's earlier payments would change as each bill came due
     const hour = 7 + Math.floor(r() * 14), min = Math.floor(r() * 60);
+    if (day < 1 || day > last) return;
     const t = { date: new Date(year, month, day, hour, min), merchant, category, amount: cents(amount), ...extra };
     t.account ??= paidByCard(t) ? "card" : "checking";
     out.push(t);
@@ -109,7 +112,7 @@ function monthOf(year, month, untilDay, seed, age = 0) {
   // fixed (BILLS, in this order: the order keeps every month's figures the same)
   for (const b of BILLS) {
     const amount = b.range ? -between(...b.range) : -(b.was && age >= 2 ? b.was : b.amount);
-    add(b.day, b.merchant, b.category, amount, { recurring: true });
+    add(b.day, b.merchant, b.category, amount, { recurring: true, ...(b.sub && { sub: true }) });
   }
 
   // everyday
@@ -117,16 +120,19 @@ function monthOf(year, month, untilDay, seed, age = 0) {
     const dow = new Date(year, month, d).getDay();
     if (dow === 6 || (dow === 3 && r() < 0.6)) add(d, pick(["Greenleaf Market", "Corner Grocer", "Fieldstone Foods"]), "groceries", -between(24, 138));
     if (r() < 0.32) add(d, pick(["Third Street Coffee", "Luna Taqueria", "Noodle Bar 88", "Olive & Ash", "Sunday Bakery", "Brick Oven Pizza"]), "dining", -between(5.5, 58));
-    if (r() < 0.16) add(d, pick(["Fuel Stop", "Metro card reload", "Zipp Rides"]), "transport", -between(9, 54));
+    if (r() < 0.16) { const [who, lo, hi] = pick([["Garnet Street Parking", 6, 22], ["Soapstone Car Wash", 14, 26], ["Toll pass reload", 20, 35]]); add(d, who, "car", -between(lo, hi)); }
     if (r() < 0.09) add(d, pick(["Lumen Goods", "Bookbarn", "Hardware Hollow", "Thread & Co."]), "shopping", -between(14, 126));
-    if (r() < 0.035) add(d, pick(["Oak Street Pharmacy", "Bright Smile Dental"]), "health", -between(12, 95));
+    if (r() < 0.035) { const [who, lo, hi] = pick([["Fieldgate Auto Care", 38, 88], ["Tread & Axle Tires", 25, 70]]); add(d, who, "car", -between(lo, hi)); }
   }
   // one month with a trip, one with a bigger purchase
   if (seed % 4 === 1) { add(14, "Coastline Air", "travel", -286.4); add(22, "Harbor Inn", "travel", -214.0); add(23, "Pier Kitchen", "dining", -61.2); }
   if (seed % 4 === 2) add(18, "Lumen Goods", "shopping", -189.0, { note: "Desk lamp" });
 
-  // to savings on each payday (last, so the figures above don't change with them)
+  // added since, and last, so the figures above don't change with them: to savings on each payday,
+  // a tank of gas about once a week, and yoga on Tuesdays
   for (const d of PAYDAYS) add(d, "To Larkspur Savings", "transfer", -GOAL.payday, { note: "Rainy day fund" });
+  for (let d = 2 + Math.floor(r() * 5); d <= days; d += 6 + Math.floor(r() * 4)) add(d, pick(["Fuel Stop", "Juniper Gas"]), "gas", -between(29, 46));
+  for (let d = 1; d <= days; d++) if (new Date(year, month, d).getDay() === 2) add(d, "Quiet Hour Yoga", "fitness", -18);
 
   return out;
 }
@@ -264,7 +270,7 @@ export function refOf(t) {
   return `TL-${(h >>> 0).toString(36).toUpperCase().padStart(7, "0").slice(0, 7)}`;
 }
 
-// "Today", "Tomorrow", "Yesterday", else "Mon, Dec 15".
+// "Today", "Tomorrow", "Yesterday", else "Mon, Dec 15" (with non-breaking spaces, so a narrow row can't split it).
 export const shortDay = (d, today = new Date()) => {
   const a = new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const b = new Date(today.getFullYear(), today.getMonth(), today.getDate());
@@ -272,7 +278,7 @@ export const shortDay = (d, today = new Date()) => {
   if (diff === 0) return "Today";
   if (diff === 1) return "Tomorrow";
   if (diff === -1) return "Yesterday";
-  return d.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  return d.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric" }).replaceAll(" ", "\u00A0");
 };
 
 // ---- budgets
@@ -280,7 +286,9 @@ export const shortDay = (d, today = new Date()) => {
 export const monthFraction = (month, today = new Date()) =>
   month.current ? Math.min(1, today.getDate() / new Date(month.year, month.month + 1, 0).getDate()) : 1;
 
-// Pace only makes sense for everyday spending: rent, bills and subscriptions land on fixed days.
+// Pace only makes sense for everyday spending: rent, bills and subscriptions land on fixed days. An
+// everyday category can hold one of those too (the gym, in Fitness): it counts in full, whatever the
+// day, and only the rest of that budget is spread over the month (`set` below).
 export const PACED = CARD_CATEGORIES;
 
 // One row per category with a budget: spent, left, and a status — "over" (past the budget),
@@ -290,20 +298,27 @@ export function budgetRows(month, budgets, today = new Date()) {
   const spent = Object.fromEntries(spendByCategory(month).map((c) => [c.id, c.total]));
   const f = monthFraction(month, today);
   return CATEGORIES.map((c) => {
-    const budget = budgets[c.id] ?? 0, s = spent[c.id] || 0;
-    const status = s > budget + 0.005 ? "over" : PACED.has(c.id) ? (f < 1 && s > budget * f * 1.1 + 5 ? "ahead" : "ok") : s > 0 && budget - s < 1 ? "paid" : "ok";
-    return { id: c.id, name: c.name, icon: c.icon, budget, spent: s, left: cents(budget - s), pace: PACED.has(c.id) ? f : null, status };
+    const budget = budgets[c.id] ?? 0, s = spent[c.id] || 0, everyday = PACED.has(c.id);
+    const setPaid = everyday ? month.tx.reduce((a, t) => a + (t.recurring && t.category === c.id ? -t.amount : 0), 0) : 0;
+    const set = everyday ? Math.max(setPaid, BILLS.reduce((a, b) => a + (b.category === c.id ? b.amount ?? b.range[1] : 0), 0)) : 0;
+    const due = set + Math.max(0, budget - set) * f;     // what the budget allows by today
+    const status = s > budget + 0.005 ? "over" : everyday ? (f < 1 && s > due * 1.1 + 5 ? "ahead" : "ok") : s > 0 && budget - s < 1 ? "paid" : "ok";
+    return { id: c.id, name: c.name, icon: c.icon, budget, spent: s, left: cents(budget - s), set, setPaid, pace: everyday ? Math.min(1, due / (budget || 1)) : null, status };
   }).filter((r) => r.budget > 0 || r.spent > 0);
 }
 
+// How far over a budget is, in whole dollars rounded up (never "$0 over"); the same everywhere it's shown.
+export const overBy = (row) => `${money(Math.max(1, Math.ceil(-row.left)), { whole: true })} over`;
+
 // The month in two parts: everyday spending (paced to the day) and the fixed part (rent, bills,
-// subscriptions), which lands on set days and is only "over" if a bill costs more than planned.
+// subscriptions, the gym's fee included), which lands on set days and is only "over" if a bill costs
+// more than planned.
 export function budgetSplit(rows) {
   const sum = (list, k) => list.reduce((s, r) => s + r[k], 0);
   const every = rows.filter((r) => PACED.has(r.id)), fixed = rows.filter((r) => !PACED.has(r.id));
   return {
-    everyday: { spent: cents(sum(every, "spent")), budget: sum(every, "budget") },
-    fixed: { spent: cents(sum(fixed, "spent")), budget: sum(fixed, "budget") },
+    everyday: { spent: cents(sum(every, "spent") - sum(every, "setPaid")), budget: sum(every, "budget") - sum(every, "set") },
+    fixed: { spent: cents(sum(fixed, "spent") + sum(every, "setPaid")), budget: sum(fixed, "budget") + sum(every, "set") },
   };
 }
 
@@ -331,4 +346,25 @@ export function recurring(months, today = new Date()) {
     }
     return { ...b, amount, year: cents(amount * 12), next: nextDate(b.day, today), estimate: !!b.range, rise, count: paid.length };
   }).sort((a, b) => a.next - b.next);
+}
+
+// A month of what repeats, for Recurring's calendar: this month (offset 0) or the next (1). Each
+// bill, subscription, payday and the card payment on its day, `paid` with the amount that went
+// through, else what's expected (`estimate` when it varies).
+export function calendarMonth(months, today = new Date(), offset = 0) {
+  const first = new Date(today.getFullYear(), today.getMonth() + offset, 1);
+  const len = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  const now = offset === 0 ? months[0].tx : [];
+  const known = Object.fromEntries(recurring(months, today).map((r) => [r.merchant, r]));
+  const cardDue = offset === 0 ? (months[1] ? cardSpend(months[1]) : 0) : cardSpend(months[0]);
+  const items = [
+    ...BILLS.map((b) => ({ day: b.day, merchant: b.merchant, category: b.category, sub: b.sub, amount: -known[b.merchant].amount, estimate: !!b.range })),
+    ...PAYDAYS.map((d) => ({ day: d, merchant: EMPLOYER, category: "income", amount: PAY, estimate: false })),
+    { day: PAY_CARD_DAY, merchant: "Fernway Card payment", category: "transfer", amount: -cardDue, estimate: offset > 0 },
+  ].map((i) => {
+    const day = Math.min(i.day, len);
+    const tx = now.find((t) => t.merchant === i.merchant && t.date.getDate() === i.day);
+    return { ...i, day, amount: tx ? tx.amount : i.amount, paid: !!tx, estimate: i.estimate && !tx };
+  }).sort((a, b) => a.day - b.day);
+  return { label: first.toLocaleString("en-US", { month: "long" }), year: first.getFullYear(), month: first.getMonth(), len, lead: first.getDay(), today: offset === 0 ? today.getDate() : null, items };
 }

@@ -21,8 +21,8 @@ export function storyData(months) {
     return { id: c.id, name: CATEGORY[c.id].name, budget: BUDGETS[c.id], total: c.total, parts, k, before: cents(before) };
   }).sort((a, b) => (b.k > 0) - (a.k > 0) || b.total / b.budget - a.total / a.budget)[0];
 
-  // the subscriptions, largest first, and the one that costs more than the month before
-  const subs = pays.filter((t) => t.category === "subscriptions").sort((a, b) => a.amount - b.amount);
+  // the subscriptions, wherever they're filed, largest first, and the one that costs more than the month before
+  const subs = pays.filter((t) => t.sub).sort((a, b) => a.amount - b.amount);
   const was = (t) => -(prev.tx.find((x) => x.merchant === t.merchant)?.amount ?? t.amount);
   const r = subs.findIndex((t) => was(t) < -t.amount - 0.005);
   const rise = r < 0 ? null : { i: r, merchant: subs[r].merchant, from: was(subs[r]), to: -subs[r].amount, by: cents(-subs[r].amount - was(subs[r])) };

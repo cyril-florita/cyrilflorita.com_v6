@@ -36,35 +36,38 @@ export default function Savings() {
 
   return (
     <div className="tl-screen tl-savings">
-      <div className="tl-flow-bar">
+      <div className="tl-sav-head">
         <Link href="/build/tessel/app/" className="tl-icon-btn" aria-label="Back to Home"><Icon name="chevL" /></Link>
-        <span className="tl-meta">Goal</span>
+        <h1 className="tl-h1">Savings</h1>
       </div>
 
-      <section className="tl-balance" aria-labelledby="tl-sav-h">
-        <h1 id="tl-sav-h" className="tl-h1">{GOAL.name}</h1>
-        <p className="tl-figure tl-figure-xl">{money(GOAL.saved)}</p>
-        <div className="tl-progress tl-progress-lg" role="progressbar" aria-valuemin={0} aria-valuemax={GOAL.target} aria-valuenow={GOAL.saved}
+      <div className="tl-sav-cols">
+      <div className="tl-sav-col">
+      <section className="tl-card" aria-labelledby="tl-sav-h">
+        <div className="tl-card-head">
+          <h2 id="tl-sav-h" className="tl-h3">{GOAL.name}</h2>
+          <span className="tl-card-label">{pct}% of the way there</span>
+        </div>
+        <p className="tl-of"><span className="tl-figure tl-figure-sm">{money(GOAL.saved, { whole: true })}</span> <span className="tl-dim">of {money(GOAL.target, { whole: true })}</span></p>
+        <div className="tl-progress" role="progressbar" aria-valuemin={0} aria-valuemax={GOAL.target} aria-valuenow={GOAL.saved}
           aria-label={`${pct}% of ${money(GOAL.target, { whole: true })}`}>
           <span style={{ "--p": `${pct}%` }} />
         </div>
-        <p className="tl-total-label">{pct}% of {money(GOAL.target, { whole: true })} · {money(left, { whole: true })} to go</p>
-        <p className="tl-meta">The balance of {acc.name} ···· {acc.last4}</p>
+        <p className="tl-card-label">{money(left, { whole: true })} to go. This is the balance of {acc.name} ···· {acc.last4}.</p>
       </section>
 
       <section className="tl-card tl-forecast" aria-labelledby="tl-fc-h" aria-live="polite">
-        <h2 id="tl-fc-h" className="tl-card-label">At this pace</h2>
         {reach ? (
           <>
-            <p className="tl-forecast-line">You’ll reach {money(GOAL.target, { whole: true })} in <em>{reach.toLocaleString("en-US", { month: "long", year: "numeric" })}.</em></p>
+            <h2 id="tl-fc-h" className="tl-forecast-line">You’ll reach {money(GOAL.target, { whole: true })} in <em>{reach.toLocaleString("en-US", { month: "long", year: "numeric" })}.</em></h2>
             <p className="tl-card-label">
-              About {money(perMonth, { whole: true })} a month
-              {transfers && leftover ? <>: {money(perPayday, { whole: true })} in payday transfers and {money(avgLeft, { whole: true })} left over from your budget.</>
-                : transfers ? " in payday transfers." : " left over from your budget."} Not counting interest.
+              At this pace: about {money(perMonth, { whole: true })} a month
+              {transfers && leftover ? <>, {money(perPayday, { whole: true })} in payday transfers and {money(avgLeft, { whole: true })} left over from your budget,</>
+                : transfers ? " in payday transfers," : " left over from your budget,"} not counting interest.
             </p>
           </>
         ) : (
-          <p className="tl-forecast-line">Turn on a way to save to see <em>when you’ll get there.</em></p>
+          <h2 id="tl-fc-h" className="tl-forecast-line">Turn on a way to save to see <em>when you’ll get there.</em></h2>
         )}
       </section>
 
@@ -81,6 +84,7 @@ export default function Savings() {
           </li>
         </ul>
       </section>
+      </div>
 
       <section className="tl-card" aria-labelledby="tl-moved-h">
         <h2 id="tl-moved-h" className="tl-h3">Moved to savings</h2>
@@ -93,6 +97,7 @@ export default function Savings() {
           ))}
         </ul>
       </section>
+      </div>
     </div>
   );
 }

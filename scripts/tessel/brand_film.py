@@ -352,21 +352,23 @@ def build():
             o.location = base + Vector((0, 0, lift)); o.rotation_quaternion = Quaternion((1, 0, 0), -ang)
             key(o, "location", f); key(o, "rotation_quaternion", f)
 
-    # ---- the wordmark: navy letters by day, porcelain ones by night
+    # ---- the wordmark: navy letters by day, porcelain ones by night. Set as the page's logo is (.tl-logo
+    # in tessel.css): 22px type, 10px to the right of a 24px mark, both centred on one line
     font = bpy.data.fonts.load(os.path.join(WORK, "fonts", "Geist-600.ttf"))
-    EM = 22 * S * 1.0
+    EM = 22 * S
+    TALL = 1.18                                                        # Blender's size is the font's whole box (yMax - yMin in its head table), not its em
     from fontTools_metrics import advances                             # written by the caller (see below)
-    x = (23 - CX) * S + 0.82
+    x = (24 + 10 - CX) * S
     for i, (ch, adv) in enumerate(advances):
         for night in (0, 1):
-            cu = bpy.data.curves.new(f"L{i}{ch}{night}", "FONT"); cu.body = ch; cu.font = font; cu.size = EM
+            cu = bpy.data.curves.new(f"L{i}{ch}{night}", "FONT"); cu.body = ch; cu.font = font; cu.size = EM * TALL
             cu.extrude = H / 2 - 0.02; cu.bevel_depth = 0.02; cu.bevel_resolution = 5; cu.offset = -0.014; cu.resolution_u = 24
             tmp = bpy.data.objects.new(cu.name, cu); coll.objects.link(tmp)
             me = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(tmp)
             me.shade_smooth_by_angle(angle=math.radians(50)) if hasattr(me, "shade_smooth_by_angle") else me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
             me.materials.clear(); me.materials.append(white if night else glaze("ink_w", NAVY, NAVY, seed=0.9) if "ink_w" not in bpy.data.materials else bpy.data.materials["ink_w"])
             lo = bpy.data.objects.new(f"word_{i}_{night}", me); coll.objects.link(lo)
-            yb = (CY - 23) * S + 0.33                                    # baseline: the word sits centred on the mark, as in the lockup
+            yb = (CY - 19.8) * S                                         # the baseline
             up, dn = H / 2, -H / 2 - 0.03
             t0, t1 = WORD[0] + i * 3.2, WORD[0] + i * 3.2 + 24
             s0 = FLIP + 14 + i * 3.2
@@ -375,8 +377,7 @@ def build():
                 else: z = lerp(dn, up, out_cubic(span(f, t0, t1))) if f < s0 else lerp(up, dn, smooth(span(f, s0, s0 + 14)))
                 lo.location = (x, yb, z)
                 if f == 0 or f == END or (WORD[0] <= f): key(lo, "location", f)
-        x += adv * EM
-    word_end = x
+        word_end = x + max(v.co.x for v in me.vertices); x += adv * EM
 
     # ---- light: a low window sun, the sky, and a softbox for the glaze to reflect
     def light(name, kind, loc, target, energy, color, **kw):
@@ -418,15 +419,15 @@ def build():
     # ---- camera: down among the tiles, then up and back to the lockup
     cd = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cd); coll.objects.link(cam); sc.camera = cam
     cam.rotation_mode = "QUATERNION"; cd.sensor_width = 36; cd.dof.use_dof = True; cd.clip_end = 200
-    mid = ((1 - CX) * S + word_end - 0.05) / 2
+    mid = ((1 - CX) * S + word_end) / 2
     print("LOCKUP", (1 - CX) * S, word_end, "mid", mid)
     #        frame  target               dist  az   elev  lens  fstop
     CAM = [(0,   (0.1, -0.2, 0.15), 4.6, -100, 17, 55, 0.35),
            (62,  (0.0, 0.0, 0.12),  5.0, -96, 24, 55, 0.4),
            (112, (0.0, 0.05, 0.6),  6.9, -92, 42, 55, 0.7),
            (170, (0.0, 0.0, 0.1),   6.6, -90, 62, 55, 1.2),
-           (232, (mid, 0.02, 0.05), 20.4, -90, 66, 62, 2.0),
-           (END, (mid, 0.02, 0.05), 19.4, -90, 66, 62, 2.0)]
+           (232, (mid, 0.02, 0.05), 21.2, -90, 66, 62, 2.0),
+           (END, (mid, 0.02, 0.05), 20.2, -90, 66, 62, 2.0)]
     def cat(vals, ts, t):
         """monotone-ish hermite through the keys, flat at both ends"""
         for a in range(len(ts) - 1):
@@ -471,7 +472,7 @@ def render(out, a, b, step=1, width=1920, samples=96):
 
 if __name__ != "__main__": pass          # brand_stills.py imports the parts above
 elif argv[0] == "build":
-    # Geist's advances (with the wordmark's -0.045em tracking), read by the caller: scripts/tessel/advances.json
+    # how far each letter moves the next, in ems: Geist's advance and kerning, and the logo's -0.045em tracking
     import json, types
     mod = types.ModuleType("fontTools_metrics"); mod.advances = json.load(open(os.path.join(ROOT, "scripts", "tessel", "advances.json"))); sys.modules["fontTools_metrics"] = mod
     build()

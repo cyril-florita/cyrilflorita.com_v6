@@ -6,7 +6,8 @@
   .ts-track:not(.is-flat) .ts-if-3d { display: inline; }
   .ts-track:not(.is-flat) .ts-if-flat { display: none; }
 }
-.o3-canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s ease; }
+.o3-canvas { position: absolute; inset: -77px 0 0; z-index: -1; width: 100%; height: calc(100% + 77px); opacity: 0; transition: opacity 0.6s ease; }
+.o3-canvas canvas { display: block; width: 100%; height: 100%; }
 .is-live .o3-canvas { opacity: 1; }
 .o3-labels { position: absolute; inset: 0; transform-origin: 0 0; }
 .o3-label.tl-tile { transition: none; opacity: 0; }
@@ -15,6 +16,8 @@
 .o3-label .tl-tile-share { color: inherit; }
 .o3-label.is-light .tl-tile-face { color: #FFFFFF; }
 .o3-label[data-fit="full"] .tl-tile-amount { font-size: 26px; }
+.o3-label:not(.is-small):is([data-fit="small"], [data-fit="row"]) .tl-tile-face { padding: 8px clamp(9px, 15%, 14px); }   /* in from the rounded edge */
+.o3-label[data-fit="name"] .tl-tile-face { padding: 0 3px; }
 .o3-canvas ~ .ts-art .ts-cap { justify-content: flex-start; }
 
 /* chapters 2–4 (storyChapters.js): layers of words, each laid flat at its height in the scene */
@@ -28,39 +31,136 @@
 .o3-plus { position: absolute; font-size: 15px; font-weight: 600; color: #010028; opacity: 0; }
 .o3-phone .tl-phone { position: absolute; margin: 0; transform-origin: 0 0; background: none; box-shadow: none; opacity: 0; }
 .o3-phone .tl-phone-screen { background: none; }
-.o3-label.is-small .tl-tile-face { padding: 9px; }
+.tl[data-tl-mode="dark"] .o3-phone .tl-phone::before { background: radial-gradient(circle at 80% 50%, #2A3A63 0 1.5px, #0C101C 2.5px 6px, transparent 7px), #000; }   /* the camera's lens, barely there */
+.o3-label.is-small:is([data-fit="full"], [data-fit="mid"]) .tl-tile-face { padding: 9px; }
 .o3-label.is-small .tl-tile-icon { top: 9px; left: 9px; }
-.o3-label.is-small .tl-tile-amount { font-size: 17px; }
+.o3-label.is-small[data-fit="full"] .tl-tile-amount { font-size: 17px; }
 
 /* the safety section: a month under glass (LandingSections.js) */
 .tl[data-tl-mode="dark"] .o3-glass.is-day, .tl[data-tl-mode="light"] .o3-glass.is-night { display: none; }
 .o3-safe-head { max-width: 760px; }
-.o3-glass { display: block; margin-top: 56px; border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 1px var(--tl-line); }
+.o3-glass { display: block; margin-top: 24px; }      /* no card: the case stands on the section */
 .o3-glass img { display: block; width: 100%; height: auto; }
 .o3-safe-row { display: grid; grid-template-columns: 420px 1fr; gap: 72px; align-items: start; margin-top: 64px; }
 .o3-safe-row :is(.tl-accounts-card, .tl-feature-list) { margin-top: 0; }
 .o3-safe-row .tl-feature-list { grid-template-columns: 1fr 1fr; gap: 36px 40px; }
 
-/* the closing band: the mark turns over beside the way in. Its ground is the picture's own */
-.o3-band { position: relative; display: grid; align-items: center; min-height: clamp(440px, 40vw, 720px); overflow: hidden; border-top: 1px solid var(--tl-line); }
-.o3-turn, .o3-turn video { position: absolute; inset: 0; width: 100%; height: 100%; }
-.o3-turn { background: #D7DDE6 url(/build/tessel/landing/band-day-end.webp) 86% 50% / cover; }
-.tl[data-tl-mode="dark"] .o3-turn { background: #05060B url(/build/tessel/landing/band-night-end.webp) 86% 50% / cover; }
-.o3-turn video { object-fit: cover; object-position: 86% 50%; }
-.tl[data-tl-mode="dark"] .o3-turn .is-day, .tl[data-tl-mode="light"] .o3-turn .is-night { visibility: hidden; }
+/* the story's stage is one of the plaster walls (.tl-plaster in tessel.css), and it reaches up under the top bar */
+.tl[data-tl-mode="dark"] :is(.ts-stage, .ts-still)::before { content: ""; position: absolute; z-index: -1; background: var(--wall); }
+.tl[data-tl-mode="dark"] .ts-stage::before { inset: calc(-1 * var(--tl-head)) 0 0; }        /* under the 3D canvas; all there is where the story is flat */
+main:has(> .ts-still) { overflow-x: clip; }
+.ts-still { position: relative; isolation: isolate; }
+.tl[data-tl-mode="dark"] .ts-still::before { inset: calc(-1 * var(--tl-head)) -50vw 0; }     /* with reduced motion the story is stills, in the page's width */
+
+/* the four points' drawings (FeaturePieces.js), at the foot of each cell. All are --h tall, and in each
+   a solid shape touches the top and the foot, so the row lines up on both; blue is the one thing to
+   look at in each. Each builds once, when scrolled to (.is-drawn) */
+.fp { --q: rgba(255, 255, 255, 0.17); --q-2: rgba(255, 255, 255, 0.07); --acc-1: #2A2D36; --acc-2: #363A45; --acc-edge: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 -8px 18px -8px rgba(0, 0, 0, 0.6);
+  --h: 126px; box-sizing: content-box; height: var(--h); margin-top: auto; padding-top: 40px; max-width: 440px; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.tl[data-tl-mode="light"] .fp { --q: rgba(1, 0, 40, 0.17); --q-2: rgba(1, 0, 40, 0.07); --acc-1: #FFFFFF; --acc-2: #DDE2EA; --acc-edge: inset 0 0 0 1px rgba(1, 0, 40, 0.07), 0 -8px 18px -10px rgba(1, 0, 40, 0.28); }
+.fp p { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: inherit; color: var(--tl-ink-2); white-space: nowrap; }
+.fp b { font-weight: 600; color: var(--tl-ink); }
+.fp > div { height: 100%; }
+.fp strong { font: 400 28px/1 var(--tl-font-display), Georgia, serif; letter-spacing: -0.02em; color: var(--tl-ink); }
+.fp-budget { position: relative; }
+.fp-bars, .fp-months { display: flex; gap: 8px; width: min(160px, 100% - 80px); }     /* and room for the amount beside them */
+.fp-bars { align-items: flex-end; height: 100%; }
+.fp-bars i { flex: 1; border-radius: 8px 8px 3px 3px; background: var(--q); transform-origin: 50% 100%; }
+.fp-months { position: absolute; left: 0; bottom: 7px; color: var(--tl-ink-2); }   /* in the feet of the bars */
+.fp-months span { flex: 1; text-align: center; }
+.fp-line { position: absolute; left: 0; right: 0; top: calc(100% * (1 - var(--at))); }
+.fp-line::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 2px; background: var(--tl-accent); transform-origin: 0 50%; }
+.fp-line strong { position: absolute; right: 0; top: 10px; }   /* it hangs from the line: above it, it stood out of the row */
+.fp-line span { position: absolute; right: 0; top: 40px; color: var(--tl-ink-2); }
+.fp-compare { display: flex; flex-direction: column; }
+.fp-compare div { display: flex; gap: 3px; height: 32px; }   /* this month's at the top, last month's at the foot, and the two amounts together between them */
+.fp-compare div + p { margin-top: 6px; }
+.fp-compare p + p { margin: auto 0 6px; }
+.fp-compare i { border-radius: 6px; background: var(--q); transform-origin: 0 50%; }
+.fp-compare i:not(:only-child) { border-radius: 6px 2px 2px 6px; }
+.fp-compare i.is-now { background: var(--tl-accent); }
+.fp-compare u { border: 1px dashed var(--q); border-radius: 2px 6px 6px 2px; }   /* the rest of last month */
+.fp-accounts p { height: 56px; padding: 12px 14px; border-radius: 12px; background: var(--acc-1); box-shadow: var(--acc-edge); font-weight: 500; color: var(--tl-ink); }
+.fp-accounts p + p { margin-top: -14px; background: var(--acc-2); }
+.fp-accounts p:last-child { height: 42px; background: var(--tl-accent); color: #FFFFFF; }
+.fp-accounts p:last-child b { color: inherit; }
+.fp-goal { display: grid; grid-template: auto 1fr / var(--h) 1fr; text-align: right; }
+.fp-goal > div { grid-row: 1 / 3; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.fp-goal i { position: relative; aspect-ratio: 1; border-radius: 5px; background: var(--q-2); }
+.fp-goal i.is-full::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--tl-accent); }
+.fp-goal i.is-next { background: none; box-shadow: inset 0 0 0 2px var(--tl-ink); }   /* the next payday's */
+.fp-goal p { display: grid; justify-content: end; gap: 0; }
+.fp-goal p:nth-child(2) { margin-top: -2px; row-gap: 2px; }              /* the capitals on the top line, */
+.fp-goal p:last-child { align-self: end; margin-bottom: -5px; }       /* and the last words standing on the foot */
+@media (prefers-reduced-motion: no-preference) {
+  .fp :is(.fp-bars i, .fp-line strong, .fp-line span, .fp-compare i, .fp-compare u, .fp-accounts p, .fp-goal i.is-next), .fp-line::before, .fp-goal i.is-full::after { transition: scale 0.8s var(--tl-ease), translate 0.9s var(--tl-ease), opacity 0.5s ease; transition-delay: calc(0.25s + var(--i, 0) * var(--each, 0.1s)); }
+  .fp-line { --i: 5; }
+  .fp-line :is(strong, span) { --i: 9; }
+  .fp-compare i:not(.is-now) { --i: 2; }
+  .fp-compare u { --i: 8; }
+  .fp-goal { --each: 0.034s; }
+  .fp:not(.is-drawn) .fp-bars i { scale: 1 0; }
+  .fp:not(.is-drawn) .fp-line::before, .fp:not(.is-drawn) .fp-compare i { scale: 0 1; }
+  .fp:not(.is-drawn) :is(.fp-line strong, .fp-line span, .fp-compare u) { opacity: 0; }
+  .fp:not(.is-drawn) .fp-accounts p { opacity: 0; translate: 0 calc((var(--i) - 2) * 34px); }   /* apart, then gathered into one stack */
+  .fp:not(.is-drawn) .fp-goal i.is-full::after { opacity: 0; scale: 0.3; }
+  .fp:not(.is-drawn) .fp-goal i.is-next { opacity: 0; scale: 1.5; }
+}
+@media (scripting: none) { .fp { display: none; } }
+
+/* the web app in a window (AppWindow): one picture per mode */
+.tl[data-tl-mode="dark"] .tl-window.is-light, .tl[data-tl-mode="light"] .tl-window.is-dark { display: none; }
+/* one frame all the way round, in the phone's satin aluminum (storyTiles.js): a flat face lit from the
+   upper left and falling to dark at the foot, with one polished edge. The dots are drilled, and the
+   address and the screen are set into it. --tl-turn moves the light round the frame as the page scrolls */
+@property --tl-turn { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+.tl-window { --edge: 9px; --at: 50% 50%; position: relative; isolation: isolate; padding: 0 var(--edge) var(--edge); border-radius: 24px; box-shadow: var(--tl-shadow-lg);
+  --dot: #60646E; --field: linear-gradient(#A4A8B1, #B4B8C0); --field-ink: #010028; --sunk: inset 0 1px 2px rgba(1, 0, 40, 0.45), 0 1px 0 rgba(255, 255, 255, 0.75);
+  --rim: conic-gradient(from var(--tl-turn) at var(--at), #FFFFFF 0deg, #E1E3E8 26deg, #FFFFFF 56deg, #C4C7CE 92deg, #989CA6 112deg, #D2D5DB 124deg, #9A9EA8 150deg, #8C909B 180deg, #9A9EA8 212deg, #D2D5DB 238deg, #EEF0F3 266deg, #FFFFFF 300deg, #FFFFFF 360deg);
+  background: conic-gradient(from var(--tl-turn) at var(--at), #BABDC4 0deg, #ADB0B8 20deg, #B2B5BC 32deg, #C1C4CA 44deg, #CDCFD5 53deg, #CFD1D6 59deg, #C4C7CD 68deg, #AEB1B9 82deg, #999DA6 100deg, #9498A1 114deg, #9CA0A9 126deg, #8F939D 146deg, #868A95 180deg, #8C909A 210deg, #9A9EA7 236deg, #ABAEB6 258deg, #C5C7CD 280deg, #D9DBDF 297deg, #DEE0E4 307deg, #D8DADE 318deg, #C7CACF 338deg, #BABDC4 360deg); }
+.tl-window.is-dark {
+  --dot: #0E0F11; --field: linear-gradient(#040405, #121316); --field-ink: #E4E5E9; --sunk: inset 0 1px 2px #000000, 0 1px 0 rgba(255, 255, 255, 0.3);
+  --rim: conic-gradient(from var(--tl-turn) at var(--at), #C3C6CD 0deg, #8E9096 26deg, #B9BCC3 44deg, #E6E8EE 56deg, #C0C2C9 68deg, #74767C 92deg, #5C5E64 110deg, #8D8F96 124deg, #6A6C72 142deg, #47494E 180deg, #55575C 214deg, #84868C 238deg, #A6A8AE 262deg, #E2E5EC 288deg, #FFFFFF 306deg, #EDF0F7 326deg, #C3C6CD 360deg);
+  background: conic-gradient(from var(--tl-turn) at var(--at), #6B6D71 0deg, #5C5E62 20deg, #64666A 32deg, #797B80 44deg, #888A8F 53deg, #8B8D92 59deg, #808287 68deg, #636569 82deg, #47484C 100deg, #414246 114deg, #494A4F 126deg, #3B3C40 146deg, #2C2D30 180deg, #333438 210deg, #46474C 236deg, #5F6166 258deg, #85878C 280deg, #A3A5AA 297deg, #ABADB2 307deg, #A0A2A7 318deg, #85878C 338deg, #6B6D71 360deg); }
+.tl-window::after { content: ""; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; pointer-events: none; background: var(--rim); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.tl-window-bar { display: grid; grid-template-columns: 1fr minmax(0, 340px) 1fr; align-items: center; height: 44px; padding: 0 12px; }
+.tl-window-dots { display: flex; gap: 8px; }
+.tl-window-dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--dot); box-shadow: var(--sunk); }
+.tl-window-field { display: flex; align-items: center; justify-content: center; gap: 7px; height: 27px; border-radius: 9px; font-size: 12.5px; font-weight: 500; color: var(--field-ink); background: var(--field); box-shadow: var(--sunk); }
+.tl-window img { display: block; width: 100%; height: auto; border-radius: 15px; box-shadow: 0 0 0 1px rgba(1, 0, 40, 0.42), 0 0 0 2px rgba(255, 255, 255, 0.5); }
+.tl-window.is-dark img { box-shadow: 0 0 0 1.5px #040405, 0 0 0 2.5px rgba(255, 255, 255, 0.16); }     /* the black glass round the screen */
+@media (max-width: 700px) { .tl-window { --edge: 7px; --at: 50% 116px; } .tl-window-bar { grid-template-columns: 1fr minmax(0, min(150px, 44%)) 1fr; } }     /* taller than wide: the light stays where it is on the wide one */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  @supports (animation-timeline: view()) { .tl-window { animation: tl-light linear both; animation-timeline: view(); } }
+}
+@keyframes tl-light { from { --tl-turn: -18deg; } to { --tl-turn: 18deg; } }
+
+/* the closing band: flat brand blue, the same in both modes, with the mark turning over beside the way
+   in. The picture was rendered on this same blue (WALL in scripts/tessel/brand_stills.py), so it has no
+   edge to see; it fades at its sides anyway, for a browser that shows the clip a shade off. It's as tall
+   as the band, and moved right by what lies past the mark, so the mark ends where the page's text does */
+.o3-band { --band: #2F55FF; --tl-ink: #FFFFFF; position: relative; display: grid; align-items: center; min-height: clamp(440px, 40vw, 720px); overflow: hidden; background: var(--band); color: var(--tl-ink); }
+.o3-band ::selection { background: #FFFFFF; color: var(--band); }
+.o3-turn { position: absolute; inset-block: 0; right: max(32px, (100% - 1200px) / 2); aspect-ratio: 760 / 576; translate: 26.5% 0; background: url(/build/tessel/landing/band-end.webp) 0 0 / 100% 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.o3-turn video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease; }
+.o3-turn.is-done video { opacity: 0; }
 .o3-band .tl-wrap { position: relative; }
 .o3-band-words { max-width: 56%; display: grid; justify-items: start; gap: 36px; }
+.o3-band-btn {     /* white glass, as "Explore the App" at night; its shadow is the tiles', and on hover it glows */
+  color: #010028; border-color: rgba(255, 255, 255, 0.75);
+  background: radial-gradient(70% 90% at 50% 125%, rgba(160, 182, 255, 0.5), transparent), linear-gradient(180deg, #FFFFFF, rgba(255, 255, 255, 0.88)); background-origin: border-box;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 14px 28px -12px rgba(6, 16, 110, 0.6);
+}
+.o3-band-btn:hover { translate: 0 -1px; border-color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 18px 44px -8px rgba(206, 222, 255, 0.9); }
+.tl:has(.o3-band) .tl-footer { border-top: 0; }
 
 @media (max-width: 1080px) {
   .o3-safe-row { grid-template-columns: 1fr; gap: 56px; }
 }
 @media (max-width: 700px) {
-  .o3-glass { margin-top: 40px; border-radius: 20px; }
   .o3-safe-row { margin-top: 40px; }
   .o3-safe-row .tl-feature-list { grid-template-columns: 1fr; }
-  .o3-band { min-height: max(125vw, 580px); align-items: end; padding-bottom: 48px; }
+  .o3-band { --w: min(116vw, 560px); min-height: 0; padding: calc(var(--w) * 0.67 + 36px) 0 64px; }     /* the mark, then the words under it, on the same left edge */
   .o3-band-words { max-width: none; gap: 28px; }
-  .o3-turn { background: #D7DDE6 url(/build/tessel/landing/band-tall-day-end.webp) 50% 0 / cover; }
-  .tl[data-tl-mode="dark"] .o3-turn { background: #05060B url(/build/tessel/landing/band-tall-night-end.webp) 50% 0 / cover; }
-  .o3-turn video { object-position: 50% 0; }
+  .o3-turn { inset: 0 auto auto 20px; width: var(--w); aspect-ratio: 820 / 720; translate: -18% 0; background-image: url(/build/tessel/landing/band-tall-end.webp); }
 }

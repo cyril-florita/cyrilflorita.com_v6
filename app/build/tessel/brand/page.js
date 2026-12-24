@@ -1,7 +1,7 @@
 import { Film, TurnOver } from "@/components/tessel/BrandFilm";
 import { LandingFooter } from "@/components/tessel/LandingSections";
-import { Reveal } from "@/components/tessel/Landing";
-import { ModeToggle } from "@/components/tessel/client";
+import { HeaderScroll, Reveal } from "@/components/tessel/Landing";
+import { ModeToggle, ToTop } from "@/components/tessel/client";
 import { Icon, Logo } from "@/components/tessel/ui";
 import "./brand.css";
 
@@ -10,22 +10,23 @@ import "./brand.css";
 // drawn, the glazes, and the app icon. Read "The brand in 3D" in app/build/tessel/README.md.
 
 export const metadata = {
-  title: "Tessel · The brand in 3D",
+  title: "Tessel · The Brand in 3D",
   description: "Tessel’s mark as four glazed ceramic tiles: a short 3D film, light and dark as two sides of the same tile, the glazes, and the app icon. Designed and built by Cyril Florita.",
   alternates: { canonical: "/build/tessel/brand/" },
   robots: { index: false, follow: true },
 };
 
 const IMG = "/build/tessel/brand/";
+// left to right as in the picture; the paler ones are the category colors by day (--tl-c-* in tessel.css)
 const GLAZES = [
   { name: "Tessel blue", hex: "#183EEB", use: "The big tile, buttons, progress" },
   { name: "Navy ink", hex: "#010028", use: "Text, the other three tiles by day" },
   { name: "Porcelain", hex: "#F2F4F8", use: "Text and tiles by night" },
-  { name: "Housing", hex: "#C7D2FE" },
-  { name: "Transport", hex: "#BFD6F6" },
-  { name: "Subscriptions", hex: "#C4DDE8" },
-  { name: "Health", hex: "#D2E6E1" },
-  { name: "Bills", hex: "#D0D5DC" },
+  { name: "Car", hex: "#9DB0F4" },
+  { name: "Shopping", hex: "#A9C9F1" },
+  { name: "Gas", hex: "#97C5D3" },
+  { name: "Fitness", hex: "#BBDAC9" },
+  { name: "Bills", hex: "#C5CBD5" },
 ];
 
 function Still({ name, w, h, alt, sizes = "(max-width: 1264px) 100vw, 1200px" }) {
@@ -62,12 +63,12 @@ export default function TesselBrand() {
           <a href="/build/tessel/" className="tl-home" aria-label="Tessel home"><Logo /></a>
           <div className="tl-header-end tb-header-end">
             <ModeToggle />
-            <a href="/build/tessel/" className="tl-btn tl-btn-ghost tl-btn-sm">Back to Tessel</a>
+            <a href="/build/tessel/" className="tl-btn tl-btn-ghost tl-btn-glass tl-btn-sm"><span>Back<span className="tb-back-to"> to Tessel</span></span></a>
           </div>
         </div>
       </header>
       <main id="main" tabIndex={-1} className="tb">
-        <section className="tb-open" aria-labelledby="tb-h">
+        <section className="tb-open tl-plaster" aria-labelledby="tb-h">
           <div className="tl-wrap">
             <div className="tb-head">
               <h1 id="tb-h" className="tl-display">A month, set in <em>four tiles.</em></h1>
@@ -87,7 +88,7 @@ export default function TesselBrand() {
           </div>
         </section>
 
-        <section className="tl-section" aria-labelledby="tb-mark-h">
+        <section className="tl-section tl-section-surface tl-plaster" aria-labelledby="tb-mark-h">
           <div className="tl-wrap tl-split tb-mark-split">
             <div data-reveal>
               <h2 id="tb-mark-h" className="tl-display tl-display-md">Three make a T. <em>One holds it up.</em></h2>
@@ -120,7 +121,7 @@ export default function TesselBrand() {
           </div>
         </section>
 
-        <section className="tl-section" aria-labelledby="tb-close-h">
+        <section className="tl-section tl-section-surface tl-plaster" aria-labelledby="tb-close-h">
           <div className="tl-wrap">
             <div className="tb-head" data-reveal>
               <h2 id="tb-close-h" className="tl-display tl-display-md">Up close, <em>and on your phone.</em></h2>
@@ -134,12 +135,14 @@ export default function TesselBrand() {
             </div>
             <div className="tb-end" data-reveal>
               <a href="/build/tessel/" className="tl-btn tl-btn-primary tl-btn-lg">See Tessel <Icon name="arrow" size={18} /></a>
-              <a href="/build/tessel/app/" className="tl-btn tl-btn-ghost tl-btn-lg">Explore the app</a>
+              <a href="/build/tessel/app/" className="tl-btn tl-btn-ghost tl-btn-glass tl-btn-lg">Explore the App</a>
             </div>
           </div>
         </section>
       </main>
-      <LandingFooter />
+      <LandingFooter brand />
+      <ToTop />
+      <HeaderScroll />
       <Reveal />
     </>
   );

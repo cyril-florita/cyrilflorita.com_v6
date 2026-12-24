@@ -2,8 +2,10 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import Mosaic from "./Mosaic";
-import { CATEGORY, PRICE, money } from "./data";
-import { squarify } from "./squarify";
+import { TilePhoto } from "./photos";
+import { CATEGORY, PRICE, inWords, money } from "./data";
+import { clamp, inOut, mix, noise, ramp } from "./ease";
+import { fitFor, gapFor, squarify } from "./squarify";
 import { Icon } from "./ui";
 
 // The landing page's story, flat: what phones, and desktops without a mouse or WebGL, get instead of
@@ -13,7 +15,7 @@ import { Icon } from "./ui";
 //          to its category's tile and becomes its share of it (area = amount)
 //   over   the category that went over budget opens up: its payments stack to the budget line
 //          and past it
-//   subs   the subscriptions tile opens up: the one that went up, and by how much
+//   subs   the subscriptions lift out of the tiles they're filed in: the one that went up, and by how much
 //   phone  the mosaic settles into the app, with the way in
 //
 // Everything is a function of how far the section has scrolled (eased a little toward the scroll
@@ -26,14 +28,8 @@ const START = "/build/tessel/start/", APP = "/build/tessel/app/";
 const HEAD = 168, ROW = 36, FOOT = 104;      // receipt strip heights, px
 const JAG = 3;                               // how far a torn edge strays, px
 const TEAR = [0.09, 0.78], FLIGHT = 0.1;     // the first and last strips' tears; one strip's flight
-const GAP = 3;                               // between tiles
 
-export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-export const ramp = (p, a, b) => clamp((p - a) / (b - a));
-export const mix = (a, b, t) => a + (b - a) * t;
 const mixRect = (a, b, t) => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t) });
-export const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-export const noise = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
 const place = (node, r) => { const s = node.style; s.left = `${r.x.toFixed(1)}px`; s.top = `${r.y.toFixed(1)}px`; s.width = `${Math.max(0, r.w).toFixed(1)}px`; s.height = `${Math.max(0, r.h).toFixed(1)}px`; };
 
 const TEETH = 22;
@@ -63,17 +59,17 @@ export function Intro() {
     <>
       <h1 className="tl-display">Get a clear, big picture <em>of where your money goes.</em></h1>
       <p className="tl-lede">A month of spending is <span className="ts-if-flat">a very long receipt</span><span className="ts-if-3d">a long stack of receipts</span>. Tessel connects to your accounts and turns it into something you can read at a glance.</p>
-      <div className="tl-btn-row">
-        <a href={START} className="tl-btn tl-btn-primary tl-btn-lg">Connect your bank <Icon name="arrow" size={18} /></a>
-        <a href={APP} className="tl-btn tl-btn-ghost tl-btn-lg ts-hide-sm">Explore the app</a>
+      <div className="tl-btn-row tl-docked">
+        <a href={START} className="tl-btn tl-btn-primary tl-btn-lg">Connect Your Bank <Icon name="arrow" size={18} /></a>
+        <a href={APP} className="tl-btn tl-btn-ghost tl-btn-glass tl-btn-lg">Explore the App</a>
       </div>
     </>
   );
 }
 export const Went = ({ month, spend }) => (
   <>
-    <h2 className="tl-display tl-display-md">So that’s <em>where it went.</em></h2>
-    <p className="tl-lede">Every payment in {month.label}, sorted into tiles. The bigger the tile, the more it cost: {spend[0].name.toLowerCase()} first, then {spend[1].name.toLowerCase()}.</p>
+    <h2 className="tl-display tl-display-md">Every payment in {month.label}, <em>sorted into tiles.</em></h2>
+    <p className="tl-lede">The bigger the tile, the more it cost: {inWords(spend[0].id)} first, then {inWords(spend[1].id)}.</p>
   </>
 );
 export function Over({ over }) {
@@ -93,16 +89,16 @@ export function Over({ over }) {
 export const Subs = ({ rise, prev, month, subs, subsTotal }) => (
   <>
     <h2 className="tl-display tl-display-md">One of these <em>went up {Number.isInteger(rise.by) ? whole(rise.by) : money(rise.by)}.</em></h2>
-    <p className="tl-lede">{rise.merchant} was {money(rise.from)} in {prev.label} and {money(rise.to)} in {month.label}. Tessel spots the change and works out the year: {whole(rise.by * 12)} more for this one, and {whole(subsTotal * 12)} for all {count(subs.length)}.</p>
+    <p className="tl-lede">{rise.merchant} was {money(rise.from)} in {prev.label} and {money(rise.to)} in {month.label}. Tessel pulls your subscriptions together, spots the change, and works out the year: {whole(rise.by * 12)} more for this one, {whole(subsTotal * 12)} for all {count(subs.length)}.</p>
   </>
 );
 export const Phone = () => (
   <>
     <h2 className="tl-display tl-display-md">The whole month, <em>at a glance.</em></h2>
     <p className="tl-lede">It keeps up as you spend: what’s left in each budget, what’s due next, and anything that changed.</p>
-    <div className="tl-btn-row">
-      <a href={START} className="tl-btn tl-btn-primary tl-btn-lg">Connect your bank <Icon name="arrow" size={18} /></a>
-      <a href={APP} className="tl-btn tl-btn-ghost tl-btn-lg ts-hide-sm">Explore the app</a>
+    <div className="tl-btn-row tl-docked">
+      <a href={START} className="tl-btn tl-btn-primary tl-btn-lg">Connect Your Bank <Icon name="arrow" size={18} /></a>
+      <a href={APP} className="tl-btn tl-btn-ghost tl-btn-glass tl-btn-lg">Explore the App</a>
     </div>
     <p className="tl-fine ts-fine">{PRICE.trialDays} days free, then ${PRICE.month} a month. Read-only: it can’t move your money.</p>
   </>
@@ -122,15 +118,22 @@ const Line = ({ t }) => (
 const Foot = ({ total }) => (
   <div className="ts-paper ts-paper-foot"><span>Total</span><strong>{money(total)}</strong></div>
 );
-const Part = ({ t, style }) => (
-  <div className="ts-part" style={style}><div className="ts-part-label"><span>{day(t.date)}</span><span>{t.merchant}</span><span>{money(-t.amount)}</span></div></div>
+// `above`: how much of the payment is over the budget line, 0–1. Its words go on the larger side, so the line never runs through them.
+const Part = ({ t, style, above, past }) => (
+  <div className={`ts-part${past ? " is-past" : ""}`} style={style}><div className="ts-part-label" style={above < 0.5 ? { top: `${above * 100}%` } : { bottom: `${(1 - above) * 100}%` }}><span>{day(t.date)}</span><span>{t.merchant}</span><span>{money(-t.amount)}</span></div></div>
 );
-const Sub = ({ t, rise, style, sliver }) => (
-  <div className={`ts-sub${rise ? " is-rise" : ""}`} style={style}>
+const Sub = ({ t, rise, style, sliver, fit }) => (
+  <div className={`ts-sub tl-cat-${t.category}${rise ? " is-rise" : ""}`} data-fit={fit} style={style}>
     {rise && <div className="ts-sliver" style={sliver}><span>+{money(rise.by)}</span></div>}
     <span className="ts-sub-name">{t.merchant}</span>{" "}<strong>{money(-t.amount)}</strong>
   </div>
 );
+
+// how much a subscription's tile says; and the tiles they come out of, each filed where it belongs
+export const subFit = (w, h) => (w > 128 && h > 88 ? "full" : w > 78 && h > 56 ? "mid" : w > 60 && h > 42 ? "small" : "none");
+export const sourcesOf = ({ spend, subs }) => [...new Set(subs.map((t) => spend.findIndex((c) => c.id === t.category)))];
+
+const aboves = ({ parts, budget }) => { let sum = 0; return parts.map((t) => { sum -= t.amount; return clamp((sum - budget) / -t.amount); }); };
 
 // The app's Insights screen; in the story its mosaic is the tiles that fold into it.
 export const Screen = ({ month, total, children }) => (
@@ -158,7 +161,7 @@ export default function Story({ root, data }) {
     const tilesBox = $(".ts-tiles"), tiles = spend.map((c) => $(`.ts-tiles .tl-cat-${c.id}`));
     const overBox = $(".ts-over"), parts = $$(".ts-part"), past = $(".ts-past"), line = $(".ts-line"), by = $(".ts-by");
     const subsBox = $(".ts-subs"), subTiles = $$(".ts-sub"), sliver = $(".ts-sliver"), riseNow = $(".ts-sub.is-rise strong");
-    const iOver = spend.findIndex((c) => c.id === over.id), iSubs = spend.findIndex((c) => c.id === "subscriptions");
+    const iOver = spend.findIndex((c) => c.id === over.id), srcs = sourcesOf(data);
 
     const n = strips.length;
     const heights = strips.map((_, i) => (i === 0 ? HEAD : i === n - 1 ? FOOT : ROW));
@@ -177,11 +180,11 @@ export default function Story({ root, data }) {
       const css = getComputedStyle(el);
       const len = ["--open", "--over", "--subs", "--phone"].map((v) => parseFloat(css.getPropertyValue(v)));
       const W = stage.clientWidth, H = stage.clientHeight, wide = W >= 961;
-      const wrap = Math.min(1200, W - (wide ? 64 : 40)), left = (W - wrap) / 2;
+      const left = wide ? Math.max(32, W / 2 - 600) : copy.offsetLeft, wrap = W - 2 * left;
       if (!wide) sides.concat(phoneCopy).forEach((s) => { s.style.width = `${wrap}px`; s.style.height = "auto"; });
       const m = wide                                   // the mosaic's box
         ? { x: left, y: 112, w: wrap * 0.57, h: Math.min(H - 112 - 48, 620) }
-        : { x: left, y: 84, w: wrap, h: Math.min(H * 0.45, H - 84 - 24 - 16 - Math.max(...sides.map((s) => s.offsetHeight))) };
+        : { x: left, y: 84, w: wrap, h: Math.min(H * (W > 640 ? 0.6 : 0.45), H - 84 - 24 - 16 - Math.max(...sides.map((s) => s.offsetHeight))) };
       const rw = wide ? 372 : Math.min(330, wrap);
       const r = wide
         ? { x: left + wrap - rw - 24, y0: 44, y1: 44, w: rw }
@@ -190,7 +193,8 @@ export default function Story({ root, data }) {
       sides.forEach((s) => (wide ? place(s, { x: m.x + m.w + 72, y: m.y, w: wrap - m.w - 72, h: m.h }) : Object.assign(s.style, { left: `${left}px`, top: `${m.y + m.h + 24}px` })));
 
       // the tiles, and where each payment lands: its category's tile, split again by payment
-      const cells = squarify(spend.map((c) => c.total), m.w, m.h).map((q) => ({ x: m.x + q.x, y: m.y + q.y, w: q.w - GAP, h: q.h - GAP }));
+      const gap = gapFor(m.w), lay = (v, like) => squarify(v, m.w + gap, m.h + gap, like).map((q) => ({ x: m.x + q.x, y: m.y + q.y, w: q.w - gap, h: q.h - gap }));
+      const cells = lay(spend.map((c) => c.total));
       const split = (list, q) => {                    // payments → rects inside q, in the list's order
         const order = list.map((t, i) => ({ v: -t.amount, i })).sort((a, b) => b.v - a.v), out = [];
         const g = list.length > 1 ? 1 : 0;
@@ -216,8 +220,7 @@ export default function Story({ root, data }) {
       Object.assign(by.style, { left: `${m.x + colW + (wide ? 24 : 12)}px`, top: `${(m.y + lineY) / 2}px` });
 
       // subs: the subscriptions fill the box, at the old price and at the new one
-      const lay = (v) => squarify(v, m.w, m.h).map((q) => ({ x: m.x + q.x, y: m.y + q.y, w: q.w - GAP, h: q.h - GAP }));
-      const subNew = lay(subs.map((t) => -t.amount)), subOld = lay(subs.map((t, i) => (i === rise.i ? rise.from : -t.amount)));
+      const costs = subs.map((t) => -t.amount), subNew = lay(costs), subOld = lay(costs.map((v, i) => (i === rise.i ? rise.from : v)), costs);
 
       // phone: beside its words on wide screens; under them, running off the bottom, on phones
       const k = wide ? Math.min(1, (H - 64) / 700) : Math.min(300, wrap) / 340, pw = 340 * k;
@@ -228,10 +231,10 @@ export default function Story({ root, data }) {
       let sx = 0, sy = 0;
       for (let o = slot; o && o !== phone; o = o.offsetParent) { sx += o.offsetLeft + (o === slot ? 0 : o.clientLeft); sy += o.offsetTop + (o === slot ? 0 : o.clientTop); }
       const sr = { x: f.x + sx * k, y: f.y + sy * k, w: slot.offsetWidth * k, h: slot.offsetHeight * k };
-      // the same arrangement, folded into the phone's screen, so tiles never cross on the way
-      const small = cells.map((q) => ({ x: sr.x + ((q.x - m.x) / m.w) * sr.w, y: sr.y + ((q.y - m.y) / m.h) * sr.h, w: ((q.w + GAP) / m.w) * sr.w - GAP, h: ((q.h + GAP) / m.h) * sr.h - GAP }));
+      // laid out again for the phone's screen, as the app would
+      const tight = gapFor(sr.w), small = squarify(spend.map((c) => c.total), sr.w + tight, sr.h + tight).map((q) => ({ x: sr.x + q.x, y: sr.y + q.y, w: q.w - tight, h: q.h - tight }));
 
-      G = { H, m, r, land, wide, len, cells, stack, subOld, subNew, small, k, overCells: split(over.parts, cells[iOver]), subCells: split(subs, cells[iSubs]) };
+      G = { H, m, r, land, lineY, wide, len, cells, stack, subOld, subNew, small, k, overCells: split(over.parts, cells[iOver]), subCells: subs.map((t) => land[pays.indexOf(t) + 1]) };
       seen.fill(""); seenScene = "";
     };
 
@@ -288,16 +291,16 @@ export default function Story({ root, data }) {
 
     /* chapters 2–4: the mosaic opens a tile, closes it, opens another, and shrinks into the phone */
     const scene = (o, s, f, pO, pS) => {
-      const { m, cells, small, stack, overCells, subCells, subOld, subNew, wide, k } = G;
+      const { m, cells, small, lineY, stack, overCells, subCells, subOld, subNew, wide, k } = G;
       const cx = m.x + m.w / 2, cy = m.y + m.h / 2;
-      const e = Math.max(o, s), into = cells[o > s ? iOver : iSubs];
-      const fx = into.x + into.w / 2 - cx, fy = into.y + into.h / 2 - cy;
+      const e = Math.max(o, s), from = o > s ? [iOver] : srcs, mid = (a, b) => from.reduce((v, i) => v + cells[i][a] + cells[i][b] / 2, 0) / from.length;
+      const fx = mid("x", "w") - cx, fy = mid("y", "h") - cy;
       tiles.forEach((t, i) => {
-        const q = mixRect(cells[i], small[i], f), mine = i === (o > s ? iOver : iSubs);
+        const q = mixRect(cells[i], small[i], f), mine = from.includes(i);
         if (e > 0 && !mine) { q.x += (q.x + q.w / 2 - cx - fx) * 0.45 * e; q.y += (q.y + q.h / 2 - cy - fy) * 0.45 * e; }   // pushed aside
         place(t, q);
-        t.style.opacity = (e > 0 ? (mine ? 1 - ramp(e, 0.02, 0.08) : 1 - ramp(e, 0.05, 0.55)) : 1).toFixed(3);
-        const c = CATEGORY[spend[i].id], fit = q.w < 18 || q.h < 18 ? "none" : q.w > 110 && q.h > 112 ? "full" : q.w > 70 && q.h > 58 ? "mid" : "icon";
+        t.style.opacity = (e > 0 ? (mine && o > s ? 1 - ramp(e, 0.02, 0.08) : 1 - ramp(e, 0.05, 0.55)) : 1).toFixed(3);
+        const c = CATEGORY[spend[i].id], fit = fitFor(q.w, q.h, c.short);
         const name = q.w < 100 ? c.short : c.name;
         if (t.dataset.fit !== fit) t.dataset.fit = fit;
         if (t.dataset.name !== name) { t.dataset.name = name; t.querySelector(".tl-tile-name").textContent = name; }
@@ -315,7 +318,10 @@ export default function Story({ root, data }) {
         });
         const L = ramp(pO, 0.3, 0.42), up = inOut(ramp(pO, 0.38, 0.5));
         line.style.setProperty("--draw", (inOut(L) * ramp(o, 0.85, 1)).toFixed(3));
-        past.style.clipPath = `inset(${((1 - up * ramp(o, 0.85, 1)) * 100).toFixed(1)}% 0 0 0)`;
+        const blue = up * ramp(o, 0.85, 1);
+        past.style.clipPath = `inset(${((1 - blue) * 100).toFixed(1)}% 0 0 0)`;
+        // words over the line change color as the blue passes them
+        parts.forEach((d, i) => { const q = stack[i], end = Math.min(q.y + q.h, lineY), mid = (q.y + end) / 2; d.classList.toggle("is-past", lineY - q.y >= q.h / 2 && mid > lineY - (lineY - m.y) * blue); });
         show(by, up * ramp(o, 0.85, 1), wide ? 10 * (1 - up) : 0);
       }
 
@@ -326,7 +332,7 @@ export default function Story({ root, data }) {
         subTiles.forEach((d, i) => {
           const q = mixRect(subCells[i], mixRect(subOld[i], subNew[i], g), s);
           place(d, q);
-          d.dataset.fit = q.w > 128 && q.h > 64 ? "full" : q.w > 78 && q.h > 46 ? "mid" : "none";
+          d.dataset.fit = subFit(q.w, q.h);
           d.style.setProperty("--label", ramp(s, 0.7, 1).toFixed(3));
         });
         riseNow.textContent = money(mix(rise.from, rise.to, g));
@@ -366,7 +372,7 @@ export default function Story({ root, data }) {
 
     const reach = () => el.offsetHeight - stage.offsetHeight;
     const target = () => {
-      const top = parseFloat(getComputedStyle(stage).top) || 0;
+      const top = parseFloat(getComputedStyle(el).getPropertyValue("--tl-head"));   // the top bar's height, not the stage's place, which follows the bar as it hides
       return clamp((top - el.getBoundingClientRect().top) / reach()) * G.len.reduce((x, v) => x + v, 0);
     };
     const tick = (time) => {
@@ -408,6 +414,7 @@ export default function Story({ root, data }) {
           {data.spend.map((c) => (
             <div key={c.id} className={`tl-tile tl-cat-${c.id}`}>
               <span className="tl-tile-face">
+                <TilePhoto slot={c.id} />
                 <Icon name={CATEGORY[c.id].icon} size={18} className="tl-tile-icon" />
                 <span className="tl-tile-name">{c.name}</span>
                 <span className="tl-tile-amount">{whole(c.total)}</span>
@@ -418,11 +425,11 @@ export default function Story({ root, data }) {
         </div>
         <div className={`ts-over tl-cat-${data.over.id}`}>
           <div className="ts-past" />
-          {data.over.parts.map((t, i) => <Part key={i} t={t} />)}
+          {aboves(data.over).map((v, i) => <Part key={i} t={data.over.parts[i]} above={v} />)}
           <div className="ts-line"><span>{whole(data.over.budget)} budget</span></div>
           <p className="ts-by"><strong>{whole(data.over.total - data.over.budget)}</strong> over</p>
         </div>
-        <div className="ts-subs tl-cat-subscriptions">
+        <div className="ts-subs">
           {data.subs.map((t, i) => <Sub key={t.merchant} t={t} rise={i === data.rise.i ? data.rise : null} />)}
         </div>
         <div className="ts-strips">
@@ -431,7 +438,7 @@ export default function Story({ root, data }) {
           <div className="ts-strip"><div className="ts-cut"><Foot total={data.total} /></div></div>
         </div>
         <div className="ts-cap"><span><strong className="ts-sum" /> spent in {data.month.label}</span></div>
-        <div className="ts-cap"><span><strong>{whole(data.over.total)}</strong> on {data.over.name.toLowerCase()}</span></div>
+        <div className="ts-cap"><span><strong>{whole(data.over.total)}</strong> on {inWords(data.over.id)}</span></div>
         <div className="ts-cap"><span><strong>{whole(data.subsTotal)}</strong> on subscriptions</span></div>
       </div>
       <div className="ts-side"><Went {...data} /></div>
@@ -445,8 +452,8 @@ export default function Story({ root, data }) {
 // The same chapters without the scrolling, one under the other.
 export function Still({ data }) {
   const { over, subs, rise } = data, pct = (v) => `${v.toFixed(2)}%`;
-  const box = squarify(subs.map((t) => -t.amount), 115, 100);
-  const tops = over.parts.reduce((a, t) => [...a, a[a.length - 1] - t.amount], [0]);
+  const box = squarify(subs.map((t) => -t.amount), 460, 400);
+  const above = aboves(over), tops = over.parts.reduce((a, t) => [...a, a[a.length - 1] - t.amount], [0]);
   return (
     <section className="ts-still tl-wrap">
       <div><Intro /></div>
@@ -461,14 +468,15 @@ export function Still({ data }) {
       <div><Went {...data} /></div>
       <div className={`ts-still-box tl-cat-${over.id}`} aria-hidden="true">
         <div className="ts-past" style={{ left: 0, top: 0, width: "66%", height: pct(100 - (100 * over.budget) / over.total) }} />
-        {over.parts.map((t, i) => <Part key={i} t={t} style={{ left: 0, width: "66%", bottom: pct((100 * tops[i]) / over.total), height: `calc(${pct((-100 * t.amount) / over.total)} - 2px)` }} />)}
+        {over.parts.map((t, i) => <Part key={i} t={t} above={above[i]} past={above[i] >= 0.5} style={{ left: 0, width: "66%", bottom: pct((100 * tops[i]) / over.total), height: `calc(${pct((-100 * t.amount) / over.total)} - 2px)` }} />)}
         <div className="ts-line" style={{ left: 0, width: "100%", bottom: pct((100 * over.budget) / over.total) }}><span>{whole(over.budget)} budget</span></div>
       </div>
       <div><Over {...data} /></div>
-      <div className="ts-still-box tl-cat-subscriptions" aria-hidden="true">
+      <div className="ts-still-box" aria-hidden="true">
         {subs.map((t, i) => (
           <Sub key={t.merchant} t={t} rise={i === rise.i ? rise : null} sliver={{ height: pct((100 * rise.by) / rise.to) }}
-            style={{ left: pct(box[i].x / 1.15), top: pct(box[i].y), width: `calc(${pct(box[i].w / 1.15)} - 3px)`, height: `calc(${pct(box[i].h)} - 3px)` }} />
+            fit={subFit(box[i].w, box[i].h)}
+            style={{ left: `calc((100% + 6px) * ${(box[i].x / 460).toFixed(4)})`, top: `calc((100% + 6px) * ${(box[i].y / 400).toFixed(4)})`, width: `calc((100% + 6px) * ${(box[i].w / 460).toFixed(4)} - 6px)`, height: `calc((100% + 6px) * ${(box[i].h / 400).toFixed(4)} - 6px)` }} />
         ))}
       </div>
       <div><Subs {...data} /></div>

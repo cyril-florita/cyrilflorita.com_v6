@@ -14,7 +14,7 @@ const subs = new Set();
 let cache = null;
 
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-const SUBS = new Set(BILLS.filter((b) => b.category === "subscriptions").map((b) => b.merchant));
+const SUBS = new Set(BILLS.filter((b) => b.sub).map((b) => b.merchant));
 
 export function normalizePrefs(raw) {
   const out = { budgets: {}, recat: {}, cancel: [] };

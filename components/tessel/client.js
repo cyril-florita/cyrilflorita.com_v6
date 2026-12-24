@@ -48,3 +48,36 @@ export function useMonths({ plain = false } = {}) {
   const recat = plain ? NONE : prefs.recat;
   return useMemo(() => (today ? buildMonths(today, recat) : null), [today, recat]);
 }
+
+// Back to the top: a small tile of glass at the bottom right, once the page is well under way: past the
+// element with the id `after` (on the landing, the story, whose scenes it would sit on), or a screen
+// and a half down. Where there's no room beside the text (.tl-totop in tessel.css) it shows only on the
+// way up, as the landing's top bar does on phones, and at the end of the page (is-up).
+export function ToTop({ after }) {
+  const [on, setOn] = useState(false);
+  const [up, setUp] = useState(false);
+  useEffect(() => {
+    const el = after ? document.getElementById(after) : null;
+    let last = scrollY;
+    const read = () => {
+      const y = scrollY, end = document.documentElement.scrollHeight - innerHeight;
+      setOn(el ? el.getBoundingClientRect().top < innerHeight / 2 : y > innerHeight * 1.5);
+      if (Math.abs(y - last) < 8) return;              // jitter, as in HeaderScroll
+      setUp(y < last || y > end - innerHeight / 2);
+      last = y;
+    };
+    read();
+    addEventListener("scroll", read, { passive: true });
+    return () => removeEventListener("scroll", read);
+  }, [after]);
+  const go = () => {
+    scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    document.getElementById("main")?.focus({ preventScroll: true });
+  };
+  return <button type="button" className={`tl-totop${on ? " is-on" : ""}${up ? " is-up" : ""}`} onClick={go} aria-label="Back to top"><Icon name="top" /></button>;
+}
+
+// Wide enough for a details pane beside the list (the app's desktop layout; app.css uses the same width).
+const WIDE = "(min-width: 1100px)";
+const onWide = (f) => { const m = matchMedia(WIDE); m.addEventListener("change", f); return () => m.removeEventListener("change", f); };
+export const useWide = () => useSyncExternalStore(onWide, () => matchMedia(WIDE).matches, () => false);

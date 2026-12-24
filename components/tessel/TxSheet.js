@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Sheet from "./Sheet";
-import { CATEGORIES, CATEGORY, TRANSFER, accountOf, budgetRows, money, refOf, shortDay, upcoming } from "./data";
+import { Detail } from "./Sheet";
+import { CATEGORIES, CATEGORY, TRANSFER, accountOf, budgetRows, money, overBy, refOf, shortDay, upcoming } from "./data";
 import { budgetsOf, setCategory, usePrefs } from "./store";
 import { Icon } from "./ui";
 
-// One payment's details, in a bottom sheet (from Home's Latest and from Activity): the amount,
+// One payment's details, in a sheet (from Home's Latest) or, on a computer, in Activity's pane: the amount,
 // when, which account it came from, its category (which can be changed: the mosaic and budgets
 // follow, and the change is kept in this browser), how that budget stands this month, when a
 // monthly one comes next, and how often you've been there this month.
@@ -83,7 +83,7 @@ function Details({ t, months, onClose }) {
         <div><dt>When</dt><dd>{time(t.date)}</dd></div>
         <div><dt>{isIn ? "Paid into" : "Paid from"}</dt><dd>{acc.name} ···· {acc.last4}</dd></div>
         <div><dt>Category</dt><dd>{isIn ? "Money in" : isTransfer ? "Transfer, not spending" : cat.name}</dd></div>
-        {budget && <div><dt>{cat.name} budget</dt><dd className={budget.left < 0 ? "tl-up" : ""}>{budget.left < 0 ? `${money(-budget.left, { whole: true })} over` : `${money(budget.left, { whole: true })} left`} of {money(budget.budget, { whole: true })}</dd></div>}
+        {budget && <div><dt>{cat.name} budget</dt><dd className={budget.left < 0 ? "tl-up" : ""}>{budget.left < 0 ? overBy(budget) : `${money(budget.left, { whole: true })} left`} of {money(budget.budget, { whole: true })}</dd></div>}
         {next && <div><dt>Repeats</dt><dd>Monthly · next on {shortDay(next.date)}{next.estimate ? " (estimated)" : ""}</dd></div>}
       </dl>
       {canChange && (
@@ -94,7 +94,7 @@ function Details({ t, months, onClose }) {
             <button type="button" className="tl-btn tl-btn-ghost tl-btn-block" onClick={() => setPicking(false)}>Done</button>
           </div>
         ) : (
-          <button type="button" className="tl-btn tl-btn-ghost tl-btn-block" onClick={() => setPicking(true)}><Icon name="tag" size={18} /> Change category</button>
+          <button type="button" className="tl-btn tl-btn-ghost tl-btn-block" onClick={() => setPicking(true)}><Icon name="tag" size={18} /> Change Category</button>
         )
       )}
       <p className="tl-note" role="status">{note}</p>
@@ -102,10 +102,11 @@ function Details({ t, months, onClose }) {
   );
 }
 
-export default function TxSheet({ tx, months, onClose }) {
+// `pane`: beside the list (Activity on a computer), where `tx` may be a default and `pick` what was chosen.
+export default function TxSheet({ tx, months, onClose, pane = false, pick = null }) {
   return (
-    <Sheet open={!!tx} onClose={onClose} labelledBy="tl-tx-h">
+    <Detail wide={pane} open={!!tx} pick={pick} onClose={onClose} labelledBy="tl-tx-h">
       {tx && <Details key={refOf(tx)} t={tx} months={months} onClose={onClose} />}
-    </Sheet>
+    </Detail>
   );
 }

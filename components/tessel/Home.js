@@ -1,38 +1,45 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Mosaic from "./Mosaic";
 import TxSheet from "./TxSheet";
-import { useMonths } from "./client";
-import { ACCOUNTS, CATEGORY, GOAL, TRANSFER, balances, budgetRows, budgetSplit, dayLabel, firstDays, money, monthFraction, openingMonth, shortDay, spendByCategory, totalOut, upcoming } from "./data";
+import { useMonths, useWide } from "./client";
+import { ACCOUNTS, CATEGORY, GOAL, TRANSFER, accountOf, balances, budgetRows, budgetSplit, dayLabel, firstDays, money, monthFraction, openingMonth, overBy, shortDay, spendByCategory, totalOut, upcoming } from "./data";
 import { budgetsOf, usePrefs } from "./store";
 import { Icon } from "./ui";
 
 // Home: what's left of this month's budget (and whether spending is keeping pace with the
 // month), this month's mosaic as a door into Insights, the budgets worth a look, what's coming
 // up (bills, paydays, the card payment), the connected accounts, the savings goal, and the
-// latest payments, each opening its details (TxSheet).
+// latest payments, each opening its details (TxSheet). On a computer it's two columns, the mosaic
+// is large and its tiles open that category in Insights, and the accounts are in the sidebar.
 
-export function TxRow({ t, onOpen }) {
+// `cols`: in a wide list the category and account get columns of their own (app.css, by the list's
+// width). `picked`: true or false where choosing a row shows it beside the list; null where it opens a sheet.
+export function TxRow({ t, onOpen, cols = false, picked = null }) {
   const cat = t.category === "transfer" ? TRANSFER : CATEGORY[t.category];
   const isIn = t.amount > 0;
   const inner = (
     <>
       <span className={`tl-swatch ${isIn ? "tl-swatch-in" : t.category === "transfer" ? "tl-swatch-ink" : `tl-cat-${t.category}`}`}><Icon name={isIn ? "income" : cat?.icon} size={16} /></span>
-      <span className="tl-row-main">{t.merchant}{" "}<span className="tl-row-sub">{t.note || (isIn ? "Money in" : cat?.name)}{t.recurring ? " · Monthly" : ""}</span></span>
+      <span className="tl-row-main">{t.merchant}{" "}<span className="tl-row-sub">{t.note || (isIn ? "Money in" : cat?.name)}{t.recurring ? " · Monthly" : ""}</span>{cols && <span className="tl-col-note">{t.note || (t.recurring ? "Monthly" : "")}</span>}</span>
+      {cols && <span className="tl-col">{isIn ? "Money in" : cat?.name}</span>}
+      {cols && <span className="tl-col tl-dim">{accountOf(t).name}</span>}
       <span className={`tl-row-end${isIn ? " tl-in" : ""}`}>{money(t.amount, { sign: true })}</span>
     </>
   );
   if (!onOpen) return <li className="tl-row">{inner}</li>;
-  return <li><button type="button" className="tl-row tl-row-tap" onClick={() => onOpen(t)} aria-haspopup="dialog">{inner}</button></li>;
+  return <li><button type="button" className={`tl-row tl-row-tap${cols ? " tl-row-cols" : ""}${picked ? " is-picked" : ""}`} onClick={() => onOpen(t)}
+    aria-haspopup={picked === null ? "dialog" : undefined} aria-pressed={picked === null ? undefined : picked}>{inner}</button></li>;
 }
 
 // what's spent, in whole dollars — with cents when it's over by less than a dollar ("$150.40 of $150")
 export const spentOf = (r) => money(r.spent, { whole: !(r.status === "over" && Math.round(r.spent) <= r.budget) });
 
 export const STATUS = {
-  over: (r) => `${money(Math.max(1, Math.ceil(-r.left)), { whole: true })} over`,   // never "$0 over"
+  over: overBy,
   ahead: () => "Ahead of the month",
   paid: () => "Paid",
   ok: (r) => `${money(r.left, { whole: true })} left`,
@@ -41,6 +48,8 @@ export const STATUS = {
 export default function Home() {
   const months = useMonths();
   const prefs = usePrefs();
+  const wide = useWide();
+  const router = useRouter();
   const [open, setOpen] = useState(null);
   if (!months) return <div className="tl-screen" aria-busy="true"><div className="tl-skel tl-skel-balance" /></div>;
 
@@ -63,8 +72,19 @@ export default function Home() {
   const bal = balances(months, today);
   const recent = months.flatMap((m) => m.tx).slice(0, 5);   // newest first, across months (a month's first day may have none)
 
+  const monthHead = (
+    <span>
+      <span className="tl-figure tl-figure-sm">{money(out, { whole: true })}</span>
+      <span className="tl-card-label">
+        spent in {month.label}{month.current ? " so far" : ""}
+        {before !== null && <> · <span className={out > before ? "tl-up" : "tl-down"}>{money(Math.abs(out - before), { whole: true })} {out > before ? "more" : "less"}</span></>}
+      </span>
+    </span>
+  );
+
   return (
     <div className="tl-screen tl-home">
+      <div className="tl-home-main">
       <section className="tl-balance" aria-labelledby="tl-left-h">
         <p className={`tl-figure tl-figure-xl${left < 0 ? " tl-up" : ""}`}>{money(left, { whole: true })}</p>
         <h1 id="tl-left-h" className="tl-total-label">
@@ -75,24 +95,32 @@ export default function Home() {
           <span className="tl-pace-mark" style={{ "--m": `${f * 100}%` }} />
         </div>
         <p className="tl-card-label">
-          Everyday spending: {money(split.everyday.spent, { whole: true })} of {money(split.everyday.budget, { whole: true })}, with {Math.round(f * 100)}% of the month gone. Rent, bills and subscriptions: {money(split.fixed.spent, { whole: true })} of {money(split.fixed.budget, { whole: true })}. {daysLeft} {daysLeft === 1 ? "day" : "days"} to go.
+          Everyday spending: {money(split.everyday.spent, { whole: true })} of {money(split.everyday.budget, { whole: true })}, with {Math.round(f * 100)}% of the month gone. Rent, bills, and subscriptions: {money(split.fixed.spent, { whole: true })} of {money(split.fixed.budget, { whole: true })}. {daysLeft}{"\u00A0"}{daysLeft === 1 ? "day" : "days"} to go.
         </p>
       </section>
 
+      {wide ? (
+        <section className="tl-card tl-month-card" aria-labelledby="tl-month-h">
+          <div className="tl-month-card-head">
+            <h2 id="tl-month-h" className="tl-month-h">{monthHead}</h2>
+            <Link href="/build/tessel/app/insights/" className="tl-link">Insights</Link>
+          </div>
+          <div className="tl-mini-mosaic"><Mosaic spend={spendByCategory(month)} label={`Spending in ${month.label} by category`} onSelect={(id) => router.push(`/build/tessel/app/insights/?category=${id}&month=${month.key}`)} /></div>
+        </section>
+      ) : (
       <Link href="/build/tessel/app/insights/" className="tl-card tl-month-card">
         <span className="tl-month-card-head">
-          <span>
-            <span className="tl-figure tl-figure-sm">{money(out, { whole: true })}</span>
-            <span className="tl-card-label">
-              spent in {month.label}{month.current ? " so far" : ""}
-              {before !== null && <> · <span className={out > before ? "tl-up" : "tl-down"}>{money(Math.abs(out - before), { whole: true })} {out > before ? "more" : "less"}</span></>}
-            </span>
-          </span>
-          <span className="tl-link-arrow">Insights <Icon name="arrow" size={18} /></span>
+          {monthHead}
+          <span className="tl-link">Insights</span>
         </span>
         <span className="tl-mini-mosaic"><Mosaic spend={spendByCategory(month)} interactive={false} /></span>
       </Link>
+      )}
+      </div>
 
+      <div className="tl-home-side">
+
+      <div className="tl-home-col">
       <section className="tl-card" aria-labelledby="tl-watch-h">
         <div className="tl-card-head">
           <h2 id="tl-watch-h" className="tl-h3">Worth a look</h2>
@@ -130,8 +158,10 @@ export default function Home() {
           })}
         </ul>
       </section>
+      </div>
 
-      <section className="tl-card" aria-labelledby="tl-acc-h">
+      <div className="tl-home-col">
+      <section className="tl-card tl-home-acc" aria-labelledby="tl-acc-h">
         <div className="tl-card-head">
           <h2 id="tl-acc-h" className="tl-h3">Accounts</h2>
           <span className="tl-card-label">Read-only</span>
@@ -145,25 +175,28 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <p className="tl-card-label">Larkspur Bank and Fernway, updated today. <Link href="/build/tessel/start/" className="tl-link">Connect another</Link></p>
+        <p className="tl-card-label">Larkspur Bank and Fernway, updated today. <Link href="/build/tessel/start/" className="tl-link">Connect Another</Link></p>
       </section>
 
-      <Link href="/build/tessel/app/savings/" className="tl-card tl-goal">
-        <span className="tl-goal-head">
-          <span className="tl-swatch tl-swatch-in"><Icon name="goal" size={16} /></span>
-          <span className="tl-h3">{GOAL.name}</span>
-          <span className="tl-row-end">{money(GOAL.saved, { whole: true })} <span className="tl-dim">of {money(GOAL.target, { whole: true })}</span></span>
-        </span>
-        <span className="tl-progress" aria-hidden="true">
-          <span style={{ "--p": `${(GOAL.saved / GOAL.target) * 100}%` }} />
-        </span>
-        <span className="tl-card-label tl-goal-foot">{money(GOAL.payday, { whole: true })} to savings each payday <Icon name="arrow" size={16} /></span>
-      </Link>
+      <section className="tl-card" aria-labelledby="tl-goal-h">
+        <div className="tl-card-head">
+          <h2 id="tl-goal-h" className="tl-h3">{GOAL.name}</h2>
+          <Link href="/build/tessel/app/savings/" className="tl-link">Savings</Link>
+        </div>
+        <div>
+          <p className="tl-goal-line"><span>{money(GOAL.saved, { whole: true })} <span className="tl-dim">of {money(GOAL.target, { whole: true })}</span></span>{" "}<span>{Math.round((GOAL.saved / GOAL.target) * 100)}%</span></p>
+          <div className="tl-progress" aria-hidden="true"><span style={{ "--p": `${(GOAL.saved / GOAL.target) * 100}%` }} /></div>
+        </div>
+        <p className="tl-card-label">{money(GOAL.payday, { whole: true })} to savings each payday</p>
+      </section>
+      </div>
 
-      <section className="tl-card" aria-labelledby="tl-recent-h">
+      </div>
+
+      <section className="tl-card tl-home-recent" aria-labelledby="tl-recent-h">
         <div className="tl-card-head">
           <h2 id="tl-recent-h" className="tl-h3">Latest</h2>
-          <Link href="/build/tessel/app/activity/" className="tl-link">See all</Link>
+          <Link href="/build/tessel/app/activity/" className="tl-link">Activity</Link>
         </div>
         <ul className="tl-rows">
           {recent.map((t, i) => <TxRow key={i} t={t} onOpen={setOpen} />)}

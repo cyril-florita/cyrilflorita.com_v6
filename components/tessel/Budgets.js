@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Sheet from "./Sheet";
+import { Detail } from "./Sheet";
 import { STATUS, spentOf } from "./Home";
-import { useMonths } from "./client";
+import { useMonths, useWide } from "./client";
 import { BUDGETS, CATEGORY, budgetRows, budgetSplit, money, monthFraction, spendByCategory, suggestBudget } from "./data";
 import { budgetsOf, setBudget, usePrefs } from "./store";
 import { Icon } from "./ui";
@@ -11,17 +11,18 @@ import { Icon } from "./ui";
 // Budgets: this month against a budget per category. Each row shows what's spent, what's left,
 // and — for everyday spending — a mark for where the month is, so "ahead of the month" is
 // visible before it's "over". A row opens a sheet to change that budget: a stepper, and a
-// suggestion from the last three full months. Changes are kept in this browser (store.js).
+// suggestion from the last three full months. Changes are kept in this browser (store.js). On a
+// computer that sheet is a pane beside the list, starting on a budget that needs a look.
 
 const STEP = 10;
 
-function BudgetSheet({ row, months, onClose }) {
+function BudgetSheet({ row, months, onClose, onSaved, pane }) {
   const [draft, setDraft] = useState(row ? row.budget : 0);
   if (!row) return null;
   const suggested = suggestBudget(months, row.id);
   const history = months.filter((m) => !m.current).map((m) => ({ label: m.short, total: spendByCategory(m).find((c) => c.id === row.id)?.total || 0 }));
   const step = row.id === "housing" ? 50 : STEP;
-  const save = () => { setBudget(row.id, draft); onClose(); };
+  const save = () => { setBudget(row.id, draft); onSaved(`${row.name} is now ${money(draft, { whole: true })} a month.`); onClose(); };
   return (
     <div className="tl-sheet-body tl-budget-sheet">
       <div className="tl-sheet-head">
@@ -44,7 +45,7 @@ function BudgetSheet({ row, months, onClose }) {
         </ul>
         {draft !== suggested && <button type="button" className="tl-link tl-link-btn" onClick={() => setDraft(suggested)}>Use {money(suggested, { whole: true })}</button>}
       </div>
-      <button type="button" className="tl-btn tl-btn-primary tl-btn-block" onClick={save}>Save budget</button>
+      <button type="button" className="tl-btn tl-btn-primary tl-btn-block" aria-disabled={pane && draft === row.budget} onClick={() => (!pane || draft !== row.budget) && save()}>Save Budget</button>
       {draft !== BUDGETS[row.id] && <p className="tl-meta tl-center">This budget started at {money(BUDGETS[row.id], { whole: true })}.</p>}
     </div>
   );
@@ -53,6 +54,7 @@ function BudgetSheet({ row, months, onClose }) {
 export default function Budgets() {
   const months = useMonths();
   const prefs = usePrefs();
+  const wide = useWide();
   const [open, setOpen] = useState(null);
   const [note, setNote] = useState("");
   if (!months) return <div className="tl-screen" aria-busy="true"><div className="tl-skel tl-skel-list" /></div>;
@@ -62,33 +64,40 @@ export default function Budgets() {
   const rows = budgetRows(now, budgetsOf(prefs), today);
   const split = budgetSplit(rows);
   const f = monthFraction(now, today);
-  const row = open ? rows.find((r) => r.id === open) : null;
+  // the pane starts on a budget that's over, or running ahead, or else the first
+  const start = wide ? (rows.find((r) => r.status === "over") || rows.find((r) => r.status === "ahead") || rows[0])?.id : null;
+  const shown = open ?? start;
+  const row = shown ? rows.find((r) => r.id === shown) : null;
   const suggestAll = () => {
     for (const r of rows) setBudget(r.id, suggestBudget(months, r.id));
     setNote("Every budget is now your average for the last three months, rounded up.");
   };
 
   return (
-    <div className="tl-screen tl-budgets">
+    <div className="tl-screen tl-budgets tl-with-pane">
+      <div className="tl-list">
       <h1 className="tl-h1">Budgets</h1>
       <section className="tl-card tl-budget-total" aria-label="This month">
         <div className="tl-card-head">
           <span className="tl-h3">{now.label}</span>
           <span className="tl-card-label">{Math.round(f * 100)}% of the month gone</span>
         </div>
-        <p className="tl-card-label">Everyday spending</p>
-        <p><span className="tl-figure tl-figure-sm">{money(split.everyday.spent, { whole: true })}</span> <span className="tl-dim">of {money(split.everyday.budget, { whole: true })}</span></p>
+        <div>
+          <p className="tl-of"><span className="tl-figure tl-figure-sm">{money(split.everyday.spent, { whole: true })}</span> <span className="tl-dim">of {money(split.everyday.budget, { whole: true })}</span></p>
+          <p className="tl-card-label">Everyday spending so far</p>
+        </div>
         <div className="tl-pace" aria-hidden="true">
           <span className="tl-pace-fill" style={{ "--p": `${Math.min(100, (split.everyday.spent / split.everyday.budget) * 100)}%` }} />
           <span className="tl-pace-mark" style={{ "--m": `${f * 100}%` }} />
         </div>
-        <p className="tl-card-label">The line marks today: spending to its left is on pace. Rent, bills and subscriptions, {money(split.fixed.spent, { whole: true })} of {money(split.fixed.budget, { whole: true })}, land on set days, so they’re only flagged if they go over.</p>
+        <p className="tl-card-label">The line marks today: spending to its left is on pace. Rent, bills, and subscriptions, {money(split.fixed.spent, { whole: true })} of {money(split.fixed.budget, { whole: true })}, land on set days, so they’re only flagged if they go over.</p>
       </section>
 
       <ul className="tl-budget-list">
         {rows.map((r) => (
           <li key={r.id}>
-            <button type="button" className={`tl-budget is-${r.status}`} onClick={() => setOpen(r.id)} aria-haspopup="dialog"
+            <button type="button" className={`tl-budget is-${r.status}${wide && r.id === shown ? " is-picked" : ""}`} onClick={() => { setOpen(r.id); setNote(""); }}
+              aria-haspopup={wide ? undefined : "dialog"} aria-pressed={wide ? r.id === shown : undefined}
               aria-label={`${r.name}: ${spentOf(r)} of ${money(r.budget, { whole: true })}, ${STATUS[r.status](r)}. Change budget`}>
               <span className={`tl-swatch tl-cat-${r.id}`}><Icon name={CATEGORY[r.id].icon} size={16} /></span>
               <span className="tl-row-main">{r.name}{" "}{" "}<span className="tl-row-sub">{spentOf(r)} of {money(r.budget, { whole: true })}</span></span>{" "}
@@ -101,12 +110,14 @@ export default function Budgets() {
           </li>
         ))}
       </ul>
-      <button type="button" className="tl-btn tl-btn-ghost tl-btn-block" onClick={suggestAll}>Suggest budgets from my spending</button>
-      <p className="tl-note" role="status">{note}</p>
+      <button type="button" className="tl-btn tl-btn-ghost tl-btn-block" onClick={suggestAll}>Suggest Budgets from My Spending</button>
+      {!wide && <p className="tl-note" role="status">{note}</p>}
+      </div>
 
-      <Sheet open={!!row} onClose={() => setOpen(null)} labelledBy="tl-bs-h">
-        <BudgetSheet key={open} row={row} months={months} onClose={() => setOpen(null)} />
-      </Sheet>
+      <Detail wide={wide} open={!!row} pick={open} onClose={() => setOpen(null)} labelledBy="tl-bs-h">
+        <BudgetSheet key={`${shown}-${row?.budget}`} row={row} months={months} pane={wide} onSaved={setNote} onClose={() => setOpen(wide ? shown : null)} />
+        {wide && <p className="tl-note tl-pane-note" role="status">{note}</p>}
+      </Detail>
     </div>
   );
 }

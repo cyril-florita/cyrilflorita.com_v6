@@ -2,7 +2,7 @@
 // study hero's summary (CaseHero) and in the My Work grid's hover "thought"
 // card (useTileThought in components/PortfolioIsotope.js) — edit it here.
 export const CASE_SUMMARIES = {
-  "/tessel": "A budgeting app that shows your month as a mosaic, with the brand, landing page, and prototype designed and built end to end: a logo made of glazed ceramic tiles, a month of receipts that turns into tiles as you scroll, and budgets that speak up before the month is over.",
+  "/tessel": "A budgeting app that shows your month as a mosaic, with the brand, landing page, and web app designed and built end to end: a logo made of glazed ceramic tiles, a month of receipts that turns into tiles as you scroll, and budgets that speak up before the month is over.",
   "/kord": "An online-only road-bike brand, designed and built end to end: a 3D bike you can turn, repaint, and take apart as you scroll, four questions that match you to a bike and a size, and a builder, comparison, cart, and virtual fit around it.",
   "/mustang": "A concept ad for a car dealership, designed and built end to end: a mobile-first, interactive Mustang ad, enhanced for desktops, with a 3D Dark Horse you can turn, repaint, and look inside, and a campaign kit that carries the same idea into email, social, a website hero, and display ads.",
   "/hearthside": "Designed and built end to end for a home health agency: a calm, phone-first website for families and referral partners, and the intake system behind it, where every referral is routed, tracked, and followed up from the first call to the first visit.",

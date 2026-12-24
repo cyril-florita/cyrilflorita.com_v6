@@ -1,6 +1,7 @@
 /* The brand page (/build/tessel/brand/); only that page loads this file */
 .tb-header-end { margin-left: auto; }
-.tb-open { padding: 88px 0 136px; }
+.tb-open { position: relative; isolation: isolate; padding: 88px 0 136px; }
+.tl[data-tl-mode="dark"] .tb-open::before { top: -77px; }     /* the wall reaches up under the top bar, as the story's does */
 .tb-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 72px; align-items: end; margin-bottom: 56px; }
 .tb-head .tl-lede { margin: 0 0 8px; }
 
@@ -29,8 +30,10 @@
    keeps playing (the header has one too, so the clip never slides over it) */
 .tb-turn { view-transition-name: tb-turn; }
 .tl:has(.tb) .tl-header { view-transition-name: tb-header; }
+.tl:has(.tb) .tl-totop { view-transition-name: tb-totop; }
 :root:has(.tb)::view-transition-old(root), :root:has(.tb)::view-transition-new(root),
-:root:has(.tb)::view-transition-old(tb-header), :root:has(.tb)::view-transition-new(tb-header) { animation-duration: 1.4s; }
+:root:has(.tb)::view-transition-old(tb-header), :root:has(.tb)::view-transition-new(tb-header),
+:root:has(.tb)::view-transition-old(tb-totop), :root:has(.tb)::view-transition-new(tb-totop) { animation-duration: 1.4s; }
 ::view-transition-group(tb-turn), ::view-transition-new(tb-turn) { animation: none; }
 ::view-transition-old(tb-turn) { display: none; }
 
@@ -39,8 +42,7 @@
 .tb-grid-lines { fill: none; stroke: var(--tl-line-strong); stroke-width: 0.03; }
 .tb-grid text { font: 500 0.95px var(--tl-font-text), sans-serif; fill: var(--tl-paper); font-variant-numeric: tabular-nums; }
 .tb-grid text.is-on-blue { fill: #FFFFFF; }
-.tb-rules { display: grid; gap: 0; margin-top: 40px; }
-.tb-rules li { padding: 18px 0; border-top: 1px solid var(--tl-line-strong); color: var(--tl-ink-2); }
+.tb-rules { display: grid; gap: 22px; margin-top: 40px; color: var(--tl-ink-2); }
 .tb-rules strong { color: var(--tl-ink); font-weight: 600; }
 
 .tb-glazes { display: grid; grid-template-columns: repeat(15, 1fr); gap: 40px 24px; margin-top: 40px; font-size: 15px; }
@@ -73,3 +75,4 @@
   .tb-glazes li.is-main:first-child { grid-column: 1 / -1; }
   .tb-end .tl-btn { width: 100%; }
 }
+@media (max-width: 359px) { .tb-back-to { display: none; } }

@@ -9,13 +9,20 @@ RGB="format=rgb24,scale=out_color_matrix=bt709:out_range=tv"
 if [ "$what" = landing ]; then
   L=$W/landing; OUT=public/build/tessel/landing; mkdir -p "$OUT"
   webp() { ffmpeg -v error -y -i "$1" -vf "scale='min($2,iw)':-2:flags=lanczos" -c:v libwebp -quality "$3" "$OUT/$4.webp"; }
-  for m in day night; do
-    s=; [ $m = night ] && s=_night
-    webp $L/glass$s.png 1200 82 glass-$m-1200; webp $L/glass$s.png 2400 80 glass-$m-2400; webp $L/glass_tall$s.png 1000 82 glass-tall-$m
-    for v in "band 2160 band" "band_tall 800 band-tall"; do set -- $v
-      ffmpeg -v error -y -framerate 30 -i $L/$1$s/%04d.png -vf "$RGB" $X264 -crf 22 $OUT/$3-$m.mp4
-      webp $L/$1$s/0000.png $2 82 $3-$m-start; webp $L/$1$s/0066.png $2 82 $3-$m-end
-    done
+  # the glass cases, through sharp. The night one is cut out, to stand on the plaster: ffmpeg would keep its transparency
+  # lossless (370KB, not 160). The day one stands on plain white, so it's laid on it: squeezing its transparency broke
+  # the soft shadow into steps
+  cut() { node -e 'const [f, w, o] = process.argv.slice(1); require("sharp")(f).resize(+w).webp({ quality: 80, alphaQuality: 60, effort: 6 }).toFile(o)' "$1" "$2" "$OUT/$3.webp"; }
+  white() { node -e 'const [f, w, o] = process.argv.slice(1); require("sharp")(f).resize(+w).flatten({ background: "#FFFFFF" }).webp({ quality: 86, smartSubsample: true, effort: 6 }).toFile(o)' "$1" "$2" "$OUT/$3.webp"; }
+  white "$L/glass.png" 1200 glass-day-1200 & white "$L/glass.png" 2400 glass-day-2400 & white "$L/glass_tall.png" 1080 glass-tall-day &
+  cut "$L/glass_night.png" 1200 glass-night-1200 & cut "$L/glass_night.png" 2400 glass-night-2400 & cut "$L/glass_tall_night.png" 1080 glass-tall-night &
+  wait
+  # the closing band: the turn, and its first and last frames, rendered larger into band_rest and band_tall_rest:
+  #   ... brand_stills.py -- band $L/band 1520 32       ... -- band $L/band_rest 1900 96 0 0 (then 66 66)        band_tall: 1080, and 1230
+  # Its colours are marked sRGB, not video's own, so its blue is the page's blue
+  for v in "band 1900" "band_tall 1230"; do set -- $v; n=$(echo "$1" | tr _ -)
+    ffmpeg -v error -y -framerate 30 -i "$L/$1/%04d.png" -vf "$RGB,setparams=color_trc=iec61966-2-1" $(echo "$X264" | sed 's/-color_trc bt709/-color_trc iec61966-2-1/') -crf 23 "$OUT/$n.mp4"
+    webp "$L/${1}_rest/0000.png" $2 88 "$n-start"; webp "$L/${1}_rest/0066.png" $2 88 "$n-end"
   done
   ls -la "$OUT" | awk '{print $5, $9}'; exit
 fi

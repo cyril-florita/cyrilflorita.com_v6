@@ -36,7 +36,7 @@ export function Film() {
       <video ref={ref} src={`${SRC}film.mp4`} poster={`${SRC}film-poster.webp`} width="1920" height="1080" muted playsInline preload="metadata"
         aria-label="A silent film: blue and navy tiles fall onto pale plaster, rise, and sort into four blocks. Their seams close into Tessel’s mark, the name rises beside it, and the tiles turn over to white as day becomes night."
         onPlay={() => setState("playing")} onPause={(e) => setState(e.currentTarget.ended ? "ended" : "paused")} onEnded={() => setState("ended")} />
-      <button type="button" className="tb-play" onClick={press}><span className={`tb-play-icon is-${state}`} aria-hidden="true" />{state === "playing" ? "Pause" : "Play"}<span className="tl-sr"> the film</span>{state === "ended" && " again"}</button>
+      <button type="button" className="tb-play" onClick={press}><span className={`tb-play-icon is-${state}`} aria-hidden="true" />{state === "playing" ? "Pause" : "Play"}<span className="tl-sr"> the film</span>{state === "ended" && " Again"}</button>
     </figure>
   );
 }
@@ -75,7 +75,7 @@ export function TurnOver() {
       <video className="is-on" src={`${SRC}turn-day.mp4`} width="1600" height="900" muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} />
       <video src={`${SRC}turn-night.mp4`} width="1600" height="900" muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} />
       <button type="button" className="tl-btn tl-btn-primary tb-turn-btn" onClick={flipMode}>
-        <Icon name={mode === "light" ? "moon" : "sun"} size={18} />Turn to {mode === "light" ? "night" : "day"}
+        <Icon name={mode === "light" ? "moon" : "sun"} size={18} />Turn to {mode === "light" ? "Night" : "Day"}
       </button>
     </div>
   );
