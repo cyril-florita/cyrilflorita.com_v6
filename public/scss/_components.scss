@@ -216,10 +216,11 @@ hero first-load entrance (see playHeroIntro in app/page.js)
 split titles (splitChars / scrambleInTitle in public/utility/index.js)
 Hero headline, My Work and About Me section titles: letters type in one
 by one through a letter scramble. While .cyril-split-hidden is on, letters
-stay invisible until each gets .cyril-char-on, and the glitch copies are
-hidden too, or they'd show the full text over the half-typed title.
+stay invisible until each gets .cyril-char-on.
 ------------------------------------------- */
 .cyril-split {
+    position: relative;
+
     // font-size: inherit guards against older "h2 span" rules (e.g.
     // .cyril-top-banner h2 span, meant for a subtitle span) catching the
     // letter spans and shrinking the title.
@@ -233,16 +234,6 @@ hidden too, or they'd show the full text over the half-typed title.
         & .cyril-char:not(.cyril-char-on) {
             opacity: 0;
         }
-
-        &::before,
-        &::after {
-            opacity: 0;
-        }
-    }
-
-    &::before,
-    &::after {
-        transition: opacity 0.3s ease;
     }
 }
 

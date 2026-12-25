@@ -118,7 +118,7 @@ const playHeroIntro = () => {
   applyHiddenState(pieces.map(({ el }) => el), 'cyril-hero-piece');
 
   // The headline doesn't rise with the rest — its letters type in through
-  // a letter scramble (scrambleInTitle), then the glitch switches on.
+  // a letter scramble (scrambleInTitle).
   const headline = hero.querySelector('h1.cyril-hero-piece');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (headline && !reduceMotion) hideSplitTitle(headline);
@@ -314,7 +314,7 @@ const Index = () => {
               <p className="cyril-upper subheader">
                 &#91; My <span className="cyril-accent">select projects</span> &#93;
               </p>
-              <h2 className="cyril-up cyril-mb-20 glitch" data-text="My Work">My Work</h2>
+              <h2 className="cyril-up cyril-mb-20">My Work</h2>
               <p className="cyril-left-offset">
                 Explore a selection of projects showcasing my creative approach and technical expertise.
               </p>

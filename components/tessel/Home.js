@@ -6,6 +6,7 @@ import { useState } from "react";
 import Mosaic from "./Mosaic";
 import TxSheet from "./TxSheet";
 import { useMonths, useWide } from "./client";
+import { useCountIn } from "./countIn";
 import { ACCOUNTS, CATEGORY, GOAL, TRANSFER, accountOf, balances, budgetRows, budgetSplit, dayLabel, firstDays, money, monthFraction, openingMonth, overBy, shortDay, spendByCategory, totalOut, upcoming } from "./data";
 import { budgetsOf, usePrefs } from "./store";
 import { Icon } from "./ui";
@@ -81,6 +82,7 @@ export default function Home() {
   const wide = useWide();
   const router = useRouter();
   const [open, setOpen] = useState(null);
+  const root = useCountIn(!!months);
   if (!months) return frame();
 
   const today = new Date();
@@ -113,7 +115,7 @@ export default function Home() {
   );
 
   return (
-    <div className="tl-screen tl-home">
+    <div className="tl-screen tl-home" ref={root}>
       <div className="tl-home-main">
       <section className="tl-balance" aria-labelledby="tl-left-h">
         <p className={`tl-figure tl-figure-xl${left < 0 ? " tl-up" : ""}`}>{money(left, { whole: true })}</p>
@@ -214,7 +216,7 @@ export default function Home() {
           <Link href="/build/tessel/app/savings/" className="tl-link">Savings</Link>
         </div>
         <div>
-          <p className="tl-goal-line"><span>{money(GOAL.saved, { whole: true })} <span className="tl-dim">of {money(GOAL.target, { whole: true })}</span></span>{" "}<span>{Math.round((GOAL.saved / GOAL.target) * 100)}%</span></p>
+          <p className="tl-goal-line"><span><span className="tl-amount">{money(GOAL.saved, { whole: true })}</span> <span className="tl-dim">of {money(GOAL.target, { whole: true })}</span></span>{" "}<span>{Math.round((GOAL.saved / GOAL.target) * 100)}%</span></p>
           <div className="tl-progress" aria-hidden="true"><span style={{ "--p": `${(GOAL.saved / GOAL.target) * 100}%` }} /></div>
         </div>
         <p className="tl-card-label">{money(GOAL.payday, { whole: true })} to savings each payday</p>

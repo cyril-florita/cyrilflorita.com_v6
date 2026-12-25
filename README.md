@@ -56,11 +56,7 @@ Imports use the aliases in `jsconfig.json`: `@/` (repo root), `@css/`, `@scss/`,
 
 ## Workflow notes
 
-- **Styles:** edit the `.scss` partials, then update `public/scss/style.css` as well, since that's the file the site imports. Hand-patching the changed rules is preferred. A full `sass` compile regenerates the glitch-effect keyframes (generated with `random()`), which floods the diff. If you do need a full compile:
-
-  ```bash
-  npx sass public/scss/style.scss public/scss/style.css --style=expanded --no-source-map
-  ```
+- **Styles:** edit the `.scss` partials, then compile `public/scss/style.css`, since that's the file the site imports. `npm run dev` does it as you save; otherwise run `npm run sass`.
 
 - **Portfolio images:** after adding or replacing images in `public/img/portfolio/`, run `npm run thumbs` and commit the output. Otherwise the new images fall back to the full-size originals.
 - **Icons:** Font Awesome is subset to the icons in use. After using a new `fa-*` icon, re-run the subsetter or the icon renders blank:

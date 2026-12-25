@@ -182,7 +182,7 @@ const GLOW_EASE = 0.07;
 
 // Section titles that type in letter by letter (the hero headline does the
 // same, driven by playHeroIntro in app/page.js).
-const TITLE_SELECTOR = '#portfolio-start h2.glitch, .cyril-onepage .cyril-section h2.glitch, .cyril-case-title, .cyril-contact-title, .cyril-not-found-title';
+const TITLE_SELECTOR = '#portfolio-start h2, .cyril-onepage .cyril-section h2, .cyril-case-title, .cyril-contact-title, .cyril-not-found-title';
 
 // Dotted background diamonds: how much further than their section they
 // travel while it scrolls (fraction of the section's offset from the top of
@@ -401,7 +401,7 @@ const MotionEffects = () => {
         // contact title wraps onto two lines).
         const probe = document.createElement('span');
         probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;';
-        probe.textContent = title.dataset.text || title.textContent;
+        probe.textContent = title.getAttribute('aria-label') || title.textContent;
         title.appendChild(probe);
         const w = Math.min(probe.offsetWidth, title.offsetWidth);
         title.removeChild(probe);

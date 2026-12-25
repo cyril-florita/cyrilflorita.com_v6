@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useMonths } from "./client";
+import { useCountIn } from "./countIn";
 import { ACCOUNT_BY, GOAL, PAYDAYS, money, shortDay, totalOut } from "./data";
 import { budgetsOf, usePrefs } from "./store";
 import { Icon } from "./ui";
@@ -19,6 +20,7 @@ export default function Savings() {
   const prefs = usePrefs();
   const [transfers, setTransfers] = useState(true);
   const [leftover, setLeftover] = useState(false);
+  const root = useCountIn(!!months);
   if (!months) return <div className="tl-screen" aria-busy="true"><div className="tl-skel tl-skel-balance" /></div>;
 
   const budget = Object.values(budgetsOf(prefs)).reduce((s, v) => s + v, 0);
@@ -35,7 +37,7 @@ export default function Savings() {
   const acc = ACCOUNT_BY[GOAL.account];
 
   return (
-    <div className="tl-screen tl-savings">
+    <div className="tl-screen tl-savings" ref={root}>
       <div className="tl-sav-head">
         <Link href="/build/tessel/app/" className="tl-icon-btn is-back" aria-label="Back to Home"><Icon name="chevL" /></Link>
         <h1 className="tl-h1">Savings</h1>

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { TxRow } from "./Home";
 import TxSheet from "./TxSheet";
 import { useMonths, useWide } from "./client";
+import { useCountIn } from "./countIn";
 import { CATEGORIES, dayLabel, money, refOf } from "./data";
 import { Icon } from "./ui";
 
@@ -25,6 +26,7 @@ export default function Activity() {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(null);
   const [shown, setShown] = useState(PAGE);
+  const root = useCountIn(!!months);
   if (!months) return <div className="tl-screen" aria-busy="true"><div className="tl-skel tl-skel-list" /></div>;
 
   const q = query.trim().toLowerCase();
@@ -43,7 +45,7 @@ export default function Activity() {
   const picked = open ?? (wide ? all[0] ?? null : null);   // the pane opens on the latest
 
   return (
-    <div className={`tl-screen tl-activity${picked || !wide ? " tl-with-pane" : ""}`}>
+    <div className={`tl-screen tl-activity${picked || !wide ? " tl-with-pane" : ""}`} ref={root}>
       <div className="tl-list">
         <h1 className="tl-h1">Activity</h1>
         <div className="tl-filters">

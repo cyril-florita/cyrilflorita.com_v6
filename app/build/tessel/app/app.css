@@ -36,6 +36,13 @@
 .tl-ws .tl-screen { grid-template-columns: minmax(0, 1fr); }
 .tl-ins-head { display: grid; gap: 14px; }
 
+/* an amount counting up as its screen opens (countIn.js): the real one keeps its place, unseen, under the copy that
+   counts, which screen readers skip (the empty text after the slash) */
+.tl-amount { display: inline-block; }     /* within a line of text: as tall as the line, so the copy sits on it exactly */
+[data-count] { position: relative; -webkit-text-fill-color: transparent; }
+[data-count]::after { content: attr(data-count); content: attr(data-count) / ""; position: absolute; inset: 0; white-space: nowrap; -webkit-text-fill-color: currentColor; }
+:is(.tl-row-end, .tl-day-head .tl-dim, [data-fit="row"] .tl-tile-amount)[data-count]::after { text-align: right; }
+
 /* a month picker and the four-month bars */
 .tl-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
 .tl-search input { text-overflow: ellipsis; }

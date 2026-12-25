@@ -39,7 +39,7 @@ const Background = ( { bgImage = "/img/cyril-profile-w-a-smile.jpg" } ) => {
                 <p className="cyril-upper subheader">
                 &#91; My <span className="cyril-accent">background</span> &#93;
                 </p>
-                <h2 className="cyril-up cyril-mb-30 glitch" data-text="About Me">About Me</h2>
+                <h2 className="cyril-up cyril-mb-30">About Me</h2>
                 <p className="cyril-mb-20">
                   
                   I've built a reputation as a versatile Creative Developer who crafts thoughtful, beautiful, and functional digital experiences.

@@ -7,6 +7,7 @@ import MonthBars from "./MonthBars";
 import Mosaic from "./Mosaic";
 import { Detail } from "./Sheet";
 import { useMonths, useWide } from "./client";
+import { useCountIn } from "./countIn";
 import { CATEGORIES, CATEGORY, budgetRows, firstDays, money, openingMonth, overBy, spendByCategory, totalOut } from "./data";
 import { budgetsOf, usePrefs } from "./store";
 import { Icon } from "./ui";
@@ -74,6 +75,7 @@ export default function Insights() {
   const [pick, setPick] = useState(null);        // 0 = this month, 3 = three months ago; null = the address's, or openingMonth
   const [open, setOpen] = useState(() => CATEGORIES.find((c) => c.id === params.get("category"))?.id ?? null);   // the category on show
 
+  const root = useCountIn(!!months);
   if (!months) return <div className="tl-screen" aria-busy="true"><div className="tl-skel tl-skel-mosaic" /></div>;
 
   const asked = months.findIndex((m) => m.key === params.get("month"));
@@ -119,7 +121,7 @@ export default function Insights() {
   );
 
   return (
-    <div className="tl-screen tl-insights tl-with-pane">
+    <div className="tl-screen tl-insights tl-with-pane" ref={root}>
       <div className="tl-list">
         <div className="tl-ins-head">
           <div className="tl-month">

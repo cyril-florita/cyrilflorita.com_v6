@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Detail } from "./Sheet";
 import { STATUS, spentOf } from "./Home";
 import { useMonths, useWide } from "./client";
+import { useCountIn } from "./countIn";
 import { BUDGETS, CATEGORY, budgetRows, budgetSplit, money, monthFraction, spendByCategory, suggestBudget } from "./data";
 import { budgetsOf, setBudget, usePrefs } from "./store";
 import { Icon } from "./ui";
@@ -57,6 +58,7 @@ export default function Budgets() {
   const wide = useWide();
   const [open, setOpen] = useState(null);
   const [note, setNote] = useState("");
+  const root = useCountIn(!!months);
   if (!months) return <div className="tl-screen" aria-busy="true"><div className="tl-skel tl-skel-list" /></div>;
 
   const today = new Date();
@@ -74,7 +76,7 @@ export default function Budgets() {
   };
 
   return (
-    <div className="tl-screen tl-budgets tl-with-pane">
+    <div className="tl-screen tl-budgets tl-with-pane" ref={root}>
       <div className="tl-list">
       <h1 className="tl-h1">Budgets</h1>
       <section className="tl-card tl-budget-total" aria-label="This month">

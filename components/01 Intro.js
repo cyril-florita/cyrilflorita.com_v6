@@ -46,7 +46,7 @@ const Banner = ( { bgImage = PHOTO } ) => {
                 {/* Pre-split into letters (the same markup splitChars()
                     builds for other titles) so the first-load entrance can
                     type it in — see scrambleInTitle / .cyril-split. */}
-                <h1 className="cyril-up cyril-mb-20 glitch cyril-split" data-text={HEADLINE} aria-label={HEADLINE}>
+                <h1 className="cyril-up cyril-mb-20 cyril-split" aria-label={HEADLINE}>
                   {HEADLINE.split(' ').map((word, w, words) => (
                     <Fragment key={w}>
                       <span className="cyril-word" aria-hidden="true">

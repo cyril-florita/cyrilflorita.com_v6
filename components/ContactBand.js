@@ -80,7 +80,7 @@ const ContactBand = ({ resume, glow = false }) => (
       <p className="cyril-upper subheader">
         &#91; Let&apos;s <span className="cyril-accent">connect</span> &#93;
       </p>
-      <h2 className="cyril-up glitch cyril-contact-title" data-text="Let's work together">
+      <h2 className="cyril-up cyril-contact-title">
         Let&apos;s work together
       </h2>
       <p className="cyril-contact-lede">

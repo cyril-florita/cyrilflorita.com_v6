@@ -40,7 +40,7 @@ const NotFound = () => {
           <p className="cyril-upper subheader">
             &#91; Page <span className="cyril-accent">not found</span> &#93;
           </p>
-          <h1 className="cyril-up glitch cyril-not-found-title" data-text="404">404</h1>
+          <h1 className="cyril-up cyril-not-found-title">404</h1>
           <p className="cyril-not-found-lede">
             This page doesn&apos;t exist, or it moved. Here&apos;s a way back.
           </p>

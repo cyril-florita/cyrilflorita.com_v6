@@ -4,6 +4,7 @@ import { useState } from "react";
 import RecurringCalendar from "./RecurringCalendar";
 import { Detail } from "./Sheet";
 import { useMonths, useWide } from "./client";
+import { useCountIn } from "./countIn";
 import { CATEGORY, EMPLOYER, PAY, PAYDAYS, money, nextDate, recurring, shortDay } from "./data";
 import { toggleCancel, usePrefs } from "./store";
 import { Icon } from "./ui";
@@ -28,7 +29,7 @@ function SubSheet({ sub, marked, onClose }) {
         </div>
         <button type="button" className="tl-icon-btn tl-sheet-close" onClick={onClose} aria-label="Close"><Icon name="close" /></button>
       </div>
-      <p className="tl-figure tl-figure-sm">{money(sub.year)} <span className="tl-dim tl-per">a year</span></p>
+      <p className="tl-figure tl-figure-sm"><span className="tl-amount">{money(sub.year)}</span> <span className="tl-dim tl-per">a year</span></p>
       {sub.rise && (
         <p className="tl-tx-insight"><Icon name="up" size={16} /><span>Up from {money(sub.rise.from)} in {sub.rise.since}: {money((sub.amount - sub.rise.from) * 12)} more a year.</span></p>
       )}
@@ -52,6 +53,7 @@ export default function Recurring() {
   const { cancel } = usePrefs();
   const wide = useWide();
   const [open, setOpen] = useState(null);
+  const root = useCountIn(!!months);
   if (!months) return <div className="tl-screen" aria-busy="true"><div className="tl-skel tl-skel-list" /></div>;
 
   const today = new Date();
@@ -66,12 +68,12 @@ export default function Recurring() {
   const paydays = PAYDAYS.map((d) => nextDate(d, today)).sort((a, b) => a - b);
 
   return (
-    <div className="tl-screen tl-recurring tl-with-pane">
+    <div className="tl-screen tl-recurring tl-with-pane" ref={root}>
       <div className="tl-list">
       <h1 className="tl-h1">Recurring</h1>
 
       <section className="tl-card tl-forecast" aria-labelledby="tl-subs-line">
-        <h2 id="tl-subs-line" className="tl-forecast-line"><span className="tl-sr">Subscriptions: </span>{money(month * 12, { whole: true })} a year, <em>{money(month)} a month.</em></h2>
+        <h2 id="tl-subs-line" className="tl-forecast-line"><span className="tl-sr">Subscriptions: </span><span className="tl-amount">{money(month * 12, { whole: true })}</span> a year, <em><span className="tl-amount">{money(month)}</span> a month.</em></h2>
         <p className="tl-card-label" aria-live="polite">
           Your {subs.length} subscriptions{saving > 0 ? <>. Cancel the {cancel.length === 1 ? "one" : cancel.length} you marked and save <strong className="tl-in">{money(saving, { whole: true })} a year</strong>.</>
             : `, found in your payments. ${wide ? "Choose" : "Tap"} one to see it, or mark it to cancel.`}

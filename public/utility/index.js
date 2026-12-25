@@ -164,16 +164,15 @@ export const splitChars = (el) => {
   });
 };
 
-// Hides a split title's letters (and its glitch copies — see
-// .cyril-split-hidden) until scrambleInTitle types them in.
+// Hides a split title's letters (.cyril-split-hidden) until scrambleInTitle
+// types them in.
 export const hideSplitTitle = (el) => {
   el._cyrilScrambleCancel?.();
   el.classList.add('cyril-split-hidden');
   el.querySelectorAll('.cyril-char').forEach((c) => c.classList.remove('cyril-char-on'));
 };
 
-// Types a split title in letter by letter (restarting if already running),
-// then reveals it fully, glitch effect included.
+// Types a split title in letter by letter (restarting if already running).
 export const scrambleInTitle = (el, options = {}) => {
   hideSplitTitle(el);
   el._cyrilScrambleCancel = scrambleInChars(Array.from(el.querySelectorAll('.cyril-char')), {

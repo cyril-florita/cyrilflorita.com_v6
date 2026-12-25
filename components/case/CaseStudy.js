@@ -93,7 +93,7 @@ export const CaseHero = ({ category, detail, title, summary, result, facts, fact
             </>
           )}
         </p>
-        <h1 className="cyril-up glitch cyril-case-title" data-text={title}>{title}</h1>
+        <h1 className="cyril-up cyril-case-title">{title}</h1>
         <p className="cyril-case-summary">{summary}</p>
         {/* The headline outcome, up top: { value: "$150K+", label: "raised…" }.
             Only for results the page can back up further down. */}
