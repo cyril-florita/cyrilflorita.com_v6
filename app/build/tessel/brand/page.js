@@ -6,6 +6,7 @@ import { ModeToggle, ToTop } from "@/components/tessel/client";
 import { CATEGORIES } from "@/components/tessel/data";
 import { TilePhoto } from "@/components/tessel/photos";
 import { Icon, Logo, LogoMark } from "@/components/tessel/ui";
+import ItalicFont from "../italicFont";
 import "../app/app.css";
 import "../glass.css";
 import "./brand.css";
@@ -155,6 +156,7 @@ const Read = ({ on, ground }) => { const r = ratio(on, ground); return <span cla
 export default function TesselBrand() {
   return (
     <>
+      <ItalicFont />
       <a href="#main" className="tl-skip">Skip to content</a>
       <div className="tb-page">
         <header className="tb-chrome"><Chrome sections={SECTIONS.map(([id, l]) => [`ds-${id}`, l])} /></header>

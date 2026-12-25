@@ -12,7 +12,10 @@ import ScrollBar from "@/components/tessel/ScrollBar";
 
 // Geist for everything, tabular figures for money; Newsreader for the large numbers and headlines.
 const geist = Geist({ subsets: ["latin"], variable: "--tl-font-text", display: "swap" });
-const news = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--tl-font-display", display: "swap" });
+// Its italic isn't preloaded here: the app hardly uses it (Savings, Recurring), and on a phone its 64KB came
+// before the scripts. The pages with italic headlines preload it themselves (italicFont.js).
+const news = Newsreader({ subsets: ["latin"], style: ["normal"], variable: "--tl-font-display", display: "swap" });
+const italic = Newsreader({ subsets: ["latin"], style: ["italic"], variable: "--tl-font-italic", display: "swap", preload: false });
 
 export const metadata = {
   title: "Tessel · Get a clear, big picture of where your money goes",
@@ -41,7 +44,7 @@ const MODE_SCRIPT = `try{var m=localStorage.getItem("tl-mode");if(m==="light"){v
 
 export default function TesselLayout({ children }) {
   return (
-    <div className={`tl ${geist.variable} ${news.variable}`} data-tl-mode="dark" suppressHydrationWarning>
+    <div className={`tl ${geist.variable} ${news.variable} ${italic.variable}`} data-tl-mode="dark" suppressHydrationWarning>
       <InlineScript html={MODE_SCRIPT} />
       <Ambient />
       <ScrollBar />

@@ -45,13 +45,43 @@ export const STATUS = {
   ok: (r) => `${money(r.left, { whole: true })} left`,
 };
 
+// The page before its figures: they're relative to today, so only the browser can work them out, and on a
+// slow phone its scripts take seconds. This much is in the HTML and shows at once. The bars are the real
+// sentences with zeros for figures, unseen (.tl-wait), so they wrap like the real ones and nothing moves when
+// those arrive. A plain function, not a component, with the same elements in the same places as Home's own:
+// React then keeps the mosaic and its photo instead of drawing them again.
+const TYPICAL = [["housing", 1850], ["groceries", 320], ["bills", 226], ["dining", 190], ["shopping", 167], ["gas", 100], ["car", 94], ["fitness", 87]].map(([id, total]) => ({ id, total }));
+const wait = (words) => <span className="tl-wait" aria-hidden="true">{words}</span>;
+const frame = () => (
+  <div className="tl-screen tl-home" aria-busy="true">
+    <div className="tl-home-main">
+      <section className="tl-balance">
+        <p className="tl-figure tl-figure-xl">{wait("$0,000")}</p>
+        <p className="tl-total-label">{wait("left of your $0,000 budget for October")}</p>
+        <div className="tl-pace" aria-hidden="true" />
+        <p className="tl-card-label">{wait("Everyday spending: $0,000 of $0,000, with 00% of the month gone. Rent, bills, and subscriptions: $0,000 of $0,000. 00 days to go.")}</p>
+      </section>
+      <Link href="/build/tessel/app/insights/" className="tl-card tl-month-card">
+        <span className="tl-month-card-head">
+          <span>
+            <span className="tl-figure tl-figure-sm">{wait("$0,000")}</span>
+            <span className="tl-card-label">{wait("spent in October so far · $000 less")}</span>
+          </span>
+          <span className="tl-link">Insights</span>
+        </span>
+        <span className="tl-mini-mosaic"><Mosaic spend={TYPICAL} interactive={false} bare /></span>
+      </Link>
+    </div>
+  </div>
+);
+
 export default function Home() {
   const months = useMonths();
   const prefs = usePrefs();
   const wide = useWide();
   const router = useRouter();
   const [open, setOpen] = useState(null);
-  if (!months) return <div className="tl-screen" aria-busy="true"><div className="tl-skel tl-skel-balance" /></div>;
+  if (!months) return frame();
 
   const today = new Date();
   const now = months[0];

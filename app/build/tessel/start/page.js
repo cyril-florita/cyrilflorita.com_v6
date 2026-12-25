@@ -1,3 +1,4 @@
+import ItalicFont from "../italicFont";
 import "../glass.css";
 import Connect from "@/components/tessel/Connect";
 
@@ -9,5 +10,5 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <Connect />;
+  return <><ItalicFont /><Connect /></>;
 }

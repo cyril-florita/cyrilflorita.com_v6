@@ -4,6 +4,7 @@ import FeaturePieces from "@/components/tessel/FeaturePieces";
 import Opening3D from "@/components/tessel/Opening3D";
 import { ModeToggle, ToTop } from "@/components/tessel/client";
 import { Icon, Logo } from "@/components/tessel/ui";
+import ItalicFont from "./italicFont";
 import "./story.css";
 import "./landing3d.css";
 
@@ -17,6 +18,7 @@ const APP = "/build/tessel/app/";
 export default function TesselLanding() {
   return (
     <>
+      <ItalicFont />
       <a href="#main" className="tl-skip">Skip to content</a>
       <header className="tl-header">
         <div className="tl-wrap tl-header-row">

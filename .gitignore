@@ -33,3 +33,6 @@ new-work/
 
 # Sass source map (style.css is compiled with --no-source-map)
 public/scss/style.css.map
+
+# Python's compiled files (scripts/)
+__pycache__/

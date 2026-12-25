@@ -470,6 +470,9 @@ button.tl-row { cursor: pointer; border-radius: 0; }
 .tl-skel-mosaic { aspect-ratio: 1; }
 .tl-skel-balance { height: 220px; }
 .tl-skel-list { height: 420px; }
+/* words still to come: a bar as long as each of their lines */
+.tl-wait { color: transparent; background: var(--tl-sunk); border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; user-select: none; }
+@media (forced-colors: active) { .tl-wait { visibility: hidden; } }
 
 /* ------------------------------------------------------------------ sizes */
 @media (max-width: 1180px) { .tl-features { grid-template-columns: 1fr 1fr; gap: 72px; } }   /* the accounts card needs 220px */

@@ -22,10 +22,13 @@ export const PHOTO_SHEET = "/build/tessel/photos/story.webp";
 export const photoCell = (id) => Object.keys(PHOTOS).indexOf(id);              // its place on that sheet; -1 without one
 export const profile = (slot) => `https://unsplash.com/@${PHOTOS[slot].user}${UTM}`;
 
+const src = (slot, w) => `/build/tessel/photos/${slot}-${w}.webp`;
+export const photoSet = (slot) => `${src(slot, 600)} 600w, ${src(slot, 1200)} 1200w`;
+
 // A tile's photo, under its words (.tl-tile-photo in tessel.css), w px wide. Decorative: the tile
-// says what it is.
-export function TilePhoto({ slot, w = 200 }) {
-  const p = PHOTOS[slot], src = (w) => `/build/tessel/photos/${slot}-${w}.webp`;
-  return p ? <img className="tl-tile-photo" src={src(600)} srcSet={`${src(600)} 600w, ${src(1200)} 1200w`} sizes={`${w}px`}
-    alt="" loading="lazy" decoding="async" fetchPriority="low" style={p.pos && { objectPosition: p.pos }} /> : null;
+// says what it is. `first`: the largest tile's, not held back behind everything else the page loads.
+export function TilePhoto({ slot, w = 200, first = false }) {
+  const p = PHOTOS[slot];
+  return p ? <img className="tl-tile-photo" src={src(slot, 600)} srcSet={photoSet(slot)} sizes={`${w}px`}
+    alt="" loading="lazy" decoding={first ? "auto" : "async"} fetchPriority={first ? "auto" : "low"} style={p.pos && { objectPosition: p.pos }} /> : null;
 }

@@ -22,6 +22,7 @@
 /* on the way down both bars slide out of the way, and come back on the way up (hideOnScroll in client.js). Each part
    moves by itself: moving .tl-side would pin the bottom bar to it. What's left of it lets taps through */
 @media (max-width: 700px) {
+  .tl-home .tl-tile { transition: none; }     /* from Home's stand-in straight to the real month: sliding, the small tiles crossed over each other */
   .tl-side-top, .tl-side::before, .tl-side-nav { transition: translate 0.35s var(--tl-ease); }
   .tl.is-scroll-hidden .tl-side { pointer-events: none; }
   .tl.is-scroll-hidden .tl-side-top { translate: 0 -96px; }
@@ -84,6 +85,7 @@
   .tl-month .tl-h1 { margin-right: 8px; }
   .tl-ins-head .tl-total { text-align: right; }
   .tl-ws .tl-mosaic { aspect-ratio: 1.5; }
+  .tl-home[aria-busy] .tl-tile { display: none; }     /* Home's stand-in tiles are laid out for a phone's mosaic */
   .tl-ws .tl-chips { flex-wrap: wrap; margin: 0; padding: 0; }
   .tl-budget-list { grid-template-columns: 1fr 1fr; gap: 12px; }
   .tl-home-side, .tl-rec-lists { grid-template-columns: 1fr 1fr; align-items: start; }

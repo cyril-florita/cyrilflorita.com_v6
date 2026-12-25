@@ -18,10 +18,14 @@ import { Icon } from "./ui";
 // photo in the glass, faint and in the tile's own color (.tl-tile-photo).
 // `interactive`: tiles are buttons (onSelect(id)); otherwise the mosaic is decorative and the
 // caller gives the figures in text.
+// `bare`: a stand-in until the figures are in (Home's frame): the tiles in a typical month's sizes, for a
+// phone's box (TYPICAL), with no words, and a photo in the largest only. It's in the page's own HTML, so it
+// shows before any script has run. Given the real month, the same tiles move to their places.
+const TYPICAL = { w: 350, h: 159 };
 
-export default function Mosaic({ spend, selected = null, onSelect, interactive = true, label }) {
+export default function Mosaic({ spend, selected = null, onSelect, interactive = true, bare = false, label }) {
   const box = useRef(null);
-  const [size, setSize] = useState({ w: 0, h: 0 });
+  const [size, setSize] = useState(bare ? TYPICAL : { w: 0, h: 0 });
 
   // Measured before the first paint, and no tile is drawn until then: laid out in a box with no size
   // they came out many times too big, and flew into place from there whenever a screen opened
@@ -66,11 +70,13 @@ export default function Mosaic({ spend, selected = null, onSelect, interactive =
               "aria-pressed": selected === cat.id, onClick: () => c && onSelect?.(cat.id),
             } : {})}>
             <span className="tl-tile-face">
-              {c && <TilePhoto slot={cat.id} w={Math.ceil(Math.max(pw, ph * 1.5) / 100) * 100} />}
-              <Icon name={cat.icon} size={18} className="tl-tile-icon" />
-              {" "}<span className="tl-tile-name">{full(cat, pw) ? cat.name : cat.short}</span>
-              {" "}<span className="tl-tile-amount">{c ? money(c.total, { whole: true }) : ""}</span>
-              {" "}<span className="tl-tile-share">{share}%</span>
+              {c && (!bare || !c.rank) && <TilePhoto slot={cat.id} w={Math.ceil(Math.max(pw, ph * 1.5) / 100) * 100} first={!c.rank} />}
+              {!bare && <>
+                <Icon name={cat.icon} size={18} className="tl-tile-icon" />
+                {" "}<span className="tl-tile-name">{full(cat, pw) ? cat.name : cat.short}</span>
+                {" "}<span className="tl-tile-amount">{c ? money(c.total, { whole: true }) : ""}</span>
+                {" "}<span className="tl-tile-share">{share}%</span>
+              </>}
             </span>
           </Tag>
         );

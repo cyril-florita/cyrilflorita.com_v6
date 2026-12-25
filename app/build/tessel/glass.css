@@ -66,7 +66,7 @@
 .tl-ws .tl-rows > li > .tl-row-tap { border-color: transparent; }
 .tl-ws .tl-row-tap::before { background: var(--g-line); }
 .tl-ws .tl-row-tap:is(.is-picked, .is-picked:hover), .tl-side-link.is-on { background: var(--g-on); box-shadow: inset 0 1px 0 var(--g-sheen); }
-.tl-ws :is(.tl-pace, .tl-progress, .tl-budget-bar, .tl-row-bar), .tl-ws .tl-suggest { background: var(--g-well); }
+.tl-ws :is(.tl-pace, .tl-progress, .tl-budget-bar, .tl-row-bar, .tl-wait), .tl-ws .tl-suggest { background: var(--g-well); }
 .tl-ws :is(.tl-pace-fill, .tl-progress span) { box-shadow: 0 0 18px -2px var(--tl-accent); }
 .tl[data-tl-mode="dark"] .tl-ws .tl-suggest { background: rgba(2, 3, 14, 0.32); }
 .tl-ws .tl-tx-insight { background: color-mix(in srgb, var(--tl-accent) 14%, transparent); }
