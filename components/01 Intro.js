@@ -3,7 +3,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cyrilUtility } from "@/public/utility/index";
 import { session } from "@/components/safeStorage";
-import { Fragment } from "react";
 
 const HEADLINE = "Cyril Florita";
 
@@ -43,21 +42,7 @@ const Banner = ( { bgImage = PHOTO } ) => {
                 <p className="cyril-upper cyril-mb-10 subheader">
                   <span className="cyril-accent">Hello!</span>&nbsp;I&apos;m 
                 </p>
-                {/* Pre-split into letters (the same markup splitChars()
-                    builds for other titles) so the first-load entrance can
-                    type it in — see scrambleInTitle / .cyril-split. */}
-                <h1 className="cyril-up cyril-mb-20 cyril-split" aria-label={HEADLINE}>
-                  {HEADLINE.split(' ').map((word, w, words) => (
-                    <Fragment key={w}>
-                      <span className="cyril-word" aria-hidden="true">
-                        {word.split('').map((char, c) => (
-                          <span key={c} className="cyril-char">{char}</span>
-                        ))}
-                      </span>
-                      {w < words.length - 1 && ' '}
-                    </Fragment>
-                  ))}
-                </h1>
+                <h1 className="cyril-up cyril-mb-20">{HEADLINE}</h1>
                 <div className="cyril-short intro">
                   <p className="cyril-mb-10">
                     <strong><span className="cyril-accent">Creative Developer</span></strong>

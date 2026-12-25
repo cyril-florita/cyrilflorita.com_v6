@@ -3,7 +3,8 @@ import Intro from "@/components/01 Intro";
 import SiteLayout from "@/layout/SiteLayout";
 import ContactBand from "@/components/ContactBand";
 import dynamic from "next/dynamic";
-import { applyHiddenState, cyrilUtility, hideSplitTitle, scrambleInTitle } from "@/public/utility/index";
+import { applyHiddenState, cyrilUtility } from "@/public/utility/index";
+import { hideTitle, riseTitle } from "@/components/riseTitle";
 import { onPreloaderHidden } from "@/components/Preloader";
 import { FIRE_LAP, fireFrames } from "@/components/fireFrame";
 import { session } from "@/components/safeStorage";
@@ -117,17 +118,14 @@ const playHeroIntro = () => {
   });
   applyHiddenState(pieces.map(({ el }) => el), 'cyril-hero-piece');
 
-  // The headline doesn't rise with the rest — its letters type in through
-  // a letter scramble (scrambleInTitle).
+  // The headline doesn't move with the rest: its lines rise into place one
+  // by one, like every other heading (components/riseTitle.js).
   const headline = hero.querySelector('h1.cyril-hero-piece');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (headline && !reduceMotion) hideSplitTitle(headline);
+  if (headline) hideTitle(headline);
 
   onPreloaderHidden(() => {
     hero.classList.add('cyril-hero-in');
-    if (headline && !reduceMotion) {
-      setTimeout(() => scrambleInTitle(headline), headlineDelay);
-    }
+    if (headline) setTimeout(() => riseTitle(headline), headlineDelay);
 
     // Once everything has landed, drop the entrance class (no visual change
     // at that point) so the pieces get their own transitions back — e.g.

@@ -1191,20 +1191,38 @@ hero first-load entrance (see playHeroIntro in app/page.js)
   }
 }
 /* -------------------------------------------
-split titles (splitChars / scrambleInTitle in public/utility/index.js)
-Hero headline, My Work and About Me section titles: letters type in one
-by one through a letter scramble. While .cyril-split-hidden is on, letters
-stay invisible until each gets .cyril-char-on.
+headings rise into place (components/riseTitle.js)
+Waiting and rising, the heading's own text is only see-through, and a copy
+drawn over it, line by line, does the moving. Each line is cut off just
+under itself, with room for its shadow.
 ------------------------------------------- */
-.cyril-split {
+.cyril-rise-title {
   position: relative;
 }
-.cyril-split .cyril-word, .cyril-split .cyril-char {
-  display: inline-block;
-  font-size: inherit;
+.cyril-rise-title.is-waiting, .cyril-rise-title.is-rising {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  text-shadow: none !important;
+  -webkit-text-fill-color: transparent;
 }
-.cyril-split.cyril-split-hidden .cyril-char:not(.cyril-char-on) {
-  opacity: 0;
+.cyril-rise-title .cyril-rise-copy {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+}
+.cyril-rise-title .cyril-rise-copy, .cyril-rise-title .cyril-rise-copy span {
+  display: block;
+  font-size: inherit;
+  white-space: nowrap;
+}
+.cyril-rise-title .cyril-rise-copy > span {
+  clip-path: inset(-0.15em -0.4em calc(-0.06em - 6px) -0.1em);
+}
+.cyril-rise-title [data-line]::before {
+  content: attr(data-line);
+  display: block;
+  -webkit-text-fill-color: currentColor;
 }
 
 /* -------------------------------------------

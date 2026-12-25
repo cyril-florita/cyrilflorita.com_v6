@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { onPreloaderHidden } from "@/components/Preloader";
-import { scrambleText, splitChars, hideSplitTitle, scrambleInTitle } from "@/public/utility/index";
+import { riseTitles } from "@/components/riseTitle";
 
 // Site-wide pointer + text motion, mounted once per page by SiteLayout:
-// - subheader text scramble and section-title letter type-in (all devices)
+// - headings that rise into place line by line (all devices)
 // - custom cursor, magnetic clickables, portfolio card tilt and hero
 //   mouse parallax (desktop with a real mouse only)
 // - scroll + mouse parallax on the dotted background diamonds (desktop)
@@ -180,8 +180,8 @@ const GLOW_RAMP = [0.3, 0.65]; // pointer x (share of width) where following ram
 const GLOW_MAX_DY = 0.12; // vertical travel limit (share of hero height)
 const GLOW_EASE = 0.07;
 
-// Section titles that type in letter by letter (the hero headline does the
-// same, driven by playHeroIntro in app/page.js).
+// Headings that rise into place (the hero headline does the same, driven by
+// playHeroIntro in app/page.js).
 const TITLE_SELECTOR = '#portfolio-start h2, .cyril-onepage .cyril-section h2, .cyril-case-title, .cyril-contact-title, .cyril-not-found-title';
 
 // Dotted background diamonds: how much further than their section they
@@ -285,104 +285,12 @@ const MotionEffects = () => {
     return () => document.removeEventListener('visibilitychange', sync);
   }, []);
 
-  // Subheader scramble — once per element, as it scrolls into view.
-  useEffect(() => {
-    if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        observer.unobserve(entry.target);
-        // Let the element's fade-in get going first.
-        setTimeout(() => scrambleText(entry.target), 200);
-      });
-    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
-
-    const unsubscribe = onPreloaderHidden(() => {
-      document.querySelectorAll('.subheader').forEach((el) => observer.observe(el));
-    });
-
-    return () => {
-      unsubscribe();
-      observer.disconnect();
-    };
-  }, []);
-
-  // Section titles. On desktop About Me the sections snap and their
-  // contents re-fade every time one becomes active, so its title retypes
-  // each time too (after its own stagger delay, in step with the fade).
-  // Everywhere else (My Work, About Me on tablet/mobile) it types in once
-  // as it scrolls into view.
-  useEffect(() => {
-    if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
-
-    const titles = Array.from(document.querySelectorAll(TITLE_SELECTOR));
-    titles.forEach((title) => {
-      splitChars(title);
-      hideSplitTitle(title);
-    });
-
-    const timers = new Set();
-    const later = (fn, ms) => {
-      const id = setTimeout(() => { timers.delete(id); fn(); }, ms);
-      timers.add(id);
-      return id;
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        observer.unobserve(entry.target);
-        later(() => scrambleInTitle(entry.target), 200);
-      });
-    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
-
-    const sectionObservers = [];
-
-    const unsubscribe = onPreloaderHidden(() => {
-      titles.forEach((title) => {
-        const section = title.closest('.cyril-onepage .cyril-section');
-        if (!section || window.innerWidth <= 1200) {
-          observer.observe(title);
-          return;
-        }
-
-        let wasActive = false;
-        let pending = null;
-        const sync = () => {
-          const active = section.classList.contains('cyril-active');
-          if (active === wasActive) return;
-          wasActive = active;
-          clearTimeout(pending);
-          if (active) {
-            const delay = parseFloat(getComputedStyle(title).getPropertyValue('--stagger-delay')) || 0;
-            pending = later(() => scrambleInTitle(title), delay);
-          } else {
-            hideSplitTitle(title);
-          }
-        };
-
-        const sectionObserver = new MutationObserver(sync);
-        sectionObserver.observe(section, { attributes: true, attributeFilter: ['class'] });
-        sectionObservers.push(sectionObserver);
-        // onepage.js sets the first active section (and the stagger delays)
-        // in its own preloader-hidden callback; check after it has run.
-        requestAnimationFrame(sync);
-      });
-    });
-
-    return () => {
-      unsubscribe();
-      observer.disconnect();
-      sectionObservers.forEach((o) => o.disconnect());
-      timers.forEach(clearTimeout);
-      titles.forEach((title) => title._cyrilScrambleCancel?.());
-    };
-  }, []);
+  // Headings rise into place, once each (components/riseTitle.js).
+  useEffect(() => riseTitles([...document.querySelectorAll(TITLE_SELECTOR)]), []);
 
   // Section title glows (About Me): centre each one on its section's h2 —
   // the width of the text itself, not the full-width heading box. Measured
-  // with offset* (unaffected by the reveal/scramble transforms) and redone
+  // with offset* (unaffected by the reveal transforms) and redone
   // on resize and once web fonts settle.
   useEffect(() => {
     const glows = Array.from(document.querySelectorAll('.cyril-section-glow'));
@@ -401,7 +309,7 @@ const MotionEffects = () => {
         // contact title wraps onto two lines).
         const probe = document.createElement('span');
         probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;';
-        probe.textContent = title.getAttribute('aria-label') || title.textContent;
+        probe.textContent = title.textContent;
         title.appendChild(probe);
         const w = Math.min(probe.offsetWidth, title.offsetWidth);
         title.removeChild(probe);

@@ -196,8 +196,8 @@ hero first-load entrance (see playHeroIntro in app/page.js)
     transition-delay: var(--hero-delay, 0ms), var(--hero-delay, 0ms), 0ms;
 }
 
-// The headline doesn't rise with the rest; its letters type in instead
-// (see split titles below).
+// The headline doesn't move with the rest; its lines rise on their own
+// (below).
 #intro h1.cyril-hero-piece {
     opacity: 1;
     transform: none;
@@ -213,27 +213,46 @@ hero first-load entrance (see playHeroIntro in app/page.js)
 }
 
 /* -------------------------------------------
-split titles (splitChars / scrambleInTitle in public/utility/index.js)
-Hero headline, My Work and About Me section titles: letters type in one
-by one through a letter scramble. While .cyril-split-hidden is on, letters
-stay invisible until each gets .cyril-char-on.
+headings rise into place (components/riseTitle.js)
+Waiting and rising, the heading's own text is only see-through, and a copy
+drawn over it, line by line, does the moving. Each line is cut off just
+under itself, with room for its shadow.
 ------------------------------------------- */
-.cyril-split {
+.cyril-rise-title {
     position: relative;
 
-    // font-size: inherit guards against older "h2 span" rules (e.g.
-    // .cyril-top-banner h2 span, meant for a subtitle span) catching the
-    // letter spans and shrinking the title.
-    & .cyril-word,
-    & .cyril-char {
-        display: inline-block;
-        font-size: inherit;
+    // The heading's part in a section's own fade-in waits for the next visit.
+    &.is-waiting,
+    &.is-rising {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        text-shadow: none !important;
+        -webkit-text-fill-color: transparent;
     }
 
-    &.cyril-split-hidden {
-        & .cyril-char:not(.cyril-char-on) {
-            opacity: 0;
-        }
+    & .cyril-rise-copy {
+        position: absolute;
+        inset: 0;
+        padding: inherit;
+    }
+
+    // font-size: .cyril-top-banner h2 span (meant for a subtitle) would halve it
+    & .cyril-rise-copy,
+    & .cyril-rise-copy span {
+        display: block;
+        font-size: inherit;
+        white-space: nowrap;
+    }
+
+    & .cyril-rise-copy > span {
+        clip-path: inset(-0.15em -0.4em calc(-0.06em - 6px) -0.1em);
+    }
+
+    & [data-line]::before {
+        content: attr(data-line);
+        display: block;
+        -webkit-text-fill-color: currentColor;
     }
 }
 
