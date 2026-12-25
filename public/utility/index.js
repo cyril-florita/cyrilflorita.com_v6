@@ -370,9 +370,8 @@ export const cyrilUtility = {
 
           // Find the max height
           slides.forEach(slide => {
-            if (slide.offsetHeight > maxHeight) {
-              maxHeight = slide.offsetHeight;
-            }
+            // not offsetHeight, which can round below what the text needs
+            maxHeight = Math.max(maxHeight, Math.ceil(parseFloat(getComputedStyle(slide).height)));
           });
 
           // Set all slides to the max height

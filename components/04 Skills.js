@@ -1,6 +1,6 @@
 const Skills = () => {
   return (
-    <div className="cyril-section cyril-op-space-90 cyril-skills">
+    <div id="skills" className="cyril-section cyril-op-space-90 cyril-skills">
       <div
         className="cyril-bg-item cyril-bg-item-large"
         style={{ top: "8%", right: "18%" }}

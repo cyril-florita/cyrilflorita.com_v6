@@ -62,7 +62,7 @@ const ToolRow = ({ tool }) => (
 
 const Tools = () => {
   return (
-    <div className="cyril-section cyril-op-space-90">
+    <div id="tools" className="cyril-section cyril-op-space-90">
       <div className="cyril-bg-item" style={{ bottom: "10%", left: "12%", transform: "rotate(105deg)" }} />
       <div
         className="cyril-bg-item cyril-bg-item-large"

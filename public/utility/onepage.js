@@ -62,6 +62,29 @@ export const onepage = () => {
     return activeIndex === -1 ? 0 : activeIndex;
   }
 
+  // Every section has its own address: /about-me/#experience, and so on. The
+  // first is the page's own, /about-me/. Which one an address means (-1: none,
+  // e.g. the skip link's #main), and keeping the address on the section showing.
+  function getAddressIndex() {
+    const id = window.location.hash.slice(1).toLowerCase();
+    return id ? Array.from(sections).findIndex((section) => section.id === id) : 0;
+  }
+
+  function setAddress(index) {
+    const hash = index > 0 ? `#${sections[index].id}` : "";
+    if (index < 0 || window.location.hash === hash) return;
+    // replaced, not added, so Back still leaves the page in one step
+    window.history.replaceState(null, "", window.location.pathname + window.location.search + hash);
+  }
+
+  // Straight there, no glide. Its place in the layout, not on the screen,
+  // which the page's entrance is still moving.
+  function jumpToSection(index) {
+    let top = -parseFloat(getComputedStyle(sections[index]).scrollMarginTop) || 0;
+    for (let el = sections[index]; el; el = el.offsetParent) top += el.offsetTop;
+    window.scrollTo({ top: index ? top : 0, behavior: "instant" });
+  }
+
   function scrollToSection(index) {
     scrolling = true;
     window.scrollTo({
@@ -163,19 +186,47 @@ export const onepage = () => {
     document.addEventListener("focusin", handleFocus);
   }
 
-  // Set the initial scroll position to the top of the document after a short delay
+  // Start at the top, or at the section the address names, while the
+  // preloader still covers the page.
+  const start = Math.max(0, getAddressIndex());
+  updateActiveDot(start);
   timers.push(setTimeout(function () {
-    if (body.classList.contains('cyril-custom-scroll')) {
-      window.scrollTo(0, 0);
-    }
+    if (body.classList.contains('cyril-custom-scroll')) jumpToSection(start);
   }, 100));
+
+  // The address follows the section showing. Snapping: the one that's active,
+  // whoever made it so (this file, the nav, or Back to Top). Scrolling freely
+  // (≤1200px): the one crossing a line 40% down the screen.
+  const snapping = () => window.innerWidth > 1200;
+  const activeWatch = new MutationObserver(() => {
+    if (snapping()) setAddress(getCurrentIndex());
+  });
+  const scrollWatch = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (entry.isIntersecting && !snapping()) setAddress(Array.from(sections).indexOf(entry.target));
+  }), { rootMargin: "-40% 0px -59% 0px" });
+
+  // The address edited by hand, or a link to a section: go there. (Without
+  // snapping, the browser's own jump is all it takes.)
+  function handleHashChange() {
+    const index = getAddressIndex();
+    if (!snapping() || index === -1 || index === getCurrentIndex()) return;
+    scrollToSection(index);
+    unlockLater();
+  }
+  window.addEventListener("hashchange", handleHashChange);
 
   // Hold the first section's fade-in until the preloader is gone, so it
   // plays in view rather than behind it.
   const stopPreloaderWait = onPreloaderHidden(() => {
     if (!body.classList.contains('cyril-custom-scroll')) return;
-    if (window.innerWidth > 1200) prepareStagger(sections);
-    updateActiveSection(getCurrentIndex());
+    // again, now that everything above it has its final height
+    if (start) jumpToSection(start);
+    if (snapping()) prepareStagger(sections);
+    updateActiveSection(start);
+    sections.forEach((section) => {
+      activeWatch.observe(section, { attributes: true, attributeFilter: ["class"] });
+      scrollWatch.observe(section);
+    });
   });
 
   return () => {
@@ -183,6 +234,9 @@ export const onepage = () => {
     window.removeEventListener("wheel", handleWheel);
     window.removeEventListener("keydown", handleKey);
     document.removeEventListener("focusin", handleFocus);
+    window.removeEventListener("hashchange", handleHashChange);
+    activeWatch.disconnect();
+    scrollWatch.disconnect();
     timers.forEach(clearTimeout);
     stopPreloaderWait();
   };

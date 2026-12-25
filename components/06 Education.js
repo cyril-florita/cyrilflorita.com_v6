@@ -1,6 +1,6 @@
 const Education = () => {
   return (
-    <div className="cyril-section cyril-education cyril-op-space-90">
+    <div id="education" className="cyril-section cyril-education cyril-op-space-90">
       <div
         className="cyril-bg-item"
         style={{ top: "12%", right: "12%", transform: "rotate(5deg)" }}

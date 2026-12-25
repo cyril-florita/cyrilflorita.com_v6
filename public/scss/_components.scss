@@ -629,6 +629,7 @@ page
             
             padding-top: 30px;
             padding-bottom: 30px;
+            scroll-margin-top: 76px; // a link to a section stops clear of the top bar
 
         }
 
@@ -3385,8 +3386,11 @@ portfolio
         margin-top: -2px;
         margin-left: -2px;
         display: table;
+        // The gray box goes by the frame itself. It used to go by whichever
+        // parent was moving, so it dropped 2px as each card's rise ended.
+        position: relative;
         width: 100%;
-        height: 100%;
+        height: calc(100% + 2px); // the 2px its top margin takes away
 
         &::after {
             content: "";
@@ -3394,8 +3398,8 @@ portfolio
             left: -12px;
             top: -12px;
             background-color: variables.$softer;
-            width: 100%;
-            height: 100%;
+            width: calc(100% + 4px); // the frame's two borders
+            height: calc(100% + 4px);
             z-index: -2;
         }
     }
