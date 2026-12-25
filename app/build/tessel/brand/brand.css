@@ -59,6 +59,9 @@
 .tb-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 72px; align-items: end; margin-bottom: 64px; }
 .tb-head .tl-lede { margin: 0; }
 .tb-head h2 em { display: block; }     /* the second half always on a line of its own */
+/* the title fits on one line here, but not in the stand-in font shown for the first moment: when the real one
+   arrived, the film under it jumped up a line (a layout shift of 0.22, and 11 points off Lighthouse's desktop score) */
+@media (min-width: 1276px) and (max-width: 1360px) { .tb-open h1 { white-space: nowrap; } }
 .tb-label { margin-top: 18px; font-size: 16px; font-weight: 600; letter-spacing: -0.005em; }
 .tb-sub { margin: 88px 0 28px; }
 .tb-note { font-size: 14px; line-height: 1.5; color: var(--tl-ink-2); max-width: 40ch; text-wrap: pretty; }
