@@ -73,7 +73,7 @@
 .tl-ws :is(.tl-swatch, .tl-cal-item) { box-shadow: inset 0 1px 0 var(--g-sheen); }
 :is(.tl-ws, .tl-app-page) .tl-swatch-ink { background: var(--g-well); }
 .tl[data-tl-mode="light"] :is(.tl-ws, .tl-app-page) :is(.tl-swatch, .tl-cal-item).tl-cat-dining { box-shadow: inset 0 0 0 1px rgba(1, 0, 40, 0.12); }     /* white on white, by day */
-:is(.tl-ws, .tl-app-page) :is(.tl-chip:not(.is-on), .tl-btn-ghost) { background: var(--g-well); border-color: var(--g-line); }
+:is(.tl-ws, .tl-app-page) .tl-chip:not(.is-on) { background: var(--g-well); border-color: var(--g-line); }
 .tl-ws .tl-cal-day { background: color-mix(in srgb, var(--tl-ink) 4%, transparent); }
 .tl-ws .tl-bars-box span { background: var(--g-well); box-shadow: inset 0 1px 0 var(--g-sheen); }
 .tl-ws .tl-bars .is-on .tl-bars-box span { background: linear-gradient(180deg, #7C9BFF, var(--tl-accent) 70%); box-shadow: 0 8px 26px -6px var(--tl-accent); }

@@ -137,7 +137,7 @@
   .tl-ws { --side: 280px; }
   .tl-side { align-items: stretch; gap: 32px; padding: 40px 25px 28px 24px; }
   .tl-side-top { flex-direction: row; }
-  .tl-side-top .tl-mode { margin-block: -12px; }     /* the row stays as tall as the logo */
+  .tl-side-top .tl-mode { margin-block: -9px; }     /* the row stays as tall as the logo */
   .tl-side .tl-app-home { padding: 0 10px; }
   .tl-side .tl-logo-word { display: inline; }
   .tl-side-nav { gap: 2px; }

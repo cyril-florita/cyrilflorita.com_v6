@@ -23,7 +23,7 @@ export default function TesselLanding() {
           <a href="/build/tessel/" className="tl-home" aria-label="Tessel home"><Logo /></a>
           <LandingNav />
           <div className="tl-header-end">
-            <a href={APP} className="tl-btn tl-btn-ghost tl-btn-glass tl-btn-sm tl-docked">Explore the App</a>
+            <a href={APP} className="tl-btn tl-btn-second tl-btn-sm tl-docked">Explore the App</a>
             <a href="/build/tessel/start/" className="tl-btn tl-btn-primary tl-btn-sm tl-docked">Try Tessel Free <Icon name="arrow" size={16} /></a>
             <ModeToggle />
           </div>
@@ -39,7 +39,7 @@ export default function TesselLanding() {
             </div>
             <div data-reveal><AppWindow mode="dark" /><AppWindow mode="light" /></div>
             <FeaturePieces />
-            <a href={APP} className="tl-btn tl-btn-ghost tl-btn-glass ts-more-btn tl-docked">Explore the App <Icon name="arrow" size={18} /></a>
+            <a href={APP} className="tl-btn tl-btn-second ts-more-btn tl-docked">Explore the App <Icon name="arrow" size={18} /></a>
           </div>
         </section>
         <SafeSection />
@@ -47,7 +47,7 @@ export default function TesselLanding() {
         <FaqSection />
       </main>
       <Dock>
-        <a href={APP} className="tl-btn tl-btn-ghost tl-btn-glass">Explore the App</a>
+        <a href={APP} className="tl-btn tl-btn-second">Explore the App</a>
         <a href="/build/tessel/start/" className="tl-btn tl-btn-primary">Try Tessel Free <Icon name="arrow" size={18} /></a>
       </Dock>
       <LandingFooter />

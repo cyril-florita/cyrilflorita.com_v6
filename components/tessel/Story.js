@@ -58,7 +58,7 @@ export function Intro() {
       <h1 className="tl-display">Get a clear, big picture <em>of where your money goes.</em></h1>
       <p className="tl-lede">Tessel turns a month of receipts into one simple mosaic.</p>
       <div className="tl-btn-row tl-docked">
-        <a href={APP} className="tl-btn tl-btn-ghost tl-btn-glass tl-btn-lg">Explore the App</a>
+        <a href={APP} className="tl-btn tl-btn-second tl-btn-lg">Explore the App</a>
         <a href={START} className="tl-btn tl-btn-primary tl-btn-lg">Try Tessel Free <Icon name="arrow" size={18} /></a>
       </div>
     </>
@@ -90,7 +90,7 @@ export const Phone = () => (
     <h2 className="tl-display tl-display-md"><span className="ts-keep">See the whole month,</span> <em className="ts-keep">in one app.</em></h2>
     <p className="tl-lede">Tessel shows what’s left to spend, what’s due next, and what changed, on your phone or your computer.</p>
     <div className="tl-btn-row ts-btns tl-docked">
-      <a href={APP} className="tl-btn tl-btn-ghost tl-btn-glass tl-btn-lg">Explore the App</a>
+      <a href={APP} className="tl-btn tl-btn-second tl-btn-lg">Explore the App</a>
       <a href={START} className="tl-btn tl-btn-primary tl-btn-lg">Try Tessel Free <Icon name="arrow" size={18} /></a>
     </div>
     <p className="tl-fine ts-fine">{PRICE.trialDays} days free, then ${PRICE.month} a month. Read-only: it can’t move your money.</p>

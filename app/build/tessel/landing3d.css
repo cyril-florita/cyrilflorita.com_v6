@@ -154,12 +154,11 @@ main:has(> .ts-still) { overflow-x: clip; }
 .tl[data-tl-mode="dark"] .o3-turn.is-light, .tl[data-tl-mode="light"] .o3-turn.is-dark { display: none; }
 .o3-band .tl-wrap { position: relative; }
 .o3-band-words { max-width: 56%; display: grid; justify-items: start; gap: 36px; }
-.tl[data-tl-mode="light"] .o3-band-btn {     /* on the blue it's white glass, as "Explore the App" at night; its shadow is the tiles', and on hover it glows */
-  color: #010028; border-color: rgba(255, 255, 255, 0.75);
-  background: radial-gradient(70% 90% at 50% 125%, rgba(160, 182, 255, 0.5), transparent), linear-gradient(180deg, #FFFFFF, rgba(255, 255, 255, 0.88)); background-origin: border-box;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 14px 28px -12px rgba(6, 16, 110, 0.6);
+.tl[data-tl-mode="light"] .o3-band-btn {     /* on the blue it's white, as the tiles beside it; its shadow is theirs, and on hover it glows */
+  --tl-btn-a: #FFFFFF; --tl-btn-b: #D6DDEE; --tl-on-btn: #010028; background-origin: border-box;
+  --tl-btn-shadow: inset 0 1px 0 #FFFFFF, 0 14px 28px -12px rgba(6, 16, 110, 0.6);
+  --tl-btn-glow: inset 0 1px 0 #FFFFFF, 0 18px 44px -8px rgba(206, 222, 255, 0.9);
 }
-.tl[data-tl-mode="light"] .o3-band-btn:hover { border-color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 18px 44px -8px rgba(206, 222, 255, 0.9); }
 
 @media (max-width: 1080px) {
   .o3-safe-row { grid-template-columns: 1fr; gap: 56px; }

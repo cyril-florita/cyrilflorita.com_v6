@@ -22,6 +22,13 @@
   --tl-on-btn: #FFFFFF;
   --tl-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(1, 0, 40, 0.2), 0 8px 20px -8px rgba(24, 62, 235, 0.55);
   --tl-btn-glow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 1px 2px rgba(1, 0, 40, 0.2), 0 18px 40px -10px rgba(24, 62, 235, 0.8);
+  /* the other solid button ("Explore the App") and the round icon buttons: the logo's other color, ink by day and white
+     at night, with the blue one's slight gradient */
+  --tl-btn2-a: #2A2D4E;
+  --tl-btn2-b: #010028;
+  --tl-on-btn2: #FFFFFF;
+  --tl-btn2-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(1, 0, 40, 0.2), 0 8px 20px -10px rgba(1, 0, 40, 0.55);
+  --tl-btn2-glow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 2px rgba(1, 0, 40, 0.2), 0 18px 36px -10px rgba(1, 0, 40, 0.7);
   --tl-hold: #010028;
   --tl-on-hold: #FFFFFF;
   --tl-bezel: #010028;
@@ -70,6 +77,11 @@
   --tl-on-btn: #FFFFFF;
   --tl-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 28px -10px rgba(47, 85, 255, 0.7);
   --tl-btn-glow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 16px -4px rgba(92, 124, 255, 0.7), 0 18px 44px -8px #3D61FF;   /* on hover, as the white one's */
+  --tl-btn2-a: #FFFFFF;
+  --tl-btn2-b: #D6DDEE;
+  --tl-on-btn2: #010028;
+  --tl-btn2-shadow: inset 0 1px 0 #FFFFFF, 0 10px 28px -14px rgba(190, 206, 255, 0.4);
+  --tl-btn2-glow: inset 0 1px 0 #FFFFFF, 0 4px 16px -4px rgba(190, 206, 255, 0.4), 0 16px 40px -12px rgba(190, 206, 255, 0.75);
   --tl-hold: #FFFFFF;
   --tl-on-hold: #010028;
   --tl-bezel: #2B2E38;
@@ -156,7 +168,7 @@ body:has(.tl) { margin: 0; }   /* the browser's default 8px margin framed every 
 .tl-down, .tl-in { color: var(--tl-in); }
 .tl-center { text-align: center; }
 .tl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.tl-skip { position: absolute; left: 16px; top: -60px; z-index: 50; padding: 10px 16px; background: var(--tl-btn-b); color: var(--tl-on-btn); border-radius: 10px; text-decoration: none; }
+.tl-skip { position: absolute; left: 16px; top: -60px; z-index: 50; padding: 10px 16px; background: var(--tl-btn-b); color: var(--tl-on-btn); border-radius: 999px; text-decoration: none; }
 .tl-skip:focus { top: 12px; }
 .tl-link { font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--tl-line-strong); transition: text-decoration-color 0.2s ease; }
 .tl-link:hover { text-decoration-color: currentColor; }
@@ -168,25 +180,18 @@ body:has(.tl) { margin: 0; }   /* the browser's default 8px margin framed every 
 .tl-mark-a { fill: var(--tl-accent); }
 .tl-mark-b { fill: var(--tl-ink); }
 .tl-icon { flex: none; }
-/* icon buttons (light and dark, arrows, close, more and less) and back to the top (.tl-totop, below): a tile
-   of clear glass that glows on hover, as the buttons do (one look since 2026-12-24, the user's request) */
-:is(.tl-icon-btn, .tl-totop) {
-  --glass: linear-gradient(158deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.86));      /* clearer than this, it turns lavender on the blue band */
-  --rim: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 0 0 1px rgba(1, 0, 40, 0.07);
-  --rest: 0 14px 30px -12px rgba(1, 0, 40, 0.35); --glow: 0 12px 28px -6px rgba(24, 62, 235, 0.55);
-  place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 16px; color: var(--tl-ink); text-decoration: none; cursor: pointer;
-  background: var(--glass); box-shadow: var(--rim), var(--rest); backdrop-filter: blur(16px) saturate(1.3);
-}
-.tl[data-tl-mode="dark"] :is(.tl-icon-btn, .tl-totop) {
-  --glass: linear-gradient(158deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.09) 60%, rgba(255, 255, 255, 0.15));
-  --rim: inset 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  --rest: 0 16px 32px -14px rgba(0, 0, 0, 0.8); --glow: 0 10px 30px -4px rgba(190, 206, 255, 0.6);
-  backdrop-filter: blur(16px) brightness(0.72) saturate(1.7);
-}
-:is(.tl-icon-btn:not([aria-disabled="true"]), .tl-totop):hover { box-shadow: var(--rim), var(--glow); background-color: rgba(255, 255, 255, 0.12); }
+/* The buttons (since 2026-12-24, the user's rule): what you press is round and solid; glass is for cards. Blue is the
+   main one; the other one and the icon buttons (light and dark, arrows, close, more and less, back to the top) are its
+   pair in white or ink (--tl-btn2-*, above). The outlined ones are the quiet ones inside the app */
+:is(.tl-btn-second, .tl-icon-btn, .tl-totop) { --tl-btn-a: var(--tl-btn2-a); --tl-btn-b: var(--tl-btn2-b); --tl-on-btn: var(--tl-on-btn2); --tl-btn-shadow: var(--tl-btn2-shadow); --tl-btn-glow: var(--tl-btn2-glow); }
+:is(.tl-btn-primary, .tl-btn-second, .tl-icon-btn, .tl-totop) { background: linear-gradient(180deg, var(--tl-btn-a), var(--tl-btn-b)); color: var(--tl-on-btn); box-shadow: var(--tl-btn-shadow); }
+.tl-btn-second { background-origin: border-box; }
+:is(.tl-btn-primary, .tl-btn-second, .tl-icon-btn, .tl-totop):not([aria-disabled="true"]):hover { box-shadow: var(--tl-btn-glow); }
+:is(.tl-icon-btn, .tl-totop) { place-items: center; flex: none; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; text-decoration: none; cursor: pointer; }
+:is(.tl-icon-btn, .tl-totop)::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; }     /* 48px to a finger */
 :is(.tl-icon-btn:not([aria-disabled="true"]), .tl-totop):active { scale: 0.96; }
-:is(.tl-icon-btn, .tl-totop):focus-visible { border-radius: 16px; }
-.tl-icon-btn { display: inline-grid; transition: scale 0.15s ease, box-shadow 0.25s ease, background-color 0.25s ease; }
+:is(.tl-icon-btn, .tl-totop):focus-visible { border-radius: 50%; }
+.tl-icon-btn { position: relative; display: inline-grid; transition: scale 0.15s ease, box-shadow 0.25s ease; }
 .tl-icon-btn[aria-disabled="true"] { opacity: 0.3; cursor: default; }
 :is(.tl-icon-btn, .tl-totop) .tl-icon { transition: translate 0.3s var(--tl-ease); }
 @media (hover: hover) {     /* an arrow leans the way it goes */
@@ -195,35 +200,26 @@ body:has(.tl) { margin: 0; }   /* the browser's default 8px margin framed every 
   .tl-icon-btn.is-next:not([aria-disabled="true"]):hover .tl-icon { translate: 2px 0; }
 }
 @media (prefers-reduced-motion: reduce) { .tl-icon-btn, .tl-totop, :is(.tl-icon-btn, .tl-totop) .tl-icon { transition: none; } }
-@media (prefers-reduced-transparency: reduce) { .tl :is(.tl-icon-btn, .tl-totop) { background: var(--tl-surface); backdrop-filter: none; } }
 .tl-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 16px; letter-spacing: -0.005em; text-decoration: none; border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: translate 0.25s var(--tl-ease), box-shadow 0.25s ease, background 0.2s ease; }
 .tl-btn-sm { height: 42px; padding: 0 18px; font-size: 14.5px; }
 .tl-btn-lg { height: 58px; padding: 0 30px; font-size: 17px; }
 .tl-btn-block { width: 100%; }
-.tl-btn-primary { background: linear-gradient(180deg, var(--tl-btn-a), var(--tl-btn-b)); color: var(--tl-on-btn); box-shadow: var(--tl-btn-shadow); }
-.tl-btn-primary:not([aria-disabled="true"]):hover { translate: 0 -1px; box-shadow: var(--tl-btn-glow); }
-.tl-btn-ghost { border-color: var(--tl-line-strong); background: color-mix(in srgb, var(--tl-surface) 60%, transparent); }
+:is(.tl-btn-primary, .tl-btn-second):not([aria-disabled="true"]):hover { translate: 0 -1px; }
+.tl-btn-ghost { border-color: var(--tl-line-strong); background: none; }
 .tl-btn-ghost:hover { background: var(--tl-sunk); }
-/* "Explore the App" in dark mode: white glass, with a sheen from the top and a lit edge */
-.tl[data-tl-mode="dark"] .tl-btn-glass {
-  color: #010028; border-color: rgba(255, 255, 255, 0.75);
-  background: radial-gradient(70% 90% at 50% 125%, rgba(160, 182, 255, 0.5), transparent), linear-gradient(180deg, #FFFFFF, rgba(255, 255, 255, 0.88)); background-origin: border-box;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 12px 32px -12px rgba(190, 206, 255, 0.45);
-  backdrop-filter: blur(10px) saturate(1.4);
-}
-.tl[data-tl-mode="dark"] .tl-btn-glass:hover { translate: 0 -1px; border-color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 16px 40px -12px rgba(190, 206, 255, 0.65); }
 .tl-btn:active { translate: 0 0; scale: 0.98; }
 .tl-btn[aria-disabled="true"] { opacity: 0.38; cursor: default; translate: 0 0; }
-/* back to the top (ToTop in client.js), in the icon buttons' glass (above). It keeps above the bar along the
+/* back to the top (ToTop in client.js), an icon button (above). It keeps above the bar along the
    bottom, if there is one (--tl-dock is its height). Up to 1099px there's no room beside the text, so it's
    there only on the way up, and at the end of the page */
 .tl-totop {
   position: fixed; right: 32px; bottom: calc(32px + var(--tl-dock, 0px) + env(safe-area-inset-bottom)); z-index: 9; display: grid;
-  opacity: 0; visibility: hidden; translate: 0 12px; transition: opacity 0.3s ease, translate 0.5s var(--tl-ease), scale 0.15s ease, box-shadow 0.25s ease, background-color 0.25s ease, visibility 0s 0.3s;
+  opacity: 0; visibility: hidden; translate: 0 12px; transition: opacity 0.3s ease, translate 0.5s var(--tl-ease), scale 0.15s ease, box-shadow 0.25s ease, visibility 0s 0.3s;
 }
 .tl-totop.is-on { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
-@media (max-width: 1099px) { .tl-totop:not(.is-up) { opacity: 0; visibility: hidden; translate: 0 12px; transition-delay: 0s, 0s, 0s, 0s, 0s, 0.3s; } }
+@media (max-width: 1099px) { .tl-totop:not(.is-up) { opacity: 0; visibility: hidden; translate: 0 12px; transition-delay: 0s, 0s, 0s, 0s, 0.3s; } }
 @media (max-width: 960px) { .tl-totop { bottom: calc(16px + var(--tl-dock, 0px) + env(safe-area-inset-bottom)); } }
+@media (min-width: 961px) { .tl-totop { right: 35px; } }     /* its middle under the light and dark button's */
 @media (max-width: 700px) { .tl-totop { right: 20px; } }
 .tl-btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 
@@ -248,7 +244,7 @@ body:has(.tl) { margin: 0; }   /* the browser's default 8px margin framed every 
    56px from the edge; the rest of the bar stops short of it where the page has no margin to hold it */
 @media (min-width: 961px) {
   .tl-header-row { width: auto; margin-inline: max(32px, 50% - 600px) max(88px, 50% - 600px); }
-  .tl-header-end .tl-icon-btn { position: absolute; right: 32px; top: 14px; }
+  .tl-header-end .tl-icon-btn { position: absolute; right: 35px; top: 17px; }
 }
 @media (min-width: 961px) and (max-width: 1060px) { .tl-header-row { gap: 24px; } .tl-nav ul { gap: 22px; } }     /* so the links and both buttons fit on one line */
 
@@ -276,12 +272,17 @@ body:has(.tl) { margin: 0; }   /* the browser's default 8px margin framed every 
 .tl-footer { padding: 56px 0 64px; font-size: 14px; color: var(--tl-ink-2); }
 .tl[data-tl-mode="light"] .tl-footer { --tl-ink: #FFFFFF; --tl-ink-2: #EAEFFF; --tl-line: rgba(255, 255, 255, 0.34); --tl-line-strong: rgba(255, 255, 255, 0.6); --tl-accent: #ABC6FF; background: #2F55FF; }
 .tl[data-tl-mode="light"] .tl-footer ::selection { background: #FFFFFF; color: #2F55FF; }
-.tl-footer-row { display: grid; gap: 14px; }
-.tl-footer .tl-credit { margin-top: 14px; }
+/* two lines: the logo, the slogan, and the notice, then the brand page and the photo credits */
+.tl-footer-row { display: flex; align-items: center; justify-content: space-between; gap: 14px 32px; }
+.tl-footer .tl-credit { align-items: baseline; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--tl-line); }     /* the user wants this line whole, not faded at the ends */
+.tl-credit p:first-child, .tl-footer-legal { flex: none; }
+.tl-credit p + p { text-align: right; text-wrap: balance; }
+@media (min-width: 1264px) { .tl-footer .tl-credit { gap: 24px; font-size: 11.5px; } }     /* at 12px the credits just miss fitting on one line */
+@media (min-width: 961px) and (max-width: 1359px) { .tl-footer { padding-bottom: 96px; } }     /* clear of the back-to-top button */
+@media (max-width: 960px) { .tl-footer-row { flex-direction: column; align-items: start; } .tl-footer .tl-credit { align-items: start; } .tl-credit p + p { text-align: left; text-wrap: pretty; } }
 /* the slogan beside the logo, past a hairline, both centred on one line (the 5px centres the letters, which sit high in their line) */
-.tl-footer-brand { display: flex; align-items: center; gap: 20px; margin-bottom: 10px; color: var(--tl-ink); }
+.tl-footer-brand { display: flex; align-items: center; gap: 20px; color: var(--tl-ink); }
 .tl-slogan { padding: 5px 0 0 20px; border-left: 1px solid var(--tl-line); font-family: var(--tl-font-display), Georgia, serif; font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
-.tl-footer-legal a { color: var(--tl-ink); }
 
 /* scroll reveal (Landing.js): only pieces that start below the first screen, once JS runs */
 @media (prefers-reduced-motion: no-preference) {
@@ -537,7 +538,7 @@ button.tl-row { cursor: pointer; border-radius: 0; }
 .tl-tile[data-big] { --clear: 340px 230px; }
 @media (hover: hover) { .is-interactive .tl-tile:is([data-fit="full"], [data-fit="mid"], [data-fit="small"]):hover .tl-tile-photo { opacity: 0.32; } }
 .tl-credit { font-size: 12px; color: var(--tl-ink-2); }
-.tl-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tl-line-strong); }
+.tl-credit a { white-space: nowrap; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tl-line-strong); }
 .tl-credit a:hover { color: var(--tl-ink); text-decoration-color: currentColor; }
 
 /* a heading beside its lede */
@@ -551,7 +552,7 @@ button.tl-row { cursor: pointer; border-radius: 0; }
 .tl[data-tl-mode="dark"] .tl-seg-btn { color: #E2E7F8; }
 .tl[data-tl-mode="dark"] .tl-price-card .tl-seg { background: rgba(255, 255, 255, 0.07); }
 .tl[data-tl-mode="dark"] .tl-price-card .tl-seg-btn:not(.is-on) { color: #FFFFFF; }
-.tl[data-tl-mode="dark"] .tl-seg-btn.is-on { background: linear-gradient(180deg, #FFFFFF, rgba(255, 255, 255, 0.88)); color: #010028; }
+.tl[data-tl-mode="dark"] .tl-seg-btn.is-on { background: linear-gradient(180deg, var(--tl-btn2-a), var(--tl-btn2-b)); color: var(--tl-on-btn2); }
 
 
 @media (max-width: 960px) {
@@ -589,7 +590,7 @@ button.tl-budget { cursor: pointer; transition: translate 0.25s var(--tl-ease), 
 .tl-budget-total .tl-pace { margin-top: 4px; }
 .tl-stepper { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 8px 0; }
 .tl-stepper .tl-figure { text-align: center; }
-.tl-stepper .tl-icon-btn { width: 52px; height: 52px; border-radius: 16px; }
+.tl-stepper .tl-icon-btn { width: 48px; height: 48px; }
 .tl-suggest { display: grid; gap: 8px; justify-items: start; padding: 14px 16px; border-radius: 16px; background: var(--tl-sunk); font-size: 14.5px; }
 .tl-history { display: flex; gap: 16px; font-size: 13px; color: var(--tl-ink-2); font-variant-numeric: tabular-nums; }
 .tl-history span { font-weight: 600; color: var(--tl-ink); }

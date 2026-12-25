@@ -158,7 +158,7 @@ export function FaqSection() {
 }
 
 // The last way in and the small print are one section, on one ground: black at night, brand blue by day.
-// `brand`: on the brand page, which has its own way in, no photos to credit, and needs no link to itself
+// `brand`: on the brand and design system page, which has its own way in and needs no link to itself
 export function LandingFooter({ brand = false }) {
   return (
     <footer className="tl-footer">
@@ -176,15 +176,17 @@ export function LandingFooter({ brand = false }) {
           <Logo size={24} />
           <p className="tl-slogan">Get a clear, big picture <em>of where your money goes.</em></p>
         </div>
-        {!brand && <p><a href="/build/tessel/brand/" className="tl-link">The Brand in 3D</a></p>}
-        <p className="tl-footer-legal">Designed and built by <a href="/">Cyril Florita</a> · © {YEAR}. All rights reserved.</p>
+        <p className="tl-footer-legal">© {YEAR}. All rights reserved.</p>
       </div>
-      {!brand && <p className="tl-wrap tl-credit">
-        Photos on <a href={UNSPLASH} rel="noopener noreferrer" target="_blank">Unsplash</a> by{" "}
-        {CREDITS.map((slot, i) => (
-          <span key={slot}><a href={profile(slot)} rel="noopener noreferrer" target="_blank">{PHOTOS[slot].by}</a>{i < CREDITS.length - 2 ? ", " : i === CREDITS.length - 2 ? ", and " : "."}</span>
-        ))}
-      </p>}
+      <div className="tl-wrap tl-footer-row tl-credit">
+        <p>Designed and built by <a href="/">Cyril Florita</a>{!brand && <> · <a href="/build/tessel/brand/">Design System</a></>}</p>
+        <p>
+          Photos on <a href={UNSPLASH} rel="noopener noreferrer" target="_blank">Unsplash</a> by{" "}
+          {CREDITS.map((slot, i) => (
+            <span key={slot}><a href={profile(slot)} rel="noopener noreferrer" target="_blank">{PHOTOS[slot].by}</a>{i < CREDITS.length - 2 ? ", " : i === CREDITS.length - 2 ? ", and " : "."}</span>
+          ))}
+        </p>
+      </div>
     </footer>
   );
 }

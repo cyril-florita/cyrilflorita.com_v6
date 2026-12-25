@@ -59,7 +59,7 @@ const Cta = ({ inline }) => (
     </div>
     <div className="cyril-case-cta-actions">
       <a className="cyril-button" href={LIVE} target="_blank" rel="noopener noreferrer">Try Tessel live <Arrow /></a>
-      <a className="cyril-button cyril-type-2" href={`${LIVE}brand/`} target="_blank" rel="noopener noreferrer">See the brand in 3D <Arrow /></a>
+      <a className="cyril-button cyril-type-2" href={`${LIVE}brand/`} target="_blank" rel="noopener noreferrer">See the design system <Arrow /></a>
     </div>
   </div>
 );
@@ -120,6 +120,7 @@ const Page = () => {
               <h3 className="cyril-case-subheading">What&apos;s Built</h3>
               <ul className="cyril-case-list">
                 <li><strong>A brand in 3D:</strong> the mark as four glazed ceramic tiles, a 13-second film, and light and dark modes that are the two sides of the same tile</li>
+                <li><strong>A design system</strong> on the same page as the brand, with the app&apos;s own pieces to try</li>
                 <li><strong>A landing page that tells one story:</strong> a month of receipts turns over, lifts off, and settles into the mosaic as you scroll</li>
                 <li><strong>A web app for computers and phones:</strong> Home, Insights, Budgets, Recurring, Activity, and a savings goal, with nothing to install</li>
                 <li><strong>Budgets paced to the day,</strong> suggested from what you usually spend</li>
@@ -203,7 +204,7 @@ const Page = () => {
               <Clip name="turn" caption="Light and dark are two sides of the same tile" path="/brand/" />
               <CaseGrid layout="two">
                 <Desktop name="brand-glazes" caption="The palette, as glazes" path="/brand/" />
-                <Desktop name="brand-close" caption="Up close, and as an app icon" path="/brand/" />
+                <Desktop name="brand-close" caption="The tiles up close, and their photos" path="/brand/" />
               </CaseGrid>
               <h3 className="cyril-case-subheading">The Same Tiles, in Glass</h3>
               <p>Ceramic suits a film, and a page you scroll through once. The app is for every day, so its tiles are flat, tinted glass, in the same colors and with the same gaps between them. Behind them, soft strands of the logo&apos;s blue drift across the page, slowly, so the glass has something to stand out from.</p>
@@ -213,10 +214,19 @@ const Page = () => {
                 <Desktop name="insights-light" caption="The same November in glass" path="/app/insights/" />
               </CaseGrid>
               <h3 className="cyril-case-subheading">Color, Type, and Tone</h3>
-              <p>Brand blue on charcoal plaster and black, with cool, pale glazes for the categories. A serif sets the headlines and every large amount, because a total deserves to be read slowly, and a plain sans does the rest. Coral marks only what needs attention. The writing stays calm: a budget is &ldquo;ahead of the month,&rdquo; and nobody gets scolded for a coffee.</p>
+              <p>Brand blue on charcoal plaster and black, with cool, pale glazes for the categories. A serif sets the headlines and every large amount, because a total deserves to be read slowly, and a plain sans does the rest. Rust marks only what needs attention. The writing stays calm: a budget is &ldquo;ahead of the month,&rdquo; and nobody gets scolded for a coffee.</p>
               <CaseGrid layout="two">
                 <Desktop name="landing-light" caption="The landing page by day" />
                 <Desktop name="app-light" caption="Home by day" path="/app/" />
+              </CaseGrid>
+              <h3 className="cyril-case-subheading">The Design System</h3>
+              <p>The brand page is also the design system, so the film, the colors, the buttons, and the wording are all in one place. Its samples are the app&apos;s own pieces, and they work: you can change the month in the mosaic, pick a tile, or search for a bank. Colors are listed for day and night, along with how well text reads on them.</p>
+              <p><strong>If you press it, it&apos;s round and solid.</strong> Buttons used to be glass, like the cards behind them. Now glass is only for cards, and buttons are solid, in the logo&apos;s own colors. The few quiet choices get an outline.</p>
+              <CaseGrid layout="two">
+                <Desktop name="ds-buttons" caption="Buttons" path="/brand/" />
+                <Desktop name="ds-cards" caption="Cards, by day" path="/brand/" />
+                <Desktop name="ds-colors" caption="What each color is for" path="/brand/" />
+                <Desktop name="ds-words" caption="What Tessel says, and what it doesn’t" path="/brand/" />
               </CaseGrid>
               <h3 className="cyril-case-subheading">The Story on a Phone</h3>
               <p>Phones get a lighter telling of the same story: one long receipt that tears into strips, drawn flat, with the same facts and the same ending.</p>

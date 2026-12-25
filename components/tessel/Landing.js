@@ -94,7 +94,7 @@ export function PricingCard({ href }) {
 // bar). It stays near the top of the page and while the keyboard is in it.
 export function HeaderScroll({ hides = false }) {
   useEffect(() => {
-    const header = document.querySelector(".tl-header");
+    const header = document.querySelector(".tl-header, .tl-dsc-bar");     // the second is the brand page's
     if (!header) return;
     const update = () => header.classList.toggle("is-scrolled", scrollY > 4);
     update();
