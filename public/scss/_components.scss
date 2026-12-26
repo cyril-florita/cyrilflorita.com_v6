@@ -741,6 +741,9 @@ page
     // slide/scale motion that could peek the content above the fold.
     &.cyril-fade-only {
         transform: none;
+        // The transform kept the tiles' z-indexes inside the page; without it,
+        // they painted over the top and bottom bars on phones and tablets.
+        isolation: isolate;
 
         &.cyril-active {
             transform: none;

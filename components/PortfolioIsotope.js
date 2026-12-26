@@ -8,11 +8,12 @@ import { RESOURCE_GRAPHICS } from "@/components/data/resourceGraphics";
 import { imageProps, SIZES_HINT } from "@/components/imageProps";
 import TileMedia, { GridVideo } from "@/components/TileMedia";
 import { gsap } from "gsap";
-import { wipeThen } from './Preloader';
+import { onPreloaderHidden, wipeThen } from './Preloader';
 import { useRouter } from "next/navigation";
 import { cyrilUtility } from "@/public/utility/index";
 import { safeDecode } from "@/components/safeStorage";
 import { FIRE_LAP, FIRE_MOTION, fireFrames } from "@/components/fireFrame";
+import { filterInAddress, updateWorkAddress } from "@/components/workAddress";
 
 // A single graphic as its own grid item (Marketing filter by default; web
 // pieces pass filter="fil-uix" so they show under Web & App). It links to the
@@ -283,7 +284,8 @@ const PortfolioIsotope = () => {
   // Restore whichever sort option was active when the user clicked into a
   // project, so coming back via the browser's back button lands them back
   // on the same filter instead of resetting to the default.
-  // Starting filter: Case Studies by default. A filter saved when leaving for a project is restored on the
+  // Starting filter: Case Studies by default, or the one the address names
+  // (/#web-app; components/workAddress.js). A filter saved when leaving for a project is restored on the
   // way back. A shared #zoom-<id> link starts on Marketing & Branding (where
   // most graphics live) and the mount effect below moves it to whichever
   // filter actually shows the graphic.
@@ -292,6 +294,7 @@ const PortfolioIsotope = () => {
     if (typeof window === "undefined") return DEFAULT_FILTER;
     try {
       if (window.location.hash.startsWith("#zoom-")) return "fil-branding-marketing-illustration";
+      if (filterInAddress()) return filterInAddress();
       const saved = sessionStorage.getItem("portfolioFilter");
       return FILTERS.includes(saved) ? saved : DEFAULT_FILTER; // (an old "All" falls back to the default)
     } catch {
@@ -467,6 +470,21 @@ const PortfolioIsotope = () => {
       console.error('Error filtering items:', error);
     }
   }, [filterKey]);
+
+  // Each filter has its own address.
+  useEffect(() => onPreloaderHidden(updateWorkAddress), [filterKey]);
+
+  // An address typed in, or a link to a filter, while the page is open
+  // (app/page.js does the scrolling).
+  useEffect(() => {
+    const onHashChange = () => {
+      const key = filterInAddress();
+      if (key) setFilterKey(key);
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
   const handleFilterKeyChange = (key) => (e) => {
     e.preventDefault();
     setFilterKey(key);
@@ -487,6 +505,7 @@ const PortfolioIsotope = () => {
                 type="button"
                 className={activeBtn("case-studies")}
                 aria-pressed={filterKey === "case-studies"}
+                data-filter="case-studies"
                 onClick={handleFilterKeyChange("case-studies")}
               >
                 Case Studies
@@ -500,6 +519,7 @@ const PortfolioIsotope = () => {
                 type="button"
                 className={activeBtn("fil-uix")}
                 aria-pressed={filterKey === "fil-uix"}
+                data-filter="fil-uix"
                 onClick={handleFilterKeyChange("fil-uix")}
               >
                 Web &amp; App
@@ -511,6 +531,7 @@ const PortfolioIsotope = () => {
                 type="button"
                 className={activeBtn("fil-branding-marketing-illustration")}
                 aria-pressed={filterKey === "fil-branding-marketing-illustration"}
+                data-filter="fil-branding-marketing-illustration"
                 onClick={handleFilterKeyChange("fil-branding-marketing-illustration")}
               >
                 Marketing &amp; Branding

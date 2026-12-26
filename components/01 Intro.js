@@ -53,7 +53,7 @@ const Banner = ( { bgImage = PHOTO } ) => {
                     I design, build, and ship digital experiences that delight, convert, and perform.
                   </p>
                   <div className="cyril-buttons-frame">
-                    <Link href="/" className="cyril-button" onClick={(e) => {
+                    <Link href="/#my-work" className="cyril-button" onClick={(e) => {
                         e.preventDefault();
 
                         if (pathname === '/') {

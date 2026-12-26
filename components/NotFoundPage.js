@@ -45,7 +45,7 @@ const NotFound = () => {
             This page doesn&apos;t exist, or it moved. Here&apos;s a way back.
           </p>
           <div className="cyril-contact-actions">
-            <a className="cyril-button" href="/" onClick={goTo("/")}>See My Work</a>
+            <a className="cyril-button" href="/#my-work" onClick={goTo("/#my-work")}>See My Work</a>
             <a className="cyril-button cyril-type-3" href="/about-me/" onClick={goTo("/about-me/")}>About Me</a>
           </div>
         </div>

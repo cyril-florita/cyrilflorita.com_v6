@@ -8,6 +8,7 @@ import { hideTitle, riseTitle } from "@/components/riseTitle";
 import { onPreloaderHidden } from "@/components/Preloader";
 import { FIRE_LAP, fireFrames } from "@/components/fireFrame";
 import { session } from "@/components/safeStorage";
+import { filterInAddress, updateWorkAddress } from "@/components/workAddress";
 import { useEffect, useRef } from "react";
 
 const PortfolioIsotope = dynamic(
@@ -89,6 +90,35 @@ const glideToProject = (id) => {
 // Smooth programmatic scrolls, except under reduced motion.
 const scrollBehavior = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+// A link to My Work or one of its filters (components/workAddress.js): open
+// right there, no glide, while the preloader still covers the page. Measured
+// from the layout, which the page's entrance doesn't move, and again as the
+// page grows (the grid mounts a moment later, on a tall screen it's what makes
+// the page long enough), until the visitor does something. The hero stays
+// above it, a scroll up away.
+const LAND_MS = 5000;
+const landOnWork = () => {
+  const jump = () => {
+    let top = 0;
+    for (let el = document.getElementById('portfolio-start'); el; el = el.offsetParent) top += el.offsetTop;
+    window.scrollTo({ top, behavior: 'instant' });
+  };
+  cyrilUtility.keepFrameVisible();
+  jump();
+  const page = document.querySelector('.cyril-page');
+  const grown = new ResizeObserver(jump);
+  if (page) grown.observe(page);
+  const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  const stop = () => {
+    grown.disconnect();
+    clearTimeout(timer);
+    inputs.forEach((type) => window.removeEventListener(type, stop));
+  };
+  const timer = setTimeout(stop, LAND_MS);
+  inputs.forEach((type) => window.addEventListener(type, stop, { passive: true }));
+  return stop;
+};
 
 // First-load hero entrance: each piece rises in, top to bottom, once the
 // preloader is gone — see .cyril-hero-piece in _components.scss. Ordered by
@@ -179,6 +209,7 @@ const Index = () => {
     const returnToProject = session.get('returnToProject');
     // Check if the nav sent us here to land directly on the My Work section
     const scrollToPortfolio = session.get('scrollToPortfolio');
+    let stopLanding;
 
     if (returnToProject) {
       // Clear the storage
@@ -210,6 +241,11 @@ const Index = () => {
       setTimeout(() => {
         goToPortfolio();
       }, 900);
+    } else if (filterInAddress()) {
+      document.querySelector('.cyril-page')?.classList.add('cyril-fade-only');
+      // As if the hand-off had just played, so scrolling up plays it back.
+      document.getElementById('intro')?.classList.add('cyril-hero-exit');
+      stopLanding = landOnWork();
     } else {
       window.scrollTo(0, 0);
       playHeroIntro();
@@ -227,6 +263,43 @@ const Index = () => {
         pageElement.classList.add('cyril-active');
       }
     }, 100);
+
+    return () => stopLanding?.();
+  }, []);
+
+  // The address follows the screen: plain "/" on the hero, My Work's (with
+  // its filter) past it, for every way of getting there. And a changed
+  // address (typed, or a link on the page) goes to what it names; the grid
+  // picks up the filter itself.
+  useEffect(() => {
+    const hero = document.getElementById('intro');
+    if (!hero) return;
+    const address = new IntersectionObserver(updateWorkAddress, { rootMargin: '-40% 0px -59% 0px' });
+    // My Work's button and nav link fade the hero out (cyril-hero-exit), and
+    // the wheel or Back to Top fades it in again. Back up any other way (a
+    // finger, the keyboard, the scrollbar), it has to be shown here, or
+    // it's a blank screen.
+    let gone = false;
+    const back = new IntersectionObserver((entries) => {
+      const showing = entries[entries.length - 1].isIntersecting;
+      if (showing && gone) hero.classList.remove('cyril-hero-exit');
+      gone = !showing;
+    });
+    const stopWaiting = onPreloaderHidden(() => {
+      address.observe(hero);
+      back.observe(hero);
+    });
+    const onHashChange = () => {
+      if (filterInAddress()) goToPortfolio();
+      else if (!window.location.hash) goToHero();
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => {
+      stopWaiting();
+      address.disconnect();
+      back.disconnect();
+      window.removeEventListener('hashchange', onHashChange);
+    };
   }, []);
 
   // The browser's Back from a case study that was a full page load (opened

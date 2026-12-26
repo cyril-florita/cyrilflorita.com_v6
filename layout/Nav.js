@@ -72,7 +72,7 @@ const Nav = () => {
           <li className={(isPortfolioActive || isProjectPage) ? "cyril-active" : ""}>
             <a
               aria-current={(isPortfolioActive || isProjectPage) ? "page" : undefined}
-              href="/"
+              href="/#my-work"
               onClick={async (e) => {
                 e.preventDefault();
 

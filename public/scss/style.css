@@ -1609,6 +1609,7 @@ page
 }
 .cyril-page.cyril-fade-only {
   transform: none;
+  isolation: isolate;
 }
 .cyril-page.cyril-fade-only.cyril-active {
   transform: none;

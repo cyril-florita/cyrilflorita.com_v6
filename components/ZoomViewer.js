@@ -4,6 +4,7 @@ import { onPreloaderHidden, wipeThen } from "@/components/Preloader";
 import { imageSize, thumbFor } from "@/components/imageProps";
 import VIDEO_SIZES from "@/components/data/videoSizes.json";
 import { safeDecode } from "@/components/safeStorage";
+import { workAddress } from "@/components/workAddress";
 
 // Site-wide image viewer (replaces the old magnific-style lightbox). Any link
 // to an image under /img/ opens here instead of navigating:
@@ -289,7 +290,8 @@ const ZoomViewer = () => {
     if (shrink) place(img, thumbRect);
     else img.style.opacity = "0";
     overlay.classList.remove("cyril-zoom-open");
-    history.replaceState(null, "", window.location.pathname + window.location.search);
+    // (on "/", back to the address of the filter it was opened from)
+    history.replaceState(null, "", window.location.pathname + window.location.search + (workAddress() || ""));
     setTimeout(() => {
       hideThumb(null);
       opened.current = false;
