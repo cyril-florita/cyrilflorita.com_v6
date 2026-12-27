@@ -219,27 +219,10 @@ export const cyrilUtility = {
   },
 
   backToTop() {
-    let lastScrollTop = 0;
+    // On phones and tablets the stylesheet also keeps it hidden while the
+    // bottom bar is showing (see .cyril-back-to-top).
     const handleScroll = () => {
-      const backToTop = document.querySelector('.cyril-back-to-top');
-      if (backToTop) {
-        const currentScroll = window.scrollY;
-
-        if (currentScroll > 300) {
-          backToTop.classList.add('visible');
-          // Add hiding class when scrolling up
-          if (currentScroll < lastScrollTop) {
-            backToTop.classList.add('hiding');
-          } else {
-            backToTop.classList.remove('hiding');
-          }
-        } else {
-          backToTop.classList.remove('visible');
-          backToTop.classList.remove('hiding');
-        }
-
-        lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
-      }
+      document.querySelector('.cyril-back-to-top')?.classList.toggle('visible', window.scrollY > 300);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });

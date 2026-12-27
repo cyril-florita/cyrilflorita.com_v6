@@ -548,8 +548,24 @@ const PortfolioIsotope = () => {
 
           <div className="grid-sizer" />
 
-          {/* wide . tessel (a budgeting app; first in Case Studies, second in Web & App, third in Marketing & Branding) */}
-          <div id="tessel" data-project="tessel" data-order-web="2" data-order-brand="3" className="cyril-grid-item fil-uix fil-branding">
+          {/* wide . mustang (an interactive concept ad; first in Case Studies, third in Web & App, second in Marketing & Branding) */}
+          <div id="mustang" data-project="mustang" data-order-web="3" data-order-brand="2" className="cyril-grid-item fil-uix fil-marketing">
+            <Link href="/mustang" onClick={saveFilterOnNavigate}>
+              <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
+                <div className="cyril-cover">
+                  <TileMedia slug="/mustang" />
+                  <h3>Case Study</h3>
+                </div>
+                <div className="cyril-project-descr">
+                  <p className="cyril-upper cyril-accent cyril-mb-10">Concept Ad Design &amp; Development</p>
+                  <h4 className="cyril-up">Mustang</h4>
+                </div>
+              </div>
+            </Link>
+          </div>
+
+          {/* wide . tessel (a budgeting app; second in Case Studies, first in Web & App, third in Marketing & Branding) */}
+          <div id="tessel" data-project="tessel" data-order-web="1" data-order-brand="3" className="cyril-grid-item fil-uix fil-branding">
             <Link href="/tessel" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
                 <div className="cyril-cover">
@@ -564,8 +580,8 @@ const PortfolioIsotope = () => {
             </Link>
           </div>
 
-          {/* wide . kord (an online road-bike store; second in Case Studies, third in Web & App, fourth in Marketing & Branding) */}
-          <div id="kord" data-project="kord" data-order-web="3" data-order-brand="4" className="cyril-grid-item fil-uix fil-branding">
+          {/* wide . kord (an online road-bike store; third in Case Studies, second in Web & App, fourth in Marketing & Branding) */}
+          <div id="kord" data-project="kord" data-order-web="2" data-order-brand="4" className="cyril-grid-item fil-uix fil-branding">
             <Link href="/kord" onClick={saveFilterOnNavigate}>
               <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
                 <div className="cyril-cover">
@@ -575,22 +591,6 @@ const PortfolioIsotope = () => {
                 <div className="cyril-project-descr">
                   <p className="cyril-upper cyril-accent cyril-mb-10">Branding, E-commerce Design &amp; Development</p>
                   <h4 className="cyril-up">Kord</h4>
-                </div>
-              </div>
-            </Link>
-          </div>
-
-          {/* wide . mustang (an interactive concept ad; third in Case Studies, first in Web & App, second in Marketing & Branding) */}
-          <div id="mustang" data-project="mustang" data-order-web="1" data-order-brand="2" className="cyril-grid-item fil-uix fil-marketing">
-            <Link href="/mustang" onClick={saveFilterOnNavigate}>
-              <div className="cyril-portfolio-item cyril-wide-item cyril-mb-80">
-                <div className="cyril-cover">
-                  <TileMedia slug="/mustang" />
-                  <h3>Case Study</h3>
-                </div>
-                <div className="cyril-project-descr">
-                  <p className="cyril-upper cyril-accent cyril-mb-10">Concept Ad Design &amp; Development</p>
-                  <h4 className="cyril-up">Mustang</h4>
                 </div>
               </div>
             </Link>

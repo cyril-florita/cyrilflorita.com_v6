@@ -125,16 +125,6 @@ main
     }
 }
 
-@keyframes buttonFadeOut {
-    from {
-        opacity: 1;
-    }
-
-    to {
-        opacity: 0;
-    }
-}
-
 @keyframes throb {
     0% {
         transform: scale(1) rotate(45deg);

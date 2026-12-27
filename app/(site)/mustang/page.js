@@ -264,8 +264,8 @@ const Page = () => {
           </CaseLayout>
 
           <CaseNext
-            href="/hearthside"
-            title="Hearthside"
+            href="/tessel"
+            title="Tessel"
             category="Branding, Product Design & Development"
             onBack={handleBackToPortfolio}
           />

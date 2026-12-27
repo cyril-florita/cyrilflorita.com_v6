@@ -158,14 +158,6 @@ main
     background-color: var(--color-light-gray);
   }
 }
-@keyframes buttonFadeOut {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
 @keyframes throb {
   0% {
     transform: scale(1) rotate(45deg);
@@ -3838,8 +3830,10 @@ back to top
   pointer-events: auto;
 }
 @media screen and (max-width: 1200px) {
-  .cyril-back-to-top.hiding {
-    animation: buttonFadeOut 0.3s ease forwards;
+  .cyril-frame:not(.hide) ~ .cyril-back-to-top, .cyril-frame.cyril-keep-visible ~ .cyril-back-to-top {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 }
 .cyril-back-to-top svg {

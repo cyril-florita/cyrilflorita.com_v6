@@ -90,9 +90,9 @@ const Page = () => {
           </CaseLayout>
 
           <CaseNext
-            href="/tessel"
-            title="Tessel"
-            category="Branding, Product Design & Development"
+            href="/mustang"
+            title="Mustang"
+            category="Concept Ad Design & Development"
             onBack={handleBackToPortfolio}
           />
 

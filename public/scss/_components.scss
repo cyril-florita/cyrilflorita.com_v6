@@ -3440,9 +3440,15 @@ back to top
         pointer-events: auto;
     }
 
-    &.hiding {
-        @media screen and (max-width: 1200px) {
-            animation: buttonFadeOut 0.3s ease forwards;
+    // Phones and tablets: it sits where the bottom bar's dark mode button is,
+    // so it only shows while the bars are away (scrolling down), and can't
+    // catch a tap meant for that button when they're back.
+    @media screen and (max-width: 1200px) {
+        .cyril-frame:not(.hide) ~ &,
+        .cyril-frame.cyril-keep-visible ~ & {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
         }
     }
 
