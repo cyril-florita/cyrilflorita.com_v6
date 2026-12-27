@@ -45,7 +45,7 @@ const Banner = ( { bgImage = PHOTO } ) => {
                 <h1 className="cyril-up cyril-mb-20">{HEADLINE}</h1>
                 <div className="cyril-short intro">
                   <p className="cyril-mb-10">
-                    <strong><span className="cyril-accent">Creative Developer</span></strong>
+                    <strong><span className="cyril-accent">Designer</span></strong> and <strong><span className="cyril-accent">Developer</span></strong>
                   </p>
                   {/* Scope line — sets the focus (web, brand, front-end) so the
                       headline doesn't read as UX/product design. */}
