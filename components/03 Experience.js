@@ -108,7 +108,7 @@ const Experience = () => {
                           UX Designer &amp; Web Developer
                         </p>
                         <p className="cyril-upper cyril-mb-30 cyril-text-normal">
-                          Dec 2014 &mdash; Feb 2024 &#40;<span>10 years</span>&#41;
+                          Dec 2014 &mdash; Feb 2025 &#40;<span>10 years</span>&#41;
                         </p>
                         <p>
                           <a className="cyril-upper cyril-text-normal cyril-text-underline" href="https://www.gty.org" target="_blank" rel="noopener noreferrer">Grace to You</a>, a Christian multimedia ministry in Santa Clarita, CA.
