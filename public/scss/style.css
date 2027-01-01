@@ -960,8 +960,12 @@ ul.no-disc.w-icon span {
 
 .cyril-built {
   position: fixed;
-  bottom: 38px;
+  bottom: 49px;
   left: 45px;
+  right: 100px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
   opacity: 0;
   visibility: hidden;
   transform: translateY(20px);
@@ -970,7 +974,7 @@ ul.no-disc.w-icon span {
   font-family: var(--font-atkinson);
   font-size: 13px;
   font-weight: 900;
-  background: var(--color-light);
+  line-height: 1.5;
 }
 .cyril-built.show {
   opacity: 1;
@@ -978,7 +982,9 @@ ul.no-disc.w-icon span {
   transform: translateY(0);
 }
 .cyril-built p {
-  padding: 2px 15px;
+  padding: 1px 15px;
+  background: var(--color-light);
+  pointer-events: auto;
 }
 .cyril-built p .fa-heart {
   color: var(--color-accent-text);
@@ -988,15 +994,18 @@ ul.no-disc.w-icon span {
 }
 @media screen and (max-width: 1200px) {
   .cyril-built {
-    bottom: 45px;
+    display: block;
+    bottom: 38px;
     left: 35px;
+    right: auto;
     font-size: 13px;
+    background: var(--color-light);
   }
 }
 @media screen and (max-width: 768px) {
   .cyril-built {
     display: inline-block;
-    width: 245px;
+    width: min(245px, 100vw - 110px);
     bottom: 20px;
     left: 20px;
     padding: 5px 0;
@@ -3973,6 +3982,11 @@ contact band (components/ContactBand.js)
   width: 100%;
   padding: 0;
 }
+@media screen and (max-width: 768px) {
+  .cyril-onepage .cyril-contact {
+    padding-bottom: 120px;
+  }
+}
 @media screen and (min-width: 1201px) {
   .cyril-onepage .cyril-contact {
     align-self: stretch;
@@ -4008,7 +4022,7 @@ contact band (components/ContactBand.js)
 }
 @media screen and (max-width: 768px) {
   .cyril-contact {
-    padding: 100px 0 110px;
+    padding: 100px 0 170px;
   }
 }
 

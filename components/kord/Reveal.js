@@ -29,14 +29,20 @@ export default function Reveal() {
     const all = [...heads, ...blocks];
     all.forEach((el) => el.classList.add("cd-rv"));
     const settle = (el) => setTimeout(() => { el.classList.remove("cd-rv", "is-in"); el.style.removeProperty("--rv-d"); }, 1600);
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        io.unobserve(e.target); e.target.classList.add("is-in"); settle(e.target);
-      }
-    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
-    all.forEach((el) => io.observe(el));
-    return () => { io.disconnect(); all.forEach((el) => el.classList.remove("cd-rv", "is-in")); };
+    const watch = (bottom) => {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          io.unobserve(e.target); e.target.classList.add("is-in"); settle(e.target);
+        }
+      }, { rootMargin: `0px 0px ${bottom} 0px`, threshold: 0.12 });
+      return io;
+    };
+    // The footer's pieces wait only for the screen's edge: the page ends there, so its last line
+    // (the copyright) could never scroll up past the 10% line and stayed hidden.
+    const io = watch("-10%"), footIo = watch("0px");
+    all.forEach((el) => (el.closest(".cd-footer") ? footIo : io).observe(el));
+    return () => { io.disconnect(); footIo.disconnect(); all.forEach((el) => el.classList.remove("cd-rv", "is-in")); };
   }, []);
   return null;
 }

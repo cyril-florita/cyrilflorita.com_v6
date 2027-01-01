@@ -4,6 +4,7 @@ import { WORDMARK } from "@/components/kord/wordmark";
 import CartLink from "@/components/kord/CartLink";
 import MobileMenu from "@/components/kord/MobileMenu";
 import HeaderScroll from "@/components/kord/HeaderScroll";
+import Year from "@/components/Year";
 
 // Kord's shell: logo, header and footer (server-safe).
 
@@ -74,7 +75,6 @@ export function Sample({ children = "Sample content" }) {
 }
 
 export function Footer() {
-  const year = new Date().getFullYear();
   return (
     <footer className="cd-footer">
       <div className="cd-wrap">
@@ -87,7 +87,7 @@ export function Footer() {
         </p>
         <p className="cd-footer-links"><a href="/build/kord/fit/">Virtual fit</a><a href="/build/kord/design-system/">Design system</a></p>
         <p className="cd-legal">
-          Designed and built by <a href="/">Cyril Florita</a> · © {year}. All rights reserved.
+          Designed and built by <a href="/">Cyril Florita</a> · © <Year />. All rights reserved.
         </p>
       </div>
     </footer>

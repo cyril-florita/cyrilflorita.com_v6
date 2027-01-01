@@ -4,6 +4,7 @@ import OfferDetails from "@/components/mustang/OfferDetails";
 import SpecStrip from "@/components/mustang/SpecStrip";
 import Grit from "@/components/mustang/Grit";
 import Preloader from "@/components/mustang/Preloader";
+import Year from "@/components/Year";
 
 // The ad: one stage (the car centered under the giant word, the hero text at
 // the left, its windows, the paint choice and the offer under the car), a
@@ -19,7 +20,6 @@ const SPECS = [
 const Slashes = () => <span className="ms-slashes" aria-hidden="true"><i /><i /><i /><i /></span>;
 
 export default function Page() {
-  const year = new Date().getFullYear();
   return (
     <>
       <Preloader />
@@ -63,7 +63,7 @@ export default function Page() {
       <footer className="ms-footer">
         <p>3D model: <a href="https://sketchfab.com/3d-models/free-2024-ford-mustang-dark-horse-a29c8bb07f6e41b594fe2248366cffbf" target="_blank" rel="noopener noreferrer">“[FREE] 2024 Ford Mustang Dark Horse”</a> by <a href="https://sketchfab.com/livanovbog" target="_blank" rel="noopener noreferrer">livanovbog</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> (closed up, recolored and compressed for this page).</p>
         <p>This is a concept ad: unofficial, and not affiliated with or endorsed by Ford Motor Company. Ford and Mustang are trademarks of Ford Motor Company.</p>
-        <p>Designed and built by Cyril Florita · © {year}. All rights reserved. · <a href="/build/mustang/kit/">Campaign kit</a> · <a href="/">Back to portfolio</a></p>
+        <p>Designed and built by Cyril Florita · © <Year />. All rights reserved. · <a href="/build/mustang/kit/">Campaign kit</a> · <a href="/">Back to portfolio</a></p>
       </footer>
     </>
   );

@@ -2,9 +2,9 @@ import Link from "next/link";
 import { BASE, NAV, PHONE, REFERRAL_FAX } from "./data";
 import { Icon, LogoMark } from "./ui";
 import { ThemeSwitch } from "./client";
+import Year from "@/components/Year";
 
 export function Footer() {
-  const year = new Date().getFullYear();
   return (
     <footer className="hs-footer">
       <div className="hs-wrap hs-footer-grid">
@@ -45,7 +45,7 @@ export function Footer() {
           <ThemeSwitch />
         </div>
         <p className="hs-footer-pitch">
-          Designed and built by <a href="/">Cyril Florita</a> · © {year}. All rights reserved.
+          Designed and built by <a href="/">Cyril Florita</a> · © <Year />. All rights reserved.
         </p>
       </div>
     </footer>

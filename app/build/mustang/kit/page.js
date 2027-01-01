@@ -3,6 +3,7 @@ import KitAds from "@/components/mustang/KitAds";
 import KitNav from "@/components/mustang/KitNav";
 import KitCar from "@/components/mustang/KitCar";
 import "./kit.css";
+import Year from "@/components/Year";
 
 // The campaign kit (/build/mustang/kit/): every deliverable made from the ad's one concept,
 // each with a preview, what it's for, its specs and a download. The spots, the GIF and the
@@ -71,7 +72,6 @@ const Specs = ({ rows }) => (
 );
 
 export default function Kit() {
-  const year = new Date().getFullYear();
   return (
     <>
       <a className="ms-skip" href="#main">Skip to content</a>
@@ -202,7 +202,7 @@ export default function Kit() {
       <footer className="ms-footer">
         <p>3D model: <a href="https://sketchfab.com/3d-models/free-2024-ford-mustang-dark-horse-a29c8bb07f6e41b594fe2248366cffbf" target="_blank" rel="noopener noreferrer">“[FREE] 2024 Ford Mustang Dark Horse”</a> by <a href="https://sketchfab.com/livanovbog" target="_blank" rel="noopener noreferrer">livanovbog</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> (closed up, recolored and compressed for this page).</p>
         <p>This is a concept ad: unofficial, and not affiliated with or endorsed by Ford Motor Company. Ford and Mustang are trademarks of Ford Motor Company.</p>
-        <p>Designed and built by Cyril Florita · © {year}. All rights reserved. · <a href="/build/mustang/">The ad</a> · <a href="/">Back to portfolio</a></p>
+        <p>Designed and built by Cyril Florita · © <Year />. All rights reserved. · <a href="/build/mustang/">The ad</a> · <a href="/">Back to portfolio</a></p>
       </footer>
     </>
   );

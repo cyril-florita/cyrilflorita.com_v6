@@ -6,6 +6,7 @@ import { BASE, PRODUCTS, getOwn } from "./data";
 import InstallApp from "./InstallApp";
 export { focusAfterMenuLink, onRadioKeyDown, radioTabIndex, useBackdropClose, useMounted, SrStatus } from "./a11y";
 import { focusAfterMenuLink, onRadioKeyDown, radioTabIndex } from "./a11y";
+import Year from "@/components/Year";
 
 // Shared Viteo UI: logo, pill illustrations, buttons, and the page shell
 // (header, footer with the credit line). Styles: app/build/viteo/viteo.css.
@@ -531,7 +532,7 @@ export const Footer = () => (
     {/* Always visible: the credit line. */}
     <div className="dl-wrap dl-footer-legal">
       <p>
-        <strong>Designed and built by Cyril Florita</strong> &middot; &copy; {new Date().getFullYear()}. All
+        <strong>Designed and built by Cyril Florita</strong> &middot; &copy; <Year />. All
         rights reserved.
       </p>
       {/* A full page load: the portfolio uses a different layout and styles. */}

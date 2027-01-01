@@ -336,7 +336,15 @@ export const cyrilUtility = {
       }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    // About Me can land on its last section without scrolling to it after
+    // (/about-me/#contact), so watch the section itself too.
+    const last = isOnePage && [...document.querySelectorAll('.cyril-section')].pop();
+    const watch = last ? new MutationObserver(handleScroll) : null;
+    watch?.observe(last, { attributes: true, attributeFilter: ['class'] });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      watch?.disconnect();
+    };
   },
   
   swiperSliderSameHeight() {

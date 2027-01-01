@@ -4,6 +4,7 @@ import TurnBand from "./TurnBand";
 import { PHOTOS, UNSPLASH, profile } from "./photos";
 import { ACCOUNTS, PRICE } from "./data";
 import { Icon, Logo } from "./ui";
+import Year from "@/components/Year";
 
 // The landing page's sections after the story: the web app's picture, safety, price, questions, and
 // the footer, which opens with the last call to action and ends with the credits for the photos in the tiles. The safety section's glass case and the footer's turning logo are rendered in Blender from
@@ -12,7 +13,6 @@ import { Icon, Logo } from "./ui";
 const APP = "/build/tessel/app/";
 const START = "/build/tessel/start/";
 const IMG = "/build/tessel/landing/";
-const YEAR = new Date().getFullYear();
 const CREDITS = Object.keys(PHOTOS);
 
 // The safety points' icons, drawn for them, each over its words (.tl-point-icon). One color and one
@@ -176,7 +176,7 @@ export function LandingFooter({ brand = false }) {
           <Logo size={24} />
           <p className="tl-slogan">Get a clear, big picture <em>of where your money goes.</em></p>
         </div>
-        <p className="tl-footer-legal">© {YEAR}. All rights reserved.</p>
+        <p className="tl-footer-legal">© <Year />. All rights reserved.</p>
       </div>
       <div className="tl-wrap tl-footer-row tl-credit">
         <p>Designed and built by <a href="/">Cyril Florita</a>{!brand && <> · <a href="/build/tessel/brand/">Design System</a></>}</p>

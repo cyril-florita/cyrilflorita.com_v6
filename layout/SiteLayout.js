@@ -10,6 +10,7 @@ import MotionEffects from "./MotionEffects";
 import AsciiFields from "@/components/AsciiFields";
 import ScrollProgress from "./ScrollProgress";
 import { cyrilUtility } from "@/public/utility/index";
+import Year from "@/components/Year";
 
 const SiteLayout = ({ children, header, footer, noFooter }) => {
   // next.config.js sets trailingSlash: true, so on the exported site
@@ -54,6 +55,7 @@ const SiteLayout = ({ children, header, footer, noFooter }) => {
       </main>
       <div className="cyril-built">
         <p>Built with React, NextJS, &amp; some cool JS libraries &amp; plugins, and with lots of <i className="fa fa-heart"></i></p>
+        <p>&copy; <Year /> Cyril Florita. All rights reserved.</p>
       </div>
       <button 
         className="cyril-back-to-top"

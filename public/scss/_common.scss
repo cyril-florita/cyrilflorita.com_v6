@@ -991,10 +991,17 @@ ul {
     }
 }
 
+// The note at the end of every page, and the copyright. Desktop: one row level with the back-to-top
+// button's middle, the note at the left and the copyright at the right, 25px clear of the button
+// (30px in, 60px wide). Tablets and phones: stacked at the left.
 .cyril-built {
     position: fixed;
-    bottom: 38px;
+    bottom: 49px;
     left: 45px;
+    right: 100px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;   // the gap between the two doesn't catch clicks
     opacity: 0;
     visibility: hidden;
     transform: translateY(20px);
@@ -1003,7 +1010,7 @@ ul {
     font-family: var(--font-atkinson);
     font-size: 13px;
     font-weight: 900;
-    background: variables.$light;
+    line-height: 1.5;
 
     &.show {
         opacity: 1;
@@ -1012,7 +1019,9 @@ ul {
     }
 
     & p {
-        padding: 2px 15px;
+        padding: 1px 15px;
+        background: variables.$light;
+        pointer-events: auto;
 
         & .fa-heart {
             color: var(--color-accent-text);
@@ -1023,14 +1032,17 @@ ul {
     }
 
     @media screen and (max-width: 1200px) {
-        bottom: 45px;
+        display: block;
+        bottom: 38px;
         left: 35px;
+        right: auto;
         font-size: 13px;
+        background: variables.$light;
     }
 
     @media screen and (max-width: 768px) {
         display: inline-block;
-        width: 245px;
+        width: min(245px, 100vw - 110px);   // clear of the back-to-top button on the narrowest phones
         bottom: 20px;
         left: 20px;
         padding: 5px 0;

@@ -3613,6 +3613,11 @@ contact band (components/ContactBand.js)
         width: 100%;
         padding: 0;
 
+        // Phones: the same room here (the section adds its own padding).
+        @media screen and (max-width: 768px) {
+            padding-bottom: 120px;
+        }
+
         @media screen and (min-width: 1201px) {
             align-self: stretch;
             display: flex;
@@ -3660,8 +3665,10 @@ contact band (components/ContactBand.js)
         }
     }
 
+    // The room at the bottom keeps the icons clear of the "Built with" note and
+    // the copyright, and high enough on the screen to fade in.
     @media screen and (max-width: 768px) {
-        padding: 100px 0 110px;
+        padding: 100px 0 170px;
     }
 }
 
