@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { PAINTS, HOTSPOTS, EXPLODE, CALLOUTS, SPECS, money, BIKES, plain } from "@/components/kord/data";
 import { Words } from "@/components/kord/ui";
 import { CENTER, loadThree, createBikeScene } from "@/components/kord/bikeScene";
@@ -13,6 +13,7 @@ import { CENTER, loadThree, createBikeScene } from "@/components/kord/bikeScene"
 // never at rest. No WebGL -> a still.
 
 const ARC = BIKES[0];
+const HEADLINE = ARC.line.match(/[^.]+\./g).map((s) => s.trim());   // the hero's lines, one sentence each
 const HERO_YAW = -0.5;          // three.js y rotation: front (+x) swung toward the camera
 const STORY_YAW = -0.22;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -261,13 +262,11 @@ export default function BikeStory() {
           aria-label="The Kord Arc in 3D. Drag, or use the left and right arrow keys, to turn it." />
 
         <div className="cd-hero-copy">
-          {/* two lines: the first sentence ("Refined speed.") 25% bigger (the user's call, 2026-11-24), a
-              break, then the rest; each word in its own mask for the entrance (Words) */}
-          <h1 className="cd-h1">{(() => {
-            const m = ARC.line.match(/^(.*?[.—])\s*(.+)$/);
-            if (!m) return <Words text={ARC.line} />;
-            return <><span className="cd-h1-lead"><Words text={m[1]} /></span><Words text={m[2]} start={m[1].split(" ").length} /></>;
-          })()}</h1>
+          {/* each sentence on its own line, all the same size (the user's call, 2027-01-01; the first used to
+              be 25% bigger); each word in its own mask for the entrance (Words) */}
+          <h1 className="cd-h1">{HEADLINE.map((text, i) => (
+            <Fragment key={text}><span className="cd-h1-line"><Words text={text} start={HEADLINE.slice(0, i).join(" ").split(" ").filter(Boolean).length} /></span>{" "}</Fragment>
+          ))}</h1>
           <p className="cd-subhead">Kord® {ARC.name} · {ARC.type} road</p>
           <p className="cd-lede">A 7.4 kg aero bike with 50 mm carbon wheels and wireless 2×12 shifting. Built to order, shipped ride-ready.</p>
           <div className="cd-hero-row">

@@ -12,7 +12,7 @@ export const plain = (s) => s.replace(/[™®]/g, "");
 // The range: four road bikes, one frame family each. `weight` is a complete 56 cm bike.
 export const BIKES = [
   {
-    id: "arc", name: "Arc™", type: "Aero", line: "Refined speed. Less weight, more substance.",
+    id: "arc", name: "Arc™", type: "Aero", line: "Refined Speed. Less Weight. More Substance.",
     blurb: "Aero tubes, hidden cables and 50 mm wheels, for long efforts on flat and rolling roads.",
     from: 11900, weight: 7.4, wheels: "50 mm carbon", gearing: "2×12, 52/36 · 11–34", tires: "28 mm", clearance: "32 mm",
   },
